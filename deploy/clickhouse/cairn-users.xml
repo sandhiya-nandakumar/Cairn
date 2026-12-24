@@ -1,0 +1,32 @@
+<clickhouse>
+  <profiles>
+    <!-- Everything the agent does runs under this profile. The client cannot raise these limits. -->
+    <cairn_readonly>
+      <readonly>1</readonly>
+      <max_execution_time>5</max_execution_time>
+      <max_result_rows>5000</max_result_rows>
+      <result_overflow_mode>break</result_overflow_mode>
+      <max_memory_usage>2000000000</max_memory_usage>
+    </cairn_readonly>
+    <cairn_writer>
+      <max_execution_time>300</max_execution_time>
+    </cairn_writer>
+  </profiles>
+  <users>
+    <default remove="remove"/> <!-- no passwordless way in -->
+    <cairn_ro>
+      <password from_env="CAIRN_CH_READER_PASSWORD"/>
+      <networks><ip>::/0</ip></networks>
+      <profile>cairn_readonly</profile>
+      <quota>default</quota>
+      <grants><query>GRANT SELECT ON cairn.*</query></grants>
+    </cairn_ro>
+    <cairn_writer>
+      <password from_env="CAIRN_CH_WRITER_PASSWORD"/>
+      <networks><ip>::/0</ip></networks>
+      <profile>cairn_writer</profile>
+      <quota>default</quota>
+      <grants><query>GRANT ALL ON cairn.*</query></grants>
+    </cairn_writer>
+  </users>
+</clickhouse>

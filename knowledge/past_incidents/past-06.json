@@ -1,0 +1,10 @@
+{
+  "id": "past-06",
+  "title": "Worker killed after limit was lowered",
+  "domain": "infra_config",
+  "symptoms": "OOMKilled exit code 137 restarts",
+  "root_cause": "Memory limit set below normal peak",
+  "resolution": "Limit restored",
+  "minutes_to_resolve": 22,
+  "synthetic": true
+}

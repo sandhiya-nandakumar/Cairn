@@ -1,0 +1,62 @@
+# Failure vocabulary. General engineering language only: no service, table, column or scenario names.
+# Each pattern adds its weight to a domain when it matches error text.
+pipeline:
+  title: Stalled pipeline
+  label: Pipeline or streaming
+  statement: a pipeline stage or consumer has stalled or fallen behind
+  patterns:
+    - ["consumer group|rebalanc|heartbeat expired|offset (?:behind|out of range|commit)", 3]
+    - ["\\blag\\b|backlog|watermark|checkpoint (?:fail|expired)|backpressure", 2]
+    - ["(?:task|dag|job|stage) (?:failed|timed out|stuck)|upstream_failed", 2]
+schema_contract:
+  title: Broken data contract
+  label: Schema or data contract
+  statement: a table or payload changed shape and its readers did not
+  patterns:
+    - ["missing columns?|unknown_identifier|unknown (?:column|field|identifier)|no such column", 3]
+    - ["column [^ ]+ (?:does not exist|not found|cannot be resolved)|type mismatch|cannot parse .* as|incompatible schema|schema (?:mismatch|registry)", 2.5]
+sql_dbt:
+  title: Invalid SQL
+  label: SQL or dbt model
+  statement: a query or model is invalid or was changed badly
+  patterns:
+    - ["syntax error|ambiguous column|compilation error|division by zero|not a group by", 3]
+    - ["database error in model|error in model|sql compilation|relation .* does not exist", 1.2]
+gcp:
+  title: Google Cloud failure
+  label: Google Cloud service
+  statement: a Google Cloud dependency is unavailable or refusing requests
+  patterns:
+    - ["googleapis\\.com|google\\.(?:api_core|cloud)|bigquery|\\bgcs\\b|pubsub|dataflow|cloud ?sql|cloud ?run", 3.5]
+auth_connectivity:
+  title: Access failure
+  label: Auth, permissions or connectivity
+  statement: a credential, permission or network path is failing
+  patterns:
+    - ["invalid_grant|unauthori[sz]ed|\\b401\\b|\\b403\\b|forbidden|permission denied|access denied|token (?:has )?expired|credential .*expired|certificate", 3]
+    - ["connection (?:refused|reset|timed out)|could not (?:connect|accept connection)|network unreachable|no route to host|name resolution|dns", 2.5]
+infra_config:
+  title: Resource limit hit
+  label: Infrastructure or configuration
+  statement: a resource limit or configuration value no longer fits the workload
+  patterns:
+    - ["oomkilled|out of memory|exit code 137|cannot allocate memory", 3]
+    - ["no space left|disk (?:full|pressure)|evicted|crashloopbackoff|too many open files|cpu throttl|imagepullbackoff|invalid configuration", 3]
+rate_limit:
+  title: Throttled API
+  label: API or rate limit
+  statement: a provider is throttling requests
+  patterns:
+    - ["\\b429\\b|too many requests|rate.?limit|quota (?:exceeded|exhausted)|resource_exhausted|throttl|retry-after", 3.5]
+data_quality:
+  title: Incomplete data
+  label: Data quality
+  statement: the data arrived but it is incomplete or wrong
+  patterns:
+    - ["returned 0 rows|0 rows,|missing (?:rows|partition)|duplicate (?:key|rows)|null (?:value|ratio)|not[_ ]null|freshness|out of expected range", 2.5]
+code_defect:
+  title: Code error
+  label: Code or framework defect
+  statement: application code raises an unhandled error
+  patterns:
+    - ["traceback|typeerror|valueerror|keyerror|attributeerror|nullpointerexception|index ?out ?of|unhandled exception|segfault|panic:|stack ?overflow", 3]

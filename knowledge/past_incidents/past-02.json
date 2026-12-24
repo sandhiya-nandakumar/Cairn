@@ -1,0 +1,10 @@
+{
+  "id": "past-02",
+  "title": "Loader stuck in rebalance loop",
+  "domain": "pipeline",
+  "symptoms": "consumer group rebalancing, lag growing, late dashboards",
+  "root_cause": "Poll size was cut and each poll missed its heartbeat",
+  "resolution": "Setting reverted",
+  "minutes_to_resolve": 41,
+  "synthetic": true
+}

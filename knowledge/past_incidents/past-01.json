@@ -1,0 +1,10 @@
+{
+  "id": "past-01",
+  "title": "Weight field renamed without notice",
+  "domain": "schema_contract",
+  "symptoms": "missing columns unknown identifier in loader, model failures, stale dashboard",
+  "root_cause": "Producer renamed a payload field; loader still read the old name",
+  "resolution": "Alias restored, two hours replayed",
+  "minutes_to_resolve": 74,
+  "synthetic": true
+}

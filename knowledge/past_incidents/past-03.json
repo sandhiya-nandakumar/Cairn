@@ -1,0 +1,10 @@
+{
+  "id": "past-03",
+  "title": "Carrier login expired over a weekend",
+  "domain": "auth_connectivity",
+  "symptoms": "invalid_grant, 401 unauthorized, throughput halved",
+  "root_cause": "Client credential reached its expiry date with no alert",
+  "resolution": "Credential renewed by its owner, expiry alert added",
+  "minutes_to_resolve": 133,
+  "synthetic": true
+}

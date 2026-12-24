@@ -1,0 +1,124 @@
+name: cairn
+
+x-app: &app
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.1.9
+    command: [redpanda, start, --mode, dev-container, --smp, "1", --memory, 1G, --kafka-addr, "0.0.0.0:9092", --advertise-kafka-addr, "redpanda:9092", --default-log-level, warn]
+    volumes: [redpanda:/var/lib/redpanda/data]
+    healthcheck: {test: ["CMD-SHELL", "rpk cluster health -X brokers=localhost:9092 | grep -E 'Healthy:.+true'"], interval: 5s, timeout: 5s, retries: 24}
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.3
+    environment:
+      TZ: UTC
+      CAIRN_CH_READER_PASSWORD: ${CAIRN_CH_READER_PASSWORD:-reader-dev}
+      CAIRN_CH_WRITER_PASSWORD: ${CAIRN_CH_WRITER_PASSWORD:-writer-dev}
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+      - ./deploy/clickhouse/cairn-users.xml:/etc/clickhouse-server/users.d/cairn-users.xml:ro
+    ulimits: {nofile: {soft: 262144, hard: 262144}}
+    healthcheck: {test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping || bash -c ':> /dev/tcp/127.0.0.1/8123'"], interval: 5s, timeout: 3s, retries: 24}
+
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: cairn, POSTGRES_DB: cairn, POSTGRES_PASSWORD: "${CAIRN_PG_PASSWORD:-state-dev}"}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U cairn"], interval: 5s, timeout: 3s, retries: 24}
+
+  minio:
+    # MinIO withdrew its own images from Docker Hub and Quay, so this uses Chainguard's free build of the same server.
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0"
+    command: [server, /data]
+    environment: {MINIO_ROOT_USER: cairn, MINIO_ROOT_PASSWORD: "${CAIRN_S3_PASSWORD:-archive-dev}"}
+    volumes: [minio:/data]
+    # The image has no shell to run a check with, so minio-check below does it over HTTP.
+
+  minio-check:
+    <<: *app
+    build: {context: ., dockerfile: deploy/Dockerfile, target: sim}
+    image: cairn-sim
+    command: [sleep, infinity]
+    init: true
+    depends_on: {minio: {condition: service_started}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://minio:9000/minio/health/live', timeout=3)"], interval: 5s, timeout: 4s, retries: 24}
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    volumes: [qdrant:/qdrant/storage]
+    healthcheck: {test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"], interval: 5s, timeout: 3s, retries: 24}
+
+  ingest:
+    <<: *app
+    build: {context: ., dockerfile: deploy/Dockerfile, target: sim}
+    image: cairn-sim
+    command: [python, -m, cairn_sim.ingest]
+    environment: &writer
+      CAIRN_CLICKHOUSE_WRITER_DSN: clickhouse://cairn_writer:${CAIRN_CH_WRITER_PASSWORD:-writer-dev}@clickhouse:8123/default
+      CAIRN_BROKERS: redpanda:9092
+      CAIRN_POSTGRES_DSN: postgresql://cairn:${CAIRN_PG_PASSWORD:-state-dev}@postgres:5432/cairn
+      CAIRN_S3_ENDPOINT: minio:9000
+      CAIRN_S3_KEY: cairn
+      CAIRN_S3_SECRET: ${CAIRN_S3_PASSWORD:-archive-dev}
+    depends_on: {redpanda: {condition: service_healthy}, clickhouse: {condition: service_healthy}, postgres: {condition: service_healthy}, minio-check: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/cairn-ingest-alive') > 60)"], interval: 5s, timeout: 4s, retries: 40}
+
+  data-sim:
+    profiles: [sim]  # event generator and fault injector: never part of the core stack
+    <<: *app
+    build: {context: ., dockerfile: deploy/Dockerfile, target: sim}
+    image: cairn-sim
+    environment:
+      <<: *writer
+      CAIRN_SEED_ROWS: ${CAIRN_SEED_ROWS:-100000}
+      CAIRN_DEMO_MODE: ${CAIRN_DEMO_MODE:-1}
+      CAIRN_ADMIN_TOKEN: ${CAIRN_ADMIN_TOKEN:-}
+      CAIRN_LIVE_HOST: ${CAIRN_LIVE_HOST:-1}
+      CAIRN_GITHUB_REPO: ${CAIRN_GITHUB_REPO:-}
+      CAIRN_GITHUB_TOKEN: ${CAIRN_GITHUB_TOKEN:-}
+      CAIRN_GITHUB_SERVICE: ${CAIRN_GITHUB_SERVICE:-}
+    depends_on: {ingest: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/status')"], interval: 5s, timeout: 3s, retries: 40}
+
+  api:
+    <<: *app
+    build: {context: ., dockerfile: deploy/Dockerfile, target: agent}
+    image: cairn-agent
+    environment:
+      CAIRN_CLICKHOUSE_DSN: clickhouse://cairn_ro:${CAIRN_CH_READER_PASSWORD:-reader-dev}@clickhouse:8123/default
+      CAIRN_POSTGRES_DSN: postgresql://cairn:${CAIRN_PG_PASSWORD:-state-dev}@postgres:5432/cairn
+      CAIRN_QDRANT_URL: http://qdrant:6333
+      CAIRN_LLM_PROVIDER: ${CAIRN_LLM_PROVIDER:-auto}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CAIRN_LLM_API_KEY: ${CAIRN_LLM_API_KEY:-}
+      CAIRN_LLM_BASE_URL: ${CAIRN_LLM_BASE_URL:-}
+      CAIRN_LLM_MODEL: ${CAIRN_LLM_MODEL:-}
+      CAIRN_LLM_TIMEOUT_S: ${CAIRN_LLM_TIMEOUT_S:-25}
+      CAIRN_LLM_BUDGET_S: ${CAIRN_LLM_BUDGET_S:-60}
+      CAIRN_LLM_FAST_MODEL: ${CAIRN_LLM_FAST_MODEL:-}
+      CAIRN_LLM_REASONING_MODEL: ${CAIRN_LLM_REASONING_MODEL:-}
+      CAIRN_FAULT_TOOLS: ${CAIRN_FAULT_TOOLS:-}
+      CAIRN_DEMO_MODE: ${CAIRN_DEMO_MODE:-1}
+      CAIRN_REVIEWER_TOKEN: ${CAIRN_REVIEWER_TOKEN:-}
+      CAIRN_WEBHOOK_TOKEN: ${CAIRN_WEBHOOK_TOKEN:-}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {clickhouse: {condition: service_healthy}, postgres: {condition: service_healthy}, ingest: {condition: service_healthy}, qdrant: {condition: service_healthy, required: false}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"], interval: 5s, timeout: 4s, retries: 24}
+
+  ui:
+    image: nginx:1.28-alpine
+    volumes: ["./frontend:/usr/share/nginx/html:ro", "./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck: {test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/"], interval: 5s, timeout: 3s, retries: 12}
+    depends_on: {api: {condition: service_healthy}}
+
+volumes: {redpanda: , clickhouse: , postgres: , minio: , qdrant: }

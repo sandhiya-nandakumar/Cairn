@@ -1,0 +1,5 @@
+.venv
+.cairn
+.env
+**/__pycache__
+.git

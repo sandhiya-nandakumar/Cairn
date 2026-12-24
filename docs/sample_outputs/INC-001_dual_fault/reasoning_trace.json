@@ -1,0 +1,3895 @@
+{
+  "incident_id": "INC-001",
+  "events": [
+    {
+      "id": 1,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.314611+00:00",
+      "type": "run.start",
+      "payload": {
+        "revision": 1,
+        "at_ms": 0
+      }
+    },
+    {
+      "id": 2,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.349872+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "observe",
+        "text": "Reading 8 alert signals for INC-001",
+        "at_ms": 36
+      }
+    },
+    {
+      "id": 3,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.350559+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_dependencies",
+        "at_ms": 36
+      }
+    },
+    {
+      "id": 4,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.358258+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_dependencies",
+        "ok": true,
+        "ms": 7,
+        "evidence": [
+          {
+            "id": "DEP-D0A17F",
+            "title": "Dependency map with 8 links",
+            "service": ""
+          }
+        ],
+        "at_ms": 44
+      }
+    },
+    {
+      "id": 5,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.358788+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_metrics_rollup",
+        "at_ms": 45
+      }
+    },
+    {
+      "id": 6,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.405324+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_metrics_rollup",
+        "ok": true,
+        "ms": 46,
+        "evidence": [
+          {
+            "id": "METRIC-EFBDD2",
+            "title": "models_failed rose from 0 to 2.27",
+            "service": "dbt"
+          },
+          {
+            "id": "METRIC-4BF494",
+            "title": "insert_errors rose from 0.198 to 30.4",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-D0F477",
+            "title": "error_rate rose from 0.004 to 0.349",
+            "service": "source-api"
+          },
+          {
+            "id": "METRIC-F0559F",
+            "title": "freshness_min rose from 4.02 to 35.3",
+            "service": "bi-dashboard"
+          },
+          {
+            "id": "METRIC-3ADC5E",
+            "title": "token_refresh_success fell from 0.999 to 0.481",
+            "service": "auth-service"
+          },
+          {
+            "id": "METRIC-D65415",
+            "title": "rows_inserted_per_min fell from 56,724 to 29,589",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-061B57",
+            "title": "throughput_rps fell from 951 to 536",
+            "service": "redpanda"
+          },
+          {
+            "id": "METRIC-E5C3C1",
+            "title": "requests_per_min fell from 1,192 to 773",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 91
+      }
+    },
+    {
+      "id": 7,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.405791+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "query_error_clusters",
+        "at_ms": 92
+      }
+    },
+    {
+      "id": 8,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.427423+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "query_error_clusters",
+        "ok": true,
+        "ms": 21,
+        "evidence": [
+          {
+            "id": "LOG-B25A46",
+            "title": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "service": "clickhouse"
+          },
+          {
+            "id": "LOG-04029F",
+            "title": "220 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "service": "source-api"
+          },
+          {
+            "id": "LOG-32CC20",
+            "title": "132 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "service": "auth-service"
+          },
+          {
+            "id": "LOG-7CD4EE",
+            "title": "66 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "service": "dbt"
+          },
+          {
+            "id": "LOG-6D52C6",
+            "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "service": "inventory-db"
+          },
+          {
+            "id": "LOG-618628",
+            "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 113
+      }
+    },
+    {
+      "id": 9,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.432942+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_telemetry_coverage",
+        "at_ms": 119
+      }
+    },
+    {
+      "id": 10,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.450638+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_telemetry_coverage",
+        "ok": true,
+        "ms": 17,
+        "evidence": [
+          {
+            "id": "COVER-148F0A",
+            "title": "Telemetry present for 6 services",
+            "service": ""
+          }
+        ],
+        "at_ms": 136
+      }
+    },
+    {
+      "id": 11,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.450903+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "observe",
+        "text": "Confirmed: 8 metrics left their normal range and 4 new error patterns appeared",
+        "at_ms": 137
+      }
+    },
+    {
+      "id": 12,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.453488+00:00",
+      "type": "hypotheses",
+      "payload": {
+        "items": [
+          {
+            "domain": "auth_connectivity",
+            "statement": "a credential, permission or network path is failing",
+            "prior": 0.352
+          },
+          {
+            "domain": "schema_contract",
+            "statement": "a table or payload changed shape and its readers did not",
+            "prior": 0.325
+          },
+          {
+            "domain": "data_quality",
+            "statement": "the data arrived but it is incomplete or wrong",
+            "prior": 0.095
+          },
+          {
+            "domain": "sql_dbt",
+            "statement": "a query or model is invalid or was changed badly",
+            "prior": 0.092
+          },
+          {
+            "domain": "code_defect",
+            "statement": "application code raises an unhandled error",
+            "prior": 0.027
+          }
+        ],
+        "at_ms": 139
+      }
+    },
+    {
+      "id": 13,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.453932+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "hypothesize",
+        "text": "Leading idea: a credential, permission or network path is failing. Checking 5 in parallel",
+        "at_ms": 140
+      }
+    },
+    {
+      "id": 14,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.455888+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "at_ms": 142
+      }
+    },
+    {
+      "id": 15,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.456417+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "LogAgent",
+        "at_ms": 142
+      }
+    },
+    {
+      "id": 16,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.456919+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "at_ms": 143
+      }
+    },
+    {
+      "id": 17,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.457347+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "at_ms": 143
+      }
+    },
+    {
+      "id": 18,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.457747+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "get_recent_commits",
+        "at_ms": 143
+      }
+    },
+    {
+      "id": 19,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.458116+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "search_past_incidents",
+        "at_ms": 144
+      }
+    },
+    {
+      "id": 20,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.459800+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "query_error_clusters",
+        "at_ms": 146
+      }
+    },
+    {
+      "id": 21,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.465083+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_pipeline_runs",
+        "at_ms": 151
+      }
+    },
+    {
+      "id": 22,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.469907+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_metrics_rollup",
+        "at_ms": 156
+      }
+    },
+    {
+      "id": 23,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.470300+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_data_quality",
+        "at_ms": 156
+      }
+    },
+    {
+      "id": 24,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.471986+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "list_tables",
+        "at_ms": 158
+      }
+    },
+    {
+      "id": 25,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.473014+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "get_schema_diff",
+        "at_ms": 159
+      }
+    },
+    {
+      "id": 26,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.483498+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "search_past_incidents",
+        "ok": true,
+        "ms": 25,
+        "evidence": [
+          {
+            "id": "PAST-F76040",
+            "title": "Carrier login expired over a weekend",
+            "service": ""
+          },
+          {
+            "id": "PAST-4E3A81",
+            "title": "Worker killed after limit was lowered",
+            "service": ""
+          },
+          {
+            "id": "PAST-34464B",
+            "title": "Weight field renamed without notice",
+            "service": ""
+          }
+        ],
+        "at_ms": 169
+      }
+    },
+    {
+      "id": 27,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.486037+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "get_recent_commits",
+        "ok": true,
+        "ms": 28,
+        "evidence": [
+          {
+            "id": "GIT-310EBE",
+            "title": "70cdc5b refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 172
+      }
+    },
+    {
+      "id": 28,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.487891+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "query_error_clusters",
+        "ok": true,
+        "ms": 28,
+        "evidence": [
+          {
+            "id": "LOG-B25A46",
+            "title": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "service": "clickhouse"
+          },
+          {
+            "id": "LOG-04029F",
+            "title": "220 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "service": "source-api"
+          },
+          {
+            "id": "LOG-32CC20",
+            "title": "132 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "service": "auth-service"
+          },
+          {
+            "id": "LOG-7CD4EE",
+            "title": "66 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "service": "dbt"
+          },
+          {
+            "id": "LOG-6D52C6",
+            "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "service": "inventory-db"
+          },
+          {
+            "id": "LOG-618628",
+            "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 174
+      }
+    },
+    {
+      "id": 29,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.488765+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "findings": [
+          {
+            "claim": "70cdc5b refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+            "evidence_ids": [
+              "GIT-310EBE"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "Carrier login expired over a weekend",
+            "evidence_ids": [
+              "PAST-F76040"
+            ],
+            "service": ""
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 8,
+        "duration_ms": 32,
+        "at_ms": 175
+      }
+    },
+    {
+      "id": 30,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.494306+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_pipeline_runs",
+        "ok": true,
+        "ms": 29,
+        "evidence": [
+          {
+            "id": "RUN-31D959",
+            "title": "dbt_hourly failed 3 of 3 runs",
+            "service": "dbt"
+          }
+        ],
+        "at_ms": 180
+      }
+    },
+    {
+      "id": 31,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.494742+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 180
+      }
+    },
+    {
+      "id": 32,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.495166+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 181
+      }
+    },
+    {
+      "id": 33,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.497065+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 183
+      }
+    },
+    {
+      "id": 34,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.505842+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_data_quality",
+        "ok": true,
+        "ms": 35,
+        "evidence": [],
+        "at_ms": 192
+      }
+    },
+    {
+      "id": 35,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.507149+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "list_tables",
+        "ok": true,
+        "ms": 35,
+        "evidence": [
+          {
+            "id": "SCHEMA-5E3293",
+            "title": "Catalog lists 4 tables",
+            "service": ""
+          }
+        ],
+        "at_ms": 193
+      }
+    },
+    {
+      "id": 36,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.513716+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "get_schema_diff",
+        "ok": true,
+        "ms": 40,
+        "evidence": [
+          {
+            "id": "SCHEMA-A0615B",
+            "title": "raw_inventory: hub_id became hub_id_v2",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 199
+      }
+    },
+    {
+      "id": 37,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.514218+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "findings": [
+          {
+            "claim": "raw_inventory: hub_id became hub_id_v2",
+            "evidence_ids": [
+              "SCHEMA-A0615B"
+            ],
+            "service": "inventory-db"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 56,
+        "at_ms": 200
+      }
+    },
+    {
+      "id": 38,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.543279+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 48,
+        "evidence": [
+          {
+            "id": "LOG-1BAEEC",
+            "title": "4 raw lines from source-api",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 229
+      }
+    },
+    {
+      "id": 39,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.553080+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 56,
+        "evidence": [
+          {
+            "id": "LOG-94C339",
+            "title": "4 raw lines from auth-service",
+            "service": "auth-service"
+          }
+        ],
+        "at_ms": 239
+      }
+    },
+    {
+      "id": 40,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.569690+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 74,
+        "evidence": [
+          {
+            "id": "LOG-FC181E",
+            "title": "4 raw lines from clickhouse",
+            "service": "clickhouse"
+          }
+        ],
+        "at_ms": 255
+      }
+    },
+    {
+      "id": 41,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.570738+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "LogAgent",
+        "findings": [
+          {
+            "claim": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "evidence_ids": [
+              "LOG-B25A46"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "220 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "evidence_ids": [
+              "LOG-04029F"
+            ],
+            "service": "source-api"
+          },
+          {
+            "claim": "132 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "evidence_ids": [
+              "LOG-32CC20"
+            ],
+            "service": "auth-service"
+          },
+          {
+            "claim": "66 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "evidence_ids": [
+              "LOG-7CD4EE"
+            ],
+            "service": "dbt"
+          },
+          {
+            "claim": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "evidence_ids": [
+              "LOG-6D52C6"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "evidence_ids": [
+              "LOG-618628"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "dbt_hourly failed 3 of 3 runs",
+            "evidence_ids": [
+              "RUN-31D959"
+            ],
+            "service": "dbt"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 114,
+        "at_ms": 256
+      }
+    },
+    {
+      "id": 42,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.584664+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_metrics_rollup",
+        "ok": true,
+        "ms": 114,
+        "evidence": [
+          {
+            "id": "METRIC-EFBDD2",
+            "title": "models_failed rose from 0 to 2.27",
+            "service": "dbt"
+          },
+          {
+            "id": "METRIC-4BF494",
+            "title": "insert_errors rose from 0.198 to 30.4",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-D0F477",
+            "title": "error_rate rose from 0.004 to 0.349",
+            "service": "source-api"
+          },
+          {
+            "id": "METRIC-F0559F",
+            "title": "freshness_min rose from 4.02 to 35.3",
+            "service": "bi-dashboard"
+          },
+          {
+            "id": "METRIC-3ADC5E",
+            "title": "token_refresh_success fell from 0.999 to 0.481",
+            "service": "auth-service"
+          },
+          {
+            "id": "METRIC-D65415",
+            "title": "rows_inserted_per_min fell from 56,724 to 29,589",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-061B57",
+            "title": "throughput_rps fell from 951 to 536",
+            "service": "redpanda"
+          },
+          {
+            "id": "METRIC-E5C3C1",
+            "title": "requests_per_min fell from 1,192 to 773",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 270
+      }
+    },
+    {
+      "id": 43,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.586100+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "findings": [
+          {
+            "claim": "models_failed rose from 0 to 2.27",
+            "evidence_ids": [
+              "METRIC-EFBDD2"
+            ],
+            "service": "dbt"
+          },
+          {
+            "claim": "insert_errors rose from 0.198 to 30.4",
+            "evidence_ids": [
+              "METRIC-4BF494"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "error_rate rose from 0.004 to 0.349",
+            "evidence_ids": [
+              "METRIC-D0F477"
+            ],
+            "service": "source-api"
+          },
+          {
+            "claim": "freshness_min rose from 4.02 to 35.3",
+            "evidence_ids": [
+              "METRIC-F0559F"
+            ],
+            "service": "bi-dashboard"
+          },
+          {
+            "claim": "token_refresh_success fell from 0.999 to 0.481",
+            "evidence_ids": [
+              "METRIC-3ADC5E"
+            ],
+            "service": "auth-service"
+          },
+          {
+            "claim": "rows_inserted_per_min fell from 56,724 to 29,589",
+            "evidence_ids": [
+              "METRIC-D65415"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "throughput_rps fell from 951 to 536",
+            "evidence_ids": [
+              "METRIC-061B57"
+            ],
+            "service": "redpanda"
+          },
+          {
+            "claim": "requests_per_min fell from 1,192 to 773",
+            "evidence_ids": [
+              "METRIC-E5C3C1"
+            ],
+            "service": "source-api"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 129,
+        "at_ms": 272
+      }
+    },
+    {
+      "id": 44,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.588630+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "sweep",
+        "text": "Checking 9 connected services for a second fault",
+        "at_ms": 274
+      }
+    },
+    {
+      "id": 45,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.589298+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_data_quality",
+        "at_ms": 275
+      }
+    },
+    {
+      "id": 46,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.590042+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_pipeline_runs",
+        "at_ms": 276
+      }
+    },
+    {
+      "id": 47,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.602453+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_data_quality",
+        "ok": true,
+        "ms": 13,
+        "evidence": [],
+        "at_ms": 288
+      }
+    },
+    {
+      "id": 48,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.609477+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_pipeline_runs",
+        "ok": true,
+        "ms": 19,
+        "evidence": [
+          {
+            "id": "RUN-31D959",
+            "title": "dbt_hourly failed 3 of 3 runs",
+            "service": "dbt"
+          }
+        ],
+        "at_ms": 295
+      }
+    },
+    {
+      "id": 49,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.612710+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "search_runbooks",
+        "at_ms": 298
+      }
+    },
+    {
+      "id": 50,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.621005+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "search_runbooks",
+        "ok": true,
+        "ms": 8,
+        "evidence": [
+          {
+            "id": "RUNBOOK-AB65C2",
+            "title": "Producer changed a column that consumers still read",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-E409C0",
+            "title": "A model or query change is invalid",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-FBEBDD",
+            "title": "Data arrived incomplete or with too many nulls",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-8C63FA",
+            "title": "New release raises an unhandled error",
+            "service": ""
+          }
+        ],
+        "at_ms": 307
+      }
+    },
+    {
+      "id": 51,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.621621+00:00",
+      "type": "blast",
+      "payload": {
+        "affected": [
+          "auth-service",
+          "bi-dashboard",
+          "clickhouse",
+          "dbt",
+          "inventory-db",
+          "redpanda",
+          "source-api"
+        ],
+        "checked": [
+          "auth-service",
+          "bi-dashboard",
+          "clickhouse",
+          "dbt",
+          "gcs-landing",
+          "inventory-db",
+          "redpanda",
+          "routing-service",
+          "source-api"
+        ],
+        "independent_faults": 2,
+        "at_ms": 307
+      }
+    },
+    {
+      "id": 52,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.625412+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "diagnose",
+        "text": "Ranking causes against the evidence",
+        "at_ms": 311
+      }
+    },
+    {
+      "id": 53,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.626360+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "verify",
+        "text": "Checking 9 citations against raw tool output",
+        "at_ms": 312
+      }
+    },
+    {
+      "id": 54,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.628655+00:00",
+      "type": "verification",
+      "payload": {
+        "passed": true,
+        "cited": 9,
+        "verified": 9,
+        "rejected_ids": [],
+        "unsupported_entities": [],
+        "contradictions": [],
+        "confidence": {
+          "score": 0.97,
+          "level": "high",
+          "factors": {
+            "corroboration": 1.0,
+            "temporal_alignment": 1.0,
+            "citation_validity": 1.0,
+            "penalty": 0.0
+          },
+          "caps": []
+        },
+        "at_ms": 314
+      }
+    },
+    {
+      "id": 55,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.632714+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "recommend",
+        "text": "Prepared 3 steps for human review",
+        "at_ms": 318
+      }
+    },
+    {
+      "id": 56,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.634377+00:00",
+      "type": "package",
+      "payload": {
+        "status": "DIAGNOSED",
+        "revision": 1,
+        "sha256": "d16f06a1dc8ba665fbbd5f34def5a5dfca3904033f0235b5f3aa3254ef6b52a1",
+        "confidence": 0.97,
+        "ms": 319,
+        "at_ms": 320
+      }
+    },
+    {
+      "id": 57,
+      "incident_id": "INC-001",
+      "run_id": "7f3b4839a91b",
+      "ts": "2026-12-24T16:31:58.635348+00:00",
+      "type": "run.end",
+      "payload": {
+        "ok": true,
+        "at_ms": 321
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "COVER-148F0A",
+      "kind": "COVER",
+      "tool": "get_telemetry_coverage",
+      "service": "",
+      "ts": null,
+      "title": "Telemetry present for 6 services",
+      "source": "",
+      "data": {
+        "services": {
+          "auth-service": {
+            "log_lines": 918,
+            "metric_points": 356
+          },
+          "bi-dashboard": {
+            "log_lines": 808,
+            "metric_points": 380
+          },
+          "clickhouse": {
+            "log_lines": 1102,
+            "metric_points": 648
+          },
+          "dbt": {
+            "log_lines": 814,
+            "metric_points": 380
+          },
+          "redpanda": {
+            "log_lines": 731,
+            "metric_points": 356
+          },
+          "source-api": {
+            "log_lines": 1734,
+            "metric_points": 600
+          }
+        },
+        "silent": []
+      },
+      "digest": "148f0aa07065eb9a8be47786984aa5afed999b080f88ac4cbc35ef7b22efb628"
+    },
+    {
+      "id": "DEP-D0A17F",
+      "kind": "DEP",
+      "tool": "get_dependencies",
+      "service": "",
+      "ts": null,
+      "title": "Dependency map with 8 links",
+      "source": "",
+      "data": {
+        "edges": [
+          [
+            "auth-service",
+            "source-api",
+            "oauth"
+          ],
+          [
+            "clickhouse",
+            "dbt",
+            "sql"
+          ],
+          [
+            "dbt",
+            "bi-dashboard",
+            "sql"
+          ],
+          [
+            "gcs-landing",
+            "clickhouse",
+            "external-load"
+          ],
+          [
+            "inventory-db",
+            "source-api",
+            "jdbc"
+          ],
+          [
+            "redpanda",
+            "clickhouse",
+            "consume"
+          ],
+          [
+            "redpanda",
+            "routing-service",
+            "consume"
+          ],
+          [
+            "source-api",
+            "redpanda",
+            "produce"
+          ]
+        ]
+      },
+      "digest": "d0a17f5783735ac95b9897d7d1ba9a0e5b0fc0efd49ee4007e263fd8497f2efd"
+    },
+    {
+      "id": "GIT-310EBE",
+      "kind": "GIT",
+      "tool": "get_recent_commits",
+      "service": "inventory-db",
+      "ts": "2026-12-24T16:17:00Z",
+      "title": "70cdc5b refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "source": "SIMULATED",
+      "data": {
+        "sha": "70cdc5b408",
+        "author": "[MASKED:EMAIL]",
+        "message": "refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+        "files": [
+          "serializers/raw_inventory.py"
+        ],
+        "diff": "-    hub_id: String\n+    hub_id_v2: String",
+        "origin": "SIMULATED"
+      },
+      "digest": "310ebed0f96b34608d134df1576815553d7834099f9cfb82bc951afcdfda0323"
+    },
+    {
+      "id": "LOG-04029F",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "source-api",
+      "ts": "2026-12-24T16:22:01.901000Z",
+      "title": "220 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "<n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+        "sample": "401 Unauthorized from /v1/carrier-feed/batch/4500: bearer token expired",
+        "severity": "ERROR",
+        "count": 220,
+        "expected": 0.0,
+        "signature": "bgfcfdafcdgaebbifcih",
+        "first_seen": "2026-12-24 16:22:01.901",
+        "last_seen": "2026-12-24 16:31:54.322"
+      },
+      "digest": "04029fef1f8d6724eca684635c73726d9ca16edca5887e7b47ee8275734c16c0"
+    },
+    {
+      "id": "LOG-1BAEEC",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "source-api",
+      "ts": "2026-12-24T16:22:01.901000Z",
+      "title": "4 raw lines from source-api",
+      "source": "UNLABELLED",
+      "data": {
+        "lines": [
+          "2026-12-24 16:22:01.901 source-api-1 ERROR 401 Unauthorized from /v1/carrier-feed/batch/6065: bearer token expired",
+          "2026-12-24 16:22:02.247 source-api-1 ERROR 401 Unauthorized from /v1/carrier-feed/batch/8059: bearer token expired",
+          "2026-12-24 16:22:05.537 source-api-2 ERROR 401 Unauthorized from /v1/carrier-feed/batch/638: bearer token expired",
+          "2026-12-24 16:22:08.931 source-api-3 ERROR 401 Unauthorized from /v1/carrier-feed/batch/3590: bearer token expired"
+        ],
+        "signature": "bgfcfdafcdgaebbifcih"
+      },
+      "digest": "1baeec6966125672413c835a1530095aa0ec4196ae16225b4d2d492fe533721a"
+    },
+    {
+      "id": "LOG-32CC20",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "auth-service",
+      "ts": "2026-12-24T16:21:01.575000Z",
+      "title": "132 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+        "sample": "OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z",
+        "severity": "ERROR",
+        "count": 132,
+        "expected": 0.0,
+        "signature": "bfiagbcdefbfhicgjgab",
+        "first_seen": "2026-12-24 16:21:01.575",
+        "last_seen": "2026-12-24 16:31:54.369"
+      },
+      "digest": "32cc207109a97c4f5aa76f6c9d9409ea828c438abd5947adcda6c3d4ace9a2d0"
+    },
+    {
+      "id": "LOG-618628",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "inventory-db",
+      "ts": "2026-12-24T16:22:07Z",
+      "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+        "sample": "request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+        "severity": "WARN",
+        "count": 5,
+        "expected": 0.0,
+        "signature": "hhcdaidjdgahighghea",
+        "first_seen": "2026-12-24 16:22:07.000",
+        "last_seen": "2026-12-24 16:26:07.000"
+      },
+      "digest": "61862818406618e9ab15a8e5c8431358bf4389d8b24c836e3f1b4117bcbba045"
+    },
+    {
+      "id": "LOG-6D52C6",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "inventory-db",
+      "ts": "2026-12-24T16:22:07Z",
+      "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+        "sample": "customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+        "severity": "WARN",
+        "count": 5,
+        "expected": 0.0,
+        "signature": "haebacajdfefaehfeib",
+        "first_seen": "2026-12-24 16:22:07.000",
+        "last_seen": "2026-12-24 16:26:07.000"
+      },
+      "digest": "6d52c6dd0b43333ca9216407f2d637ea0e5eb7cef4a2b1e21a57a62d68c57f2d"
+    },
+    {
+      "id": "LOG-7CD4EE",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "dbt",
+      "ts": "2026-12-24T16:21:05.249000Z",
+      "title": "66 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+        "sample": "Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/4323.sql",
+        "severity": "ERROR",
+        "count": 66,
+        "expected": 0.0,
+        "signature": "ggfhiaebbcihebdgfhi",
+        "first_seen": "2026-12-24 16:21:05.249",
+        "last_seen": "2026-12-24 16:31:52.654"
+      },
+      "digest": "7cd4eebe41c2a4a647d9f201eca49c7696569a1fb6caecd294c2dce78c4d77e9"
+    },
+    {
+      "id": "LOG-94C339",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "auth-service",
+      "ts": "2026-12-24T16:21:01.575000Z",
+      "title": "4 raw lines from auth-service",
+      "source": "UNLABELLED",
+      "data": {
+        "lines": [
+          "2026-12-24 16:21:01.575 auth-service-1 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z",
+          "2026-12-24 16:21:03.000 auth-service-2 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z",
+          "2026-12-24 16:21:08.011 auth-service-1 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z",
+          "2026-12-24 16:21:15.458 auth-service-2 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z"
+        ],
+        "signature": "bfiagbcdefbfhicgjgab"
+      },
+      "digest": "94c339f0a62ed734882e803f12849248df675c9adcf5322cafcafd7436f0474b"
+    },
+    {
+      "id": "LOG-B25A46",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "clickhouse",
+      "ts": "2026-12-24T16:19:01.924000Z",
+      "title": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+      "source": "UNLABELLED",
+      "data": {
+        "template": "Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+        "sample": "Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3467 (UNKNOWN_IDENTIFIER)",
+        "severity": "ERROR",
+        "count": 325,
+        "expected": 0.0,
+        "signature": "bejadbeabiaigjfagcdi",
+        "first_seen": "2026-12-24 16:19:01.924",
+        "last_seen": "2026-12-24 16:31:54.427"
+      },
+      "digest": "b25a46fc6cb265dc006eaacdddc648c827281a3eb00c1afbdadf85991766e83f"
+    },
+    {
+      "id": "LOG-FC181E",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "clickhouse",
+      "ts": "2026-12-24T16:19:01.924000Z",
+      "title": "4 raw lines from clickhouse",
+      "source": "UNLABELLED",
+      "data": {
+        "lines": [
+          "2026-12-24 16:19:01.924 clickhouse-3 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3507 (UNKNOWN_IDENTIFIER)",
+          "2026-12-24 16:19:04.906 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 7745 (UNKNOWN_IDENTIFIER)",
+          "2026-12-24 16:19:07.152 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3434 (UNKNOWN_IDENTIFIER)",
+          "2026-12-24 16:19:07.831 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 908 (UNKNOWN_IDENTIFIER)"
+        ],
+        "signature": "bejadbeabiaigjfagcdi"
+      },
+      "digest": "fc181ebe5e0cb893f25296d0eae31c42ca6bc1340c5760f192860f4996ec476f"
+    },
+    {
+      "id": "METRIC-061B57",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "redpanda",
+      "ts": "2026-12-24T16:23:00Z",
+      "title": "throughput_rps fell from 951 to 536",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "redpanda",
+        "metric": "throughput_rps",
+        "baseline": 951.3135,
+        "observed": 535.5697,
+        "score": 10.9,
+        "direction": "down",
+        "minutes": 9,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            929.0149
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            941.0429
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            923.1215
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            949.831
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            961.9919
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            951.7946
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            959.9097
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            979.525
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            916.1762
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            930.587
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            952.498
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            973.1075
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            911.9757
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            965.4472
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            953.8658
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            913.1277
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            1005.4525
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            978.3995
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            965.6161
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            959.38
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            936.7929
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            943.6813
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            950.3732
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            933.4231
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            949.3158
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            995.414
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            967.2064
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            946.0382
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            925.2399
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            962.855
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            957.7097
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            976.1314
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            945.7399
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            993.9079
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            958.6827
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            945.2498
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            949.3569
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            941.461
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            922.5925
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            971.1333
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            931.5913
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            947.3521
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            923.8045
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            963.2058
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            927.7054
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            991.8176
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            987.3413
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            1002.5735
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            919.9348
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            939.2244
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            939.5841
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            549.1291
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            544.5982
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            550.4361
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            546.5042
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            538.5211
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            535.5697
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            549.0277
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            543.4959
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            553.6011
+          ]
+        ],
+        "onset": "2026-12-24T16:23:00+00:00",
+        "persistent": true
+      },
+      "digest": "061b57b4181d7d43d58c157df1e61a80f541cf4c2bcd82a250954faf7bde3ddf"
+    },
+    {
+      "id": "METRIC-3ADC5E",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "auth-service",
+      "ts": "2026-12-24T16:21:00Z",
+      "title": "token_refresh_success fell from 0.999 to 0.481",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "auth-service",
+        "metric": "token_refresh_success",
+        "baseline": 0.999,
+        "observed": 0.4806,
+        "score": 13.0,
+        "direction": "down",
+        "minutes": 11,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            0.9986
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            0.9986
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            0.9995
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            0.9987
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            0.9994
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            0.9986
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            0.9985
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            0.9987
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            0.4826
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            0.4813
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            0.4833
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            0.4837
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            0.4821
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            0.483
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            0.4821
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            0.4809
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            0.4806
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            0.4813
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            0.4821
+          ]
+        ],
+        "onset": "2026-12-24T16:21:00+00:00",
+        "persistent": true
+      },
+      "digest": "3adc5ebbe7545de6fbdfd4b95cf2a6917b84d26b5631190d8962df6e348dae7b"
+    },
+    {
+      "id": "METRIC-4BF494",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "clickhouse",
+      "ts": "2026-12-24T16:19:00Z",
+      "title": "insert_errors rose from 0.198 to 30.4",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "clickhouse",
+        "metric": "insert_errors",
+        "baseline": 0.1976,
+        "observed": 30.3804,
+        "score": 950.3,
+        "direction": "up",
+        "minutes": 13,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            0.1734
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            0.2418
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            0.2099
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            0.13
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            0.2703
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            0.1815
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            0.215
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            0.1911
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            0.1738
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            0.1883
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            0.2285
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            0.2524
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            0.2253
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            0.193
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            0.1899
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            0.1281
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            0.1911
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            0.2041
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            0.1941
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            0.2126
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            0.2018
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            0.2062
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            0.2068
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            0.1997
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            0.2307
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            0.2132
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            0.1743
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            0.1847
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            0.2177
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            0.2269
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            0.1935
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            0.2455
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            0.2018
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            0.2301
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            0.2047
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            0.2138
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            0.2034
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            0.1443
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            0.151
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            0.2131
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            0.2468
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            0.2011
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            0.2272
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            0.2436
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            0.1707
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            0.1961
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            0.2139
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            29.7935
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            29.9265
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            30.0749
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            30.1814
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            30.2702
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            30.0029
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            30.3804
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            29.8924
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            29.85
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            29.9673
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            30.0728
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            30.0126
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            30.0246
+          ]
+        ],
+        "onset": "2026-12-24T16:19:00+00:00",
+        "persistent": true
+      },
+      "digest": "4bf4940af1d111d19ed985ec6928d072bd5f9ad8024aaba939ffc7719e5189f1"
+    },
+    {
+      "id": "METRIC-D0F477",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "source-api",
+      "ts": "2026-12-24T16:22:00Z",
+      "title": "error_rate rose from 0.004 to 0.349",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "source-api",
+        "metric": "error_rate",
+        "baseline": 0.004,
+        "observed": 0.3488,
+        "score": 344.8,
+        "direction": "up",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            0.0035
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            0.0043
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            0.0035
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            0.0034
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            0.0043
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            0.0043
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            0.0028
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            0.0046
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            0.0047
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            0.0044
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            0.3458
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            0.3445
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            0.3462
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            0.3443
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            0.3453
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            0.3474
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            0.3488
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            0.3457
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            0.3477
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            0.344
+          ]
+        ],
+        "onset": "2026-12-24T16:22:00+00:00",
+        "persistent": true
+      },
+      "digest": "d0f4776ee675af58d14e887c6abc0ae73bb09998c56c2e29ceaf965280ede1b2"
+    },
+    {
+      "id": "METRIC-D65415",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "clickhouse",
+      "ts": "2026-12-24T16:20:00Z",
+      "title": "rows_inserted_per_min fell from 56,724 to 29,589",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "clickhouse",
+        "metric": "rows_inserted_per_min",
+        "baseline": 56724.2128,
+        "observed": 29589.2677,
+        "score": 12.0,
+        "direction": "down",
+        "minutes": 12,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            57410.3067
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            56293.0726
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            56322.6003
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            56038.451
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            56949.7153
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            56986.3458
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            55677.9774
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            57288.185
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            57310.7825
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            55719.7009
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            54864.5365
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            58185.2358
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            58600.8074
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            55803.9798
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            55918.7763
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            56214.1573
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            55745.698
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            57366.6152
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            55299.8068
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            55445.9004
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            55874.189
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            54420.0572
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            59017.0028
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            55023.4135
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            57369.7358
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            60401.1846
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            56108.3426
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            56582.9743
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            56979.7358
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            56689.0201
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            57218.9285
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            58771.8339
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            55840.0066
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            57053.283
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            56118.5547
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            55549.621
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            54823.3561
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            57212.9997
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            56570.4316
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            54744.8839
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            57137.2232
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            58240.4927
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            56562.3574
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            59100.2088
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            56985.5743
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            55892.6172
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            58909.6585
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            57142.2352
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            29736.6104
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            30220.859
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            30413.8655
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            30016.2527
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            29747.5534
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            29669.4996
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            29749.5314
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            30430.4918
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            30438.3105
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            29956.0897
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            30280.3587
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            29589.2677
+          ]
+        ],
+        "onset": "2026-12-24T16:20:00+00:00",
+        "persistent": true
+      },
+      "digest": "d65415b8b5f9f73b244db4c3ca64f15f3541c020ecaf54667e98919e7fa5b7b2"
+    },
+    {
+      "id": "METRIC-E5C3C1",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "source-api",
+      "ts": "2026-12-24T16:22:00Z",
+      "title": "requests_per_min fell from 1,192 to 773",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "source-api",
+        "metric": "requests_per_min",
+        "baseline": 1192.2334,
+        "observed": 773.4687,
+        "score": 8.8,
+        "direction": "down",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            1179.0523
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            1212.6279
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            1197.6823
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            1158.8498
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            1222.9253
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            1197.2705
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            1189.1923
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            1226.4357
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            1176.9414
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            1204.574
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            1246.3081
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            1202.2976
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            1174.5092
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            1209.3186
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            1183.1582
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            1180.3533
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            1190.1276
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            1193.5934
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            1221.7873
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            1192.2334
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            1237.0038
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            1238.4787
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            1159.0317
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            1261.8751
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            1215.525
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            1207.3268
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            1152.345
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            1191.7885
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            1175.1365
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            1174.6118
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            1122.4256
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            1176.1902
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            1221.9784
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            1182.7556
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            1216.3801
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            1204.6118
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            1208.0334
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            1187.0914
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            1188.2303
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            1204.4861
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            1207.6019
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            1200.7061
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            1175.3131
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            1230.3051
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            1165.3274
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            1213.6508
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            1240.051
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            1217.2922
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            1213.6109
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            1198.2619
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            783.3671
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            774.4699
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            773.9404
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            773.4687
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            776.2818
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            776.5197
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            781.227
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            787.0554
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            781.376
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            778.49
+          ]
+        ],
+        "onset": "2026-12-24T16:22:00+00:00",
+        "persistent": true
+      },
+      "digest": "e5c3c1eb193477b4b6b07778564de40ecdac231c0da96b70c92ccc42ef29174b"
+    },
+    {
+      "id": "METRIC-EFBDD2",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "dbt",
+      "ts": "2026-12-24T16:21:00Z",
+      "title": "models_failed rose from 0 to 2.27",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "dbt",
+        "metric": "models_failed",
+        "baseline": 0.0,
+        "observed": 2.2671,
+        "score": 999,
+        "direction": "up",
+        "minutes": 11,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            2.2671
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            2.241
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            2.2557
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            2.2521
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            2.2403
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            2.2383
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            2.2388
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            2.234
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            2.2497
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            2.2567
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            2.2529
+          ]
+        ],
+        "onset": "2026-12-24T16:21:00+00:00",
+        "persistent": true
+      },
+      "digest": "efbdd2a1b64eae6126a1258736b0f6bb4d7baf4f86ba615a6e670578582fbf1c"
+    },
+    {
+      "id": "METRIC-F0559F",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "bi-dashboard",
+      "ts": "2026-12-24T16:22:00Z",
+      "title": "freshness_min rose from 4.02 to 35.3",
+      "source": "UNLABELLED",
+      "data": {
+        "service": "bi-dashboard",
+        "metric": "freshness_min",
+        "baseline": 4.0174,
+        "observed": 35.2978,
+        "score": 193.8,
+        "direction": "up",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-24T15:32:00+00:00",
+            4.031
+          ],
+          [
+            "2026-12-24T15:33:00+00:00",
+            3.655
+          ],
+          [
+            "2026-12-24T15:34:00+00:00",
+            4.2857
+          ],
+          [
+            "2026-12-24T15:35:00+00:00",
+            3.9822
+          ],
+          [
+            "2026-12-24T15:36:00+00:00",
+            4.0421
+          ],
+          [
+            "2026-12-24T15:37:00+00:00",
+            4.1768
+          ],
+          [
+            "2026-12-24T15:38:00+00:00",
+            4.1417
+          ],
+          [
+            "2026-12-24T15:39:00+00:00",
+            4.1554
+          ],
+          [
+            "2026-12-24T15:40:00+00:00",
+            4.0516
+          ],
+          [
+            "2026-12-24T15:41:00+00:00",
+            4.1616
+          ],
+          [
+            "2026-12-24T15:42:00+00:00",
+            3.7134
+          ],
+          [
+            "2026-12-24T15:43:00+00:00",
+            4.1125
+          ],
+          [
+            "2026-12-24T15:44:00+00:00",
+            3.9887
+          ],
+          [
+            "2026-12-24T15:45:00+00:00",
+            4.0949
+          ],
+          [
+            "2026-12-24T15:46:00+00:00",
+            3.7934
+          ],
+          [
+            "2026-12-24T15:47:00+00:00",
+            4.0341
+          ],
+          [
+            "2026-12-24T15:48:00+00:00",
+            3.9183
+          ],
+          [
+            "2026-12-24T15:49:00+00:00",
+            4.0392
+          ],
+          [
+            "2026-12-24T15:50:00+00:00",
+            4.1202
+          ],
+          [
+            "2026-12-24T15:51:00+00:00",
+            3.9556
+          ],
+          [
+            "2026-12-24T15:52:00+00:00",
+            3.9069
+          ],
+          [
+            "2026-12-24T15:53:00+00:00",
+            3.9153
+          ],
+          [
+            "2026-12-24T15:54:00+00:00",
+            4.1528
+          ],
+          [
+            "2026-12-24T15:55:00+00:00",
+            4.1662
+          ],
+          [
+            "2026-12-24T15:56:00+00:00",
+            3.8964
+          ],
+          [
+            "2026-12-24T15:57:00+00:00",
+            3.737
+          ],
+          [
+            "2026-12-24T15:58:00+00:00",
+            4.0238
+          ],
+          [
+            "2026-12-24T15:59:00+00:00",
+            3.8992
+          ],
+          [
+            "2026-12-24T16:00:00+00:00",
+            4.076
+          ],
+          [
+            "2026-12-24T16:01:00+00:00",
+            3.8366
+          ],
+          [
+            "2026-12-24T16:02:00+00:00",
+            4.1745
+          ],
+          [
+            "2026-12-24T16:03:00+00:00",
+            4.1003
+          ],
+          [
+            "2026-12-24T16:04:00+00:00",
+            4.0774
+          ],
+          [
+            "2026-12-24T16:05:00+00:00",
+            3.8335
+          ],
+          [
+            "2026-12-24T16:06:00+00:00",
+            3.8138
+          ],
+          [
+            "2026-12-24T16:07:00+00:00",
+            3.8424
+          ],
+          [
+            "2026-12-24T16:08:00+00:00",
+            3.9595
+          ],
+          [
+            "2026-12-24T16:09:00+00:00",
+            4.2109
+          ],
+          [
+            "2026-12-24T16:10:00+00:00",
+            4.1304
+          ],
+          [
+            "2026-12-24T16:11:00+00:00",
+            3.7849
+          ],
+          [
+            "2026-12-24T16:12:00+00:00",
+            4.0193
+          ],
+          [
+            "2026-12-24T16:13:00+00:00",
+            4.0675
+          ],
+          [
+            "2026-12-24T16:14:00+00:00",
+            3.8364
+          ],
+          [
+            "2026-12-24T16:15:00+00:00",
+            4.2373
+          ],
+          [
+            "2026-12-24T16:16:00+00:00",
+            4.0232
+          ],
+          [
+            "2026-12-24T16:17:00+00:00",
+            3.9098
+          ],
+          [
+            "2026-12-24T16:18:00+00:00",
+            3.9579
+          ],
+          [
+            "2026-12-24T16:19:00+00:00",
+            3.9468
+          ],
+          [
+            "2026-12-24T16:20:00+00:00",
+            3.9416
+          ],
+          [
+            "2026-12-24T16:21:00+00:00",
+            3.938
+          ],
+          [
+            "2026-12-24T16:22:00+00:00",
+            8.4354
+          ],
+          [
+            "2026-12-24T16:23:00+00:00",
+            11.5002
+          ],
+          [
+            "2026-12-24T16:24:00+00:00",
+            14.5186
+          ],
+          [
+            "2026-12-24T16:25:00+00:00",
+            17.3666
+          ],
+          [
+            "2026-12-24T16:26:00+00:00",
+            20.3675
+          ],
+          [
+            "2026-12-24T16:27:00+00:00",
+            23.5058
+          ],
+          [
+            "2026-12-24T16:28:00+00:00",
+            26.5913
+          ],
+          [
+            "2026-12-24T16:29:00+00:00",
+            29.5578
+          ],
+          [
+            "2026-12-24T16:30:00+00:00",
+            32.5286
+          ],
+          [
+            "2026-12-24T16:31:00+00:00",
+            35.2978
+          ]
+        ],
+        "onset": "2026-12-24T16:22:00+00:00",
+        "persistent": true
+      },
+      "digest": "f0559f46f22618791417eba701d35dbd9ec62877cbe02185513151b4b5c3d2ea"
+    },
+    {
+      "id": "PAST-34464B",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Weight field renamed without notice",
+      "source": "",
+      "data": {
+        "id": "past-01",
+        "title": "Weight field renamed without notice",
+        "domain": "schema_contract",
+        "symptoms": "missing columns unknown identifier in loader, model failures, stale dashboard",
+        "root_cause": "Producer renamed a payload field; loader still read the old name",
+        "resolution": "Alias restored, two hours replayed",
+        "minutes_to_resolve": 74,
+        "synthetic": true,
+        "similarity": 0.081
+      },
+      "digest": "34464b4f43dfb184f6508580e1aa66c395f0964532e85de685a81d97c37f7141"
+    },
+    {
+      "id": "PAST-4E3A81",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Worker killed after limit was lowered",
+      "source": "",
+      "data": {
+        "id": "past-06",
+        "title": "Worker killed after limit was lowered",
+        "domain": "infra_config",
+        "symptoms": "OOMKilled exit code 137 restarts",
+        "root_cause": "Memory limit set below normal peak",
+        "resolution": "Limit restored",
+        "minutes_to_resolve": 22,
+        "synthetic": true,
+        "similarity": 0.083
+      },
+      "digest": "4e3a81031675d064b4061080c2eaf87bd230b961f1f93603069db2d6168b31c3"
+    },
+    {
+      "id": "PAST-F76040",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Carrier login expired over a weekend",
+      "source": "",
+      "data": {
+        "id": "past-03",
+        "title": "Carrier login expired over a weekend",
+        "domain": "auth_connectivity",
+        "symptoms": "invalid_grant, 401 unauthorized, throughput halved",
+        "root_cause": "Client credential reached its expiry date with no alert",
+        "resolution": "Credential renewed by its owner, expiry alert added",
+        "minutes_to_resolve": 133,
+        "synthetic": true,
+        "similarity": 0.268
+      },
+      "digest": "f7604091d0f71d0babf9e6a58c1bc233f4da4d1b434da86d1536a2af63f22a4a"
+    },
+    {
+      "id": "RUN-31D959",
+      "kind": "RUN",
+      "tool": "get_pipeline_runs",
+      "service": "dbt",
+      "ts": "2026-12-24T16:21:00Z",
+      "title": "dbt_hourly failed 3 of 3 runs",
+      "source": "UNLABELLED",
+      "data": {
+        "job": "dbt_hourly",
+        "failed": 3,
+        "runs": 3,
+        "error": "column \"hub_id\" does not exist in stg_raw_inventory"
+      },
+      "digest": "31d959da0852f2596f0710308a0434cdb3e1cc2a43fce286ebfb7459af4d2187"
+    },
+    {
+      "id": "RUNBOOK-8C63FA",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "New release raises an unhandled error",
+      "source": "",
+      "data": {
+        "id": "rb-code-defect",
+        "title": "New release raises an unhandled error",
+        "domain": "code_defect",
+        "signals": "traceback typeerror valueerror nullpointerexception exception release deploy unhandled stack",
+        "steps": [
+          {
+            "action": "Roll {service} back to the release before the change to {entity}",
+            "risks": "Medium. Other changes in that release are lost too",
+            "impact": "Stops the errors quickly",
+            "validation": "Error rate returns to baseline within 5 minutes of the rollback",
+            "rollback": "Redeploy the current release"
+          },
+          {
+            "action": "Add a test for the failing input, then ship a fix",
+            "risks": "Low",
+            "impact": "Permanent repair",
+            "validation": "The new test fails on the old code and passes on the fix",
+            "rollback": "Revert the fix"
+          }
+        ],
+        "summary": "Use when errors start right after a release and the trace points at changed code.",
+        "similarity": 0.106
+      },
+      "digest": "8c63fabc4bd5fd90cca1b1a10344ba0b6cfe758cb5446c800bd9b7936a27b410"
+    },
+    {
+      "id": "RUNBOOK-AB65C2",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Producer changed a column that consumers still read",
+      "source": "",
+      "data": {
+        "id": "rb-schema-contract",
+        "title": "Producer changed a column that consumers still read",
+        "domain": "schema_contract",
+        "signals": "missing columns unknown identifier column does not exist renamed column removed column type mismatch schema registry incompatible",
+        "steps": [
+          {
+            "action": "Restore {entity} as an alias or duplicate field in the producer ({service}) so old readers work again",
+            "risks": "Low. Both names exist for a while and can drift if only one is written",
+            "impact": "Loads and downstream models recover without edits to every consumer",
+            "validation": "Insert errors return to baseline for 10 minutes and the schema diff shows both columns",
+            "rollback": "Remove the alias; the producer returns to its current state"
+          },
+          {
+            "action": "Replay the batches that failed while the column was missing",
+            "risks": "Medium. A replay without deduplication can double count",
+            "impact": "Fills the gap in downstream tables",
+            "validation": "Row counts per hour match the source for the affected window",
+            "rollback": "Delete the replayed partition and reload it from the archive"
+          },
+          {
+            "action": "Add a contract check for this table to the producer's release pipeline",
+            "risks": "Low. May block releases until exceptions are agreed",
+            "impact": "Prevents the same class of failure",
+            "validation": "A test rename fails the pipeline",
+            "rollback": "Disable the check"
+          }
+        ],
+        "summary": "Use when a table or payload changed shape and loaders or models fail on the old name. Restore the contract first, then migrate readers.",
+        "similarity": 0.27
+      },
+      "digest": "ab65c2b3488657b647fdf6638edfd146f3fa9d68995f85c48b8f5c53ce0cae50"
+    },
+    {
+      "id": "RUNBOOK-E409C0",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "A model or query change is invalid",
+      "source": "",
+      "data": {
+        "id": "rb-sql-dbt",
+        "title": "A model or query change is invalid",
+        "domain": "sql_dbt",
+        "signals": "database error in model syntax error ambiguous column compilation error dbt run failed relation does not exist",
+        "steps": [
+          {
+            "action": "Revert the last change to {entity}",
+            "risks": "Low. The previous logic returns",
+            "impact": "Model builds again",
+            "validation": "The model builds in a development target, then in the hourly run",
+            "rollback": "Re-apply the change"
+          },
+          {
+            "action": "Rebuild {entity} and everything that reads from it",
+            "risks": "Medium. Extra query load",
+            "impact": "Refreshes stale tables",
+            "validation": "Freshness returns to normal and row counts match the last good run",
+            "rollback": "Restore the previous table version"
+          },
+          {
+            "action": "Compile changed models in CI before merge",
+            "risks": "Low",
+            "impact": "Catches this before release",
+            "validation": "A deliberately broken model fails CI",
+            "rollback": "Disable the CI step"
+          }
+        ],
+        "summary": "Use when the warehouse is healthy but a model fails to compile or run after a change.",
+        "similarity": 0.235
+      },
+      "digest": "e409c0fc1d776b00e3e34e13b430b8f28c8594d7baef85d09e35d9b1e78a1e68"
+    },
+    {
+      "id": "RUNBOOK-FBEBDD",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Data arrived incomplete or with too many nulls",
+      "source": "",
+      "data": {
+        "id": "rb-data-quality",
+        "title": "Data arrived incomplete or with too many nulls",
+        "domain": "data_quality",
+        "signals": "null ratio row count missing rows returned 0 rows partition missing incomplete feed duplicate stock inventory",
+        "steps": [
+          {
+            "action": "Flag {entity} as incomplete so dashboards show a warning instead of wrong totals",
+            "risks": "Low. Users see a banner",
+            "impact": "Stops decisions based on partial data",
+            "validation": "The banner appears on every dependent tile",
+            "rollback": "Remove the flag"
+          },
+          {
+            "action": "Ask the owner of {service} to re-export the missing partition",
+            "risks": "Low",
+            "impact": "Restores complete data",
+            "validation": "Null ratio and row count are back within their limits",
+            "rollback": "Keep the previous partition until the new one passes checks"
+          },
+          {
+            "action": "Re-run downstream models for the affected window",
+            "risks": "Medium. Heavy query load at peak hours",
+            "impact": "Corrects published figures",
+            "validation": "Totals reconcile with the source system",
+            "rollback": "Restore the previous table version"
+          }
+        ],
+        "summary": "Use when jobs succeed but checks fail. The pipeline is healthy; the content is not.",
+        "similarity": 0.122
+      },
+      "digest": "fbebdd526a905e286a1793ceb0e278f088b99e5162d463d89605be81f5b0664a"
+    },
+    {
+      "id": "SCHEMA-5E3293",
+      "kind": "SCHEMA",
+      "tool": "list_tables",
+      "service": "",
+      "ts": null,
+      "title": "Catalog lists 4 tables",
+      "source": "",
+      "data": {
+        "catalog": {
+          "fct_deliveries": {
+            "owner": "dbt",
+            "columns": [
+              "delivered_at",
+              "hub_id",
+              "is_late",
+              "shipment_id"
+            ]
+          },
+          "raw_inventory": {
+            "owner": "inventory-db",
+            "columns": [
+              "hub_id",
+              "hub_id_v2",
+              "qty_on_hand",
+              "reorder_point",
+              "sku",
+              "updated_at"
+            ]
+          },
+          "raw_scans": {
+            "owner": "source-api",
+            "columns": [
+              "hub_id",
+              "scan_id",
+              "scan_type",
+              "scanned_at",
+              "shipment_id"
+            ]
+          },
+          "raw_shipments": {
+            "owner": "source-api",
+            "columns": [
+              "dest_hub",
+              "eta_utc",
+              "origin_hub",
+              "shipment_id",
+              "status_code",
+              "weight_kg"
+            ]
+          }
+        }
+      },
+      "digest": "5e3293a5df2832d458ec5824683e2ad5d462250e560ae7d541e6f32b19d0aa41"
+    },
+    {
+      "id": "SCHEMA-A0615B",
+      "kind": "SCHEMA",
+      "tool": "get_schema_diff",
+      "service": "inventory-db",
+      "ts": "2026-12-24T16:18:00Z",
+      "title": "raw_inventory: hub_id became hub_id_v2",
+      "source": "UNLABELLED",
+      "data": {
+        "table": "raw_inventory",
+        "removed": [
+          "hub_id"
+        ],
+        "added": [
+          "hub_id_v2"
+        ],
+        "retyped": {},
+        "likely_renames": [
+          [
+            "hub_id",
+            "hub_id_v2"
+          ]
+        ]
+      },
+      "digest": "a0615b62348aa6192373acb7e0aff07caa9730e462f2eec6412ef37caa4a4e9c"
+    }
+  ]
+}

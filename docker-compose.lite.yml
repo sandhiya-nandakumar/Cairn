@@ -1,0 +1,11 @@
+# One container, no make:  docker compose -f docker-compose.lite.yml up -d --build --wait
+name: cairn-lite
+services:
+  cairn:
+    build: {context: ., dockerfile: deploy/Dockerfile.lite}
+    hostname: cairn-container   # the name shown beside its LIVE metrics
+    env_file: [{path: .env, required: false}]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [data:/data]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"], interval: 5s, timeout: 4s, retries: 24, start_period: 30s}
+volumes: {data: {}}

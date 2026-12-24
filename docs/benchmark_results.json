@@ -1,0 +1,36 @@
+{
+  "machine": "x86_64, 2 cores",
+  "engine": "embedded ClickHouse 26.12.1.1",
+  "log_rows": 1000000,
+  "seed_seconds": 0.93,
+  "bytes_per_row_on_disk": 14.5,
+  "loader_rows_per_second": 131361,
+  "kafka_protocol": {
+    "broker": "librdkafka mock, not Redpanda",
+    "events": 20000,
+    "producer_events_per_second": 49554,
+    "end_to_end_events_per_second": 6970,
+    "lost": 0
+  },
+  "tool_p95_ms": {
+    "get_metrics_rollup": 33.9,
+    "query_error_clusters": 10.6,
+    "get_schema_diff": 5.5,
+    "get_recent_commits": 6.0,
+    "get_pipeline_runs": 6.1,
+    "get_data_quality": 6.1,
+    "get_dependencies": 2.1,
+    "list_tables": 4.2,
+    "get_log_samples": 6.5
+  },
+  "investigation_ms": {
+    "median": 202,
+    "p95": 236
+  },
+  "tool_calls_per_investigation": 18,
+  "model_tokens": 0,
+  "model_versions": [
+    "cairn-rules-1.1"
+  ],
+  "investigations": 30
+}

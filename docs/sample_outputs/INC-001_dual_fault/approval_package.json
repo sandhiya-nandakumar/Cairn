@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-001",
+  "run_id": "7f3b4839a91b",
+  "revision": 1,
+  "created_at": "2026-12-24T16:31:58.633085Z",
+  "title": "Broken data contract on inventory-db",
+  "severity": "critical",
+  "status": "DIAGNOSED",
+  "failure_domain": "schema_contract",
+  "data_origin": {
+    "label": "MIXED",
+    "cited_evidence": {
+      "SIMULATED": 1,
+      "UNLABELLED": 10
+    },
+    "live_services": []
+  },
+  "root_service": "inventory-db",
+  "root_cause": "hub_id was renamed to hub_id_v2 in raw_inventory in commit 70cdc5b, and readers still use the old shape. First error: Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3467 (UNKNOWN_IDENTIFIER)",
+  "causal_chain": [
+    {
+      "order": 1,
+      "ts": "2026-12-24T16:17:00Z",
+      "service": "inventory-db",
+      "event": "70cdc5b refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "evidence_ids": [
+        "GIT-310EBE"
+      ]
+    },
+    {
+      "order": 2,
+      "ts": "2026-12-24T16:18:00Z",
+      "service": "inventory-db",
+      "event": "raw_inventory: hub_id became hub_id_v2",
+      "evidence_ids": [
+        "SCHEMA-A0615B"
+      ]
+    },
+    {
+      "order": 3,
+      "ts": "2026-12-24T16:19:00Z",
+      "service": "clickhouse",
+      "event": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER) and insert_errors rose from 0.198 to 30.4, rows_inserted_per_min fell from 56,724 to 29,589",
+      "evidence_ids": [
+        "LOG-B25A46",
+        "METRIC-4BF494",
+        "METRIC-D65415"
+      ]
+    },
+    {
+      "order": 4,
+      "ts": "2026-12-24T16:21:00Z",
+      "service": "dbt",
+      "event": "dbt_hourly failed 3 of 3 runs and models_failed rose from 0 to 2.27",
+      "evidence_ids": [
+        "RUN-31D959",
+        "LOG-7CD4EE",
+        "METRIC-EFBDD2"
+      ]
+    },
+    {
+      "order": 5,
+      "ts": "2026-12-24T16:22:00Z",
+      "service": "bi-dashboard",
+      "event": "freshness_min rose from 4.02 to 35.3",
+      "evidence_ids": [
+        "METRIC-F0559F"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-24T16:17:00Z",
+      "service": "inventory-db",
+      "event": "70cdc5b refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "evidence_id": "GIT-310EBE"
+    },
+    {
+      "ts": "2026-12-24T16:18:00Z",
+      "service": "inventory-db",
+      "event": "raw_inventory: hub_id became hub_id_v2",
+      "evidence_id": "SCHEMA-A0615B"
+    },
+    {
+      "ts": "2026-12-24T16:19:00Z",
+      "service": "clickhouse",
+      "event": "insert_errors rose from 0.198 to 30.4",
+      "evidence_id": "METRIC-4BF494"
+    },
+    {
+      "ts": "2026-12-24T16:19:01.924000Z",
+      "service": "clickhouse",
+      "event": "325 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+      "evidence_id": "LOG-B25A46"
+    },
+    {
+      "ts": "2026-12-24T16:20:00Z",
+      "service": "clickhouse",
+      "event": "rows_inserted_per_min fell from 56,724 to 29,589",
+      "evidence_id": "METRIC-D65415"
+    },
+    {
+      "ts": "2026-12-24T16:21:00Z",
+      "service": "auth-service",
+      "event": "token_refresh_success fell from 0.999 to 0.481",
+      "evidence_id": "METRIC-3ADC5E"
+    },
+    {
+      "ts": "2026-12-24T16:21:00Z",
+      "service": "dbt",
+      "event": "models_failed rose from 0 to 2.27",
+      "evidence_id": "METRIC-EFBDD2"
+    },
+    {
+      "ts": "2026-12-24T16:21:00Z",
+      "service": "dbt",
+      "event": "dbt_hourly failed 3 of 3 runs",
+      "evidence_id": "RUN-31D959"
+    },
+    {
+      "ts": "2026-12-24T16:21:01.575000Z",
+      "service": "auth-service",
+      "event": "132 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+      "evidence_id": "LOG-32CC20"
+    },
+    {
+      "ts": "2026-12-24T16:21:05.249000Z",
+      "service": "dbt",
+      "event": "66 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+      "evidence_id": "LOG-7CD4EE"
+    },
+    {
+      "ts": "2026-12-24T16:22:00Z",
+      "service": "source-api",
+      "event": "error_rate rose from 0.004 to 0.349",
+      "evidence_id": "METRIC-D0F477"
+    },
+    {
+      "ts": "2026-12-24T16:22:00Z",
+      "service": "source-api",
+      "event": "requests_per_min fell from 1,192 to 773",
+      "evidence_id": "METRIC-E5C3C1"
+    },
+    {
+      "ts": "2026-12-24T16:22:00Z",
+      "service": "bi-dashboard",
+      "event": "freshness_min rose from 4.02 to 35.3",
+      "evidence_id": "METRIC-F0559F"
+    },
+    {
+      "ts": "2026-12-24T16:22:01.901000Z",
+      "service": "source-api",
+      "event": "220 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+      "evidence_id": "LOG-04029F"
+    },
+    {
+      "ts": "2026-12-24T16:22:07Z",
+      "service": "inventory-db",
+      "event": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "evidence_id": "LOG-618628"
+    },
+    {
+      "ts": "2026-12-24T16:22:07Z",
+      "service": "inventory-db",
+      "event": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "LOG-6D52C6"
+    },
+    {
+      "ts": "2026-12-24T16:23:00Z",
+      "service": "redpanda",
+      "event": "throughput_rps fell from 951 to 536",
+      "evidence_id": "METRIC-061B57"
+    }
+  ],
+  "blast_radius": [
+    "auth-service",
+    "bi-dashboard",
+    "clickhouse",
+    "dbt",
+    "inventory-db",
+    "redpanda",
+    "source-api"
+  ],
+  "concurrent_faults": [
+    {
+      "root_cause": "auth-service is where the failure starts: OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-24T16:21:00Z. No related change was found.",
+      "failure_domain": "auth_connectivity",
+      "root_service": "auth-service",
+      "evidence_ids": [
+        "LOG-32CC20",
+        "LOG-04029F"
+      ]
+    }
+  ],
+  "alternatives_considered": [
+    "SQL or dbt model: some error text fits, but it is weaker or appears further downstream"
+  ],
+  "confidence": {
+    "score": 0.97,
+    "level": "high",
+    "factors": {
+      "corroboration": 1.0,
+      "temporal_alignment": 1.0,
+      "citation_validity": 1.0,
+      "penalty": 0.0
+    },
+    "caps": []
+  },
+  "verification": {
+    "passed": true,
+    "cited": 9,
+    "verified": 9,
+    "rejected_ids": [],
+    "unsupported_entities": [],
+    "contradictions": [],
+    "confidence": {
+      "score": 0.97,
+      "level": "high",
+      "factors": {
+        "corroboration": 1.0,
+        "temporal_alignment": 1.0,
+        "citation_validity": 1.0,
+        "penalty": 0.0
+      },
+      "caps": []
+    }
+  },
+  "evidence_ids": [
+    "GIT-310EBE",
+    "SCHEMA-A0615B",
+    "LOG-B25A46",
+    "METRIC-4BF494",
+    "METRIC-D65415",
+    "RUN-31D959",
+    "LOG-7CD4EE",
+    "METRIC-EFBDD2",
+    "METRIC-F0559F"
+  ],
+  "missing_evidence": [],
+  "remediation": [
+    {
+      "order": 1,
+      "action": "Restore hub_id as an alias or duplicate field in the producer (inventory-db) so old readers work again",
+      "risks": "Low. Both names exist for a while and can drift if only one is written",
+      "impact": "Loads and downstream models recover without edits to every consumer",
+      "validation": "Insert errors return to baseline for 10 minutes and the schema diff shows both columns",
+      "rollback": "Remove the alias; the producer returns to its current state",
+      "source_id": "RUNBOOK-AB65C2"
+    },
+    {
+      "order": 2,
+      "action": "Replay the batches that failed while the column was missing",
+      "risks": "Medium. A replay without deduplication can double count",
+      "impact": "Fills the gap in downstream tables",
+      "validation": "Row counts per hour match the source for the affected window",
+      "rollback": "Delete the replayed partition and reload it from the archive",
+      "source_id": "RUNBOOK-AB65C2"
+    },
+    {
+      "order": 3,
+      "action": "Add a contract check for this table to the producer's release pipeline",
+      "risks": "Low. May block releases until exceptions are agreed",
+      "impact": "Prevents the same class of failure",
+      "validation": "A test rename fails the pipeline",
+      "rollback": "Disable the check",
+      "source_id": "RUNBOOK-AB65C2"
+    }
+  ],
+  "similar_incidents": [],
+  "approval": {
+    "state": "PENDING",
+    "reviewer": null,
+    "note": null,
+    "decided_at": null
+  },
+  "execution_permitted": false,
+  "usage_declaration": {
+    "cairn_version": "1.0.0",
+    "mode": "rules_fallback",
+    "reasoning_mode": "rules_fallback",
+    "models": [
+      {
+        "role": "reasoning",
+        "provider": "offline",
+        "model": "cairn-rules-1.1 (no language model)",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failures": 0,
+        "reported_versions": [
+          "cairn-rules-1.1"
+        ],
+        "latency_ms": 0
+      }
+    ],
+    "model_calls": [],
+    "versions": [
+      "cairn-rules-1.1"
+    ],
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "tool_calls": {
+      "get_dependencies": 1,
+      "get_metrics_rollup": 2,
+      "query_error_clusters": 2,
+      "get_telemetry_coverage": 1,
+      "get_recent_commits": 1,
+      "search_past_incidents": 1,
+      "get_pipeline_runs": 2,
+      "get_data_quality": 2,
+      "list_tables": 1,
+      "get_schema_diff": 1,
+      "get_log_samples": 3,
+      "search_runbooks": 1
+    },
+    "tool_calls_total": 18,
+    "tool_timeouts": 0,
+    "tool_latency_ms": {
+      "get_dependencies": 7,
+      "get_metrics_rollup": 160,
+      "query_error_clusters": 49,
+      "get_telemetry_coverage": 17,
+      "search_past_incidents": 25,
+      "get_recent_commits": 28,
+      "get_pipeline_runs": 48,
+      "get_data_quality": 48,
+      "list_tables": 35,
+      "get_schema_diff": 40,
+      "get_log_samples": 178,
+      "search_runbooks": 8
+    },
+    "external_services": [
+      "ClickHouse (embedded chDB)",
+      "SQLite",
+      "Qdrant (in-process index)"
+    ],
+    "prompt_version": "1.2",
+    "prompts_sha256": {
+      "system": "6642cd6264068b71",
+      "agent": "5b10480cce9b31ef",
+      "synthesis": "bcf9527af4333020"
+    },
+    "config_sha256": "89b9797b7c9b77e0",
+    "configuration": {
+      "window_min": 15,
+      "top_k": 24,
+      "tool_timeout_s": 5.0,
+      "llm_provider": "offline",
+      "window_start": "2026-12-24T16:04:00+00:00",
+      "window_end": "2026-12-24T16:31:58.313742+00:00",
+      "agents": [
+        "LogAgent",
+        "MetricsAgent",
+        "SchemaAgent",
+        "ChangeAgent"
+      ],
+      "embedder": "hashed"
+    },
+    "seed": 7,
+    "seed_sent_to_model": false,
+    "latency_ms": 319
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "past-04",
+  "title": "Uploads blocked by new egress rule",
+  "domain": "gcp",
+  "symptoms": "storage.googleapis.com timed out, object count near zero",
+  "root_cause": "Firewall change removed public egress for the upload subnet",
+  "resolution": "Rule restored for one destination",
+  "minutes_to_resolve": 58,
+  "synthetic": true
+}

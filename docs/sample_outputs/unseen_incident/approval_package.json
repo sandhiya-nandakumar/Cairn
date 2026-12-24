@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-001",
+  "run_id": "bc9fd8ec569c",
+  "revision": 1,
+  "created_at": "2026-12-24T16:32:04.375785Z",
+  "title": "Throttled API on routing-service",
+  "severity": "critical",
+  "status": "DIAGNOSED",
+  "failure_domain": "rate_limit",
+  "data_origin": {
+    "label": "MIXED",
+    "cited_evidence": {
+      "SIMULATED": 2,
+      "UNLABELLED": 4
+    },
+    "live_services": []
+  },
+  "root_service": "routing-service",
+  "root_cause": "The change \"perf: retry tile lookups faster\" in commit b21d09e on routing-service altered tile_lookup, the same name that appears in the errors. First error: HTTP 429 from tile_lookup, attempt 5 of 5 failed, request id 7058, authorization Bearer [MASKED:JWT]",
+  "causal_chain": [
+    {
+      "order": 1,
+      "ts": "2026-12-24T16:18:00Z",
+      "service": "routing-service",
+      "event": "b21d09e perf: retry tile lookups faster",
+      "evidence_ids": [
+        "GIT-3B7A5E"
+      ]
+    },
+    {
+      "order": 2,
+      "ts": "2026-12-24T16:20:00Z",
+      "service": "routing-service",
+      "event": "361 × HTTP <n> from tile_lookup, attempt <n> of <n> failed, request id <n>, authorization Bearer [MASKED:JWT] and error_rate rose from 0.003 to 0.274",
+      "evidence_ids": [
+        "LOG-2E0A05",
+        "METRIC-DE3677"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-24T16:17:00Z",
+      "service": "source-api",
+      "event": "0e57c6d chore: tidy serializer defaults.  [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "GIT-ED9DF7"
+    },
+    {
+      "ts": "2026-12-24T16:18:00Z",
+      "service": "routing-service",
+      "event": "b21d09e perf: retry tile lookups faster",
+      "evidence_id": "GIT-3B7A5E"
+    },
+    {
+      "ts": "2026-12-24T16:19:00Z",
+      "service": "source-api",
+      "event": "raw_shipments: weight_kg changed type Float64 to String",
+      "evidence_id": "SCHEMA-BEF79C"
+    },
+    {
+      "ts": "2026-12-24T16:20:00Z",
+      "service": "clickhouse",
+      "event": "insert_errors rose from 0.202 to 10.6",
+      "evidence_id": "METRIC-4CCDA4"
+    },
+    {
+      "ts": "2026-12-24T16:20:00Z",
+      "service": "routing-service",
+      "event": "error_rate rose from 0.003 to 0.274",
+      "evidence_id": "METRIC-DE3677"
+    },
+    {
+      "ts": "2026-12-24T16:20:00.985000Z",
+      "service": "clickhouse",
+      "event": "146 × Code: <n>. DB::Exception: Cannot parse string '<n> kg' as Float<n>: while converting column weight_kg of table raw_shipments",
+      "evidence_id": "LOG-5E3F0C"
+    },
+    {
+      "ts": "2026-12-24T16:20:04.971000Z",
+      "service": "routing-service",
+      "event": "361 × HTTP <n> from tile_lookup, attempt <n> of <n> failed, request id <n>, authorization Bearer [MASKED:JWT]",
+      "evidence_id": "LOG-2E0A05"
+    },
+    {
+      "ts": "2026-12-24T16:22:00Z",
+      "service": "bi-dashboard",
+      "event": "null_ratio rose from 0.0101 to 0.146",
+      "evidence_id": "METRIC-570B3F"
+    },
+    {
+      "ts": "2026-12-24T16:23:07Z",
+      "service": "source-api",
+      "event": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "evidence_id": "LOG-E7EA7D"
+    },
+    {
+      "ts": "2026-12-24T16:23:07Z",
+      "service": "source-api",
+      "event": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "LOG-F5A600"
+    }
+  ],
+  "blast_radius": [
+    "bi-dashboard",
+    "clickhouse",
+    "routing-service",
+    "source-api"
+  ],
+  "concurrent_faults": [
+    {
+      "root_cause": "weight_kg changed type Float64 to String in raw_shipments in commit 0e57c6d, and readers still use the old shape. First error: Code: 6. DB::Exception: Cannot parse string '583 kg' as Float64: while converting column weight_kg of table raw_shipments",
+      "failure_domain": "schema_contract",
+      "root_service": "source-api",
+      "evidence_ids": [
+        "SCHEMA-BEF79C",
+        "GIT-ED9DF7",
+        "LOG-5E3F0C"
+      ]
+    }
+  ],
+  "alternatives_considered": [],
+  "confidence": {
+    "score": 0.65,
+    "level": "medium",
+    "factors": {
+      "corroboration": 0.67,
+      "temporal_alignment": 1.0,
+      "citation_validity": 1.0,
+      "penalty": 0.0
+    },
+    "caps": [
+      "A tool did not answer (max 65%)"
+    ]
+  },
+  "verification": {
+    "passed": true,
+    "cited": 3,
+    "verified": 3,
+    "rejected_ids": [],
+    "unsupported_entities": [],
+    "contradictions": [],
+    "confidence": {
+      "score": 0.65,
+      "level": "medium",
+      "factors": {
+        "corroboration": 0.67,
+        "temporal_alignment": 1.0,
+        "citation_validity": 1.0,
+        "penalty": 0.0
+      },
+      "caps": [
+        "A tool did not answer (max 65%)"
+      ]
+    }
+  },
+  "evidence_ids": [
+    "GIT-3B7A5E",
+    "LOG-2E0A05",
+    "METRIC-DE3677"
+  ],
+  "missing_evidence": [
+    "get_pipeline_runs timed out after 5s; its findings are not part of this diagnosis"
+  ],
+  "remediation": [
+    {
+      "order": 1,
+      "action": "Lower request concurrency to tile_lookup and honour the retry-after value",
+      "risks": "Low. Slower processing",
+      "impact": "Calls succeed again within the current quota",
+      "validation": "Throttled responses fall below 1% for 10 minutes",
+      "rollback": "Restore the previous concurrency",
+      "source_id": "RUNBOOK-8BC34F"
+    },
+    {
+      "order": 2,
+      "action": "Serve recent responses from cache while the quota recovers",
+      "risks": "Medium. Slightly stale values",
+      "impact": "Keeps the main flow working",
+      "validation": "Cache hit rate rises and errors fall",
+      "rollback": "Turn the cache off",
+      "source_id": "RUNBOOK-8BC34F"
+    },
+    {
+      "order": 3,
+      "action": "Request a higher quota with the measured peak rate",
+      "risks": "Low. May add cost",
+      "impact": "Headroom for growth",
+      "validation": "Provider confirms the new limit",
+      "rollback": "Return to the previous plan",
+      "source_id": "RUNBOOK-8BC34F"
+    }
+  ],
+  "similar_incidents": [],
+  "approval": {
+    "state": "PENDING",
+    "reviewer": null,
+    "note": null,
+    "decided_at": null
+  },
+  "execution_permitted": false,
+  "usage_declaration": {
+    "cairn_version": "1.0.0",
+    "mode": "rules_fallback",
+    "reasoning_mode": "rules_fallback",
+    "models": [
+      {
+        "role": "reasoning",
+        "provider": "offline",
+        "model": "cairn-rules-1.1 (no language model)",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failures": 0,
+        "reported_versions": [
+          "cairn-rules-1.1"
+        ],
+        "latency_ms": 0
+      }
+    ],
+    "model_calls": [],
+    "versions": [
+      "cairn-rules-1.1"
+    ],
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "tool_calls": {
+      "get_dependencies": 1,
+      "get_metrics_rollup": 2,
+      "query_error_clusters": 2,
+      "get_telemetry_coverage": 1,
+      "get_recent_commits": 1,
+      "search_past_incidents": 1,
+      "get_pipeline_runs": 2,
+      "get_data_quality": 2,
+      "list_tables": 1,
+      "get_schema_diff": 1,
+      "get_log_samples": 3,
+      "search_runbooks": 1
+    },
+    "tool_calls_total": 18,
+    "tool_timeouts": 1,
+    "tool_latency_ms": {
+      "get_dependencies": 9,
+      "get_metrics_rollup": 132,
+      "query_error_clusters": 49,
+      "get_telemetry_coverage": 24,
+      "get_pipeline_runs": 5,
+      "search_past_incidents": 25,
+      "get_recent_commits": 29,
+      "get_data_quality": 46,
+      "list_tables": 36,
+      "get_schema_diff": 41,
+      "get_log_samples": 164,
+      "search_runbooks": 6
+    },
+    "external_services": [
+      "ClickHouse (embedded chDB)",
+      "SQLite",
+      "Qdrant (in-process index)"
+    ],
+    "prompt_version": "1.2",
+    "prompts_sha256": {
+      "system": "6642cd6264068b71",
+      "agent": "5b10480cce9b31ef",
+      "synthesis": "bcf9527af4333020"
+    },
+    "config_sha256": "aebd0e679de619b0",
+    "configuration": {
+      "window_min": 15,
+      "top_k": 24,
+      "tool_timeout_s": 5.0,
+      "llm_provider": "offline",
+      "window_start": "2026-12-24T16:05:00+00:00",
+      "window_end": "2026-12-24T16:32:04.100952+00:00",
+      "agents": [
+        "LogAgent",
+        "MetricsAgent",
+        "SchemaAgent",
+        "ChangeAgent"
+      ],
+      "embedder": "hashed"
+    },
+    "seed": 7,
+    "seed_sent_to_model": false,
+    "latency_ms": 275
+  }
+}

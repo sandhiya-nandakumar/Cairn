@@ -1,0 +1,10 @@
+{
+  "id": "past-05",
+  "title": "Stock counts missing for one hub",
+  "domain": "data_quality",
+  "symptoms": "null ratio up, 0 rows for a hub partition, no job failures",
+  "root_cause": "Hub system exported an empty file during its own upgrade",
+  "resolution": "File re-exported and models re-run",
+  "minutes_to_resolve": 96,
+  "synthetic": true
+}

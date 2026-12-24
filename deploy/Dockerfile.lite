@@ -1,0 +1,12 @@
+# The whole demo in one container: API, simulator and UI. The same program as `make lite`, so it needs no `make`.
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 CAIRN_DATA_DIR=/data
+WORKDIR /app
+COPY backend/pyproject.toml backend/
+COPY backend/cairn backend/cairn
+RUN pip install -e "backend[lite,sim]" && useradd -r -m -u 10001 cairn && mkdir /data && chown cairn /data
+COPY data_sim data_sim
+COPY knowledge knowledge
+COPY frontend frontend
+USER cairn
+CMD ["uvicorn", "cairn.lite:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
