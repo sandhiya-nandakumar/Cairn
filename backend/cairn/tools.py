@@ -38,6 +38,11 @@ class Search(BaseModel):
     limit: int = Field(default=3, ge=1, le=8)
 
 
+class Before(Window):
+    signatures: list[str] = Field(min_length=1, max_length=8)
+    pivot: datetime  # the moment the suspected cause took effect
+
+
 class Samples(Window):
     signature: str = Field(pattern=r"^[a-j]{1,20}$")
 
@@ -112,10 +117,10 @@ class Toolbox:
         p = {"lo": a.start.astimezone(UTC), "hi": a.end.astimezone(UTC), "svc": a.services} if a else {}
         return self.wh.query(sql, p | extra, self.t)
 
-    def origins(self) -> dict[str, str]:
-        """service -> LIVE or SIMULATED, refreshed every 20 seconds. Unknown services stay unlabelled, never assumed."""
+    def origins(self, want: str = "") -> dict[str, str]:
+        """service -> LIVE or SIMULATED, refreshed every 20 seconds, or at once when it is empty or `want` is not in it. Unknown services stay unlabelled, never assumed."""
         at, known = getattr(self, "_origins", (0.0, {}))
-        if time.monotonic() - at > 20 or not at:
+        if time.monotonic() - at > (20 if known and (not want or want in known) else .25) or not at:
             try: known = {r["service"]: r["origin"] for r in self.q("SELECT service, max(origin) AS origin FROM cairn.sources GROUP BY service LIMIT 2000")}
             except Exception: pass
             self._origins = (time.monotonic(), known)
@@ -123,7 +128,7 @@ class Toolbox:
 
     def origin(self, e: Evidence) -> str:
         if not e.service: return ""
-        got = e.data.get("origin") if e.kind == "GIT" else self.origins().get(e.service)
+        got = e.data.get("origin") if e.kind == "GIT" else self.origins(e.service).get(e.service)
         return got if got in ("LIVE", "SIMULATED") else "UNLABELLED"
 
     def rollup_rows(self, lo, hi, services=()):
@@ -207,12 +212,32 @@ WHERE ts >= {lo:DateTime('UTC')} AND ts < {hi:DateTime('UTC')} AND (empty({svc:A
 
     def get_telemetry_coverage(self, a: Window):
         """How much data exists per service. Silence only means health when there was something to hear."""
-        logs = {r["service"]: int(r["n"]) for r in self.q("SELECT service, count() AS n FROM cairn.logs WHERE ts >= {lo:DateTime('UTC')} AND ts < {hi:DateTime('UTC')} GROUP BY service LIMIT 1000", a)}
-        pts = {r["service"]: int(r["n"]) for r in self.q("SELECT service, sum(points) AS n FROM cairn.metrics_1m WHERE minute >= toStartOfMinute({lo:DateTime('UTC')}) AND minute <= {hi:DateTime('UTC')} GROUP BY service LIMIT 1000", a)}
+        lr = self.q("SELECT service, countIf(ts >= {lo:DateTime('UTC')}) AS n, countIf(ts < {lo:DateTime('UTC')}) AS before, max(ts) AS last FROM cairn.logs WHERE ts >= {lo:DateTime('UTC')} - INTERVAL 1 HOUR AND ts < {hi:DateTime('UTC')} GROUP BY service LIMIT 1000", a)
+        mr = self.q("SELECT service, sumIf(points, minute >= toStartOfMinute({lo:DateTime('UTC')})) AS n, sumIf(points, minute < toStartOfMinute({lo:DateTime('UTC')})) AS before, max(minute) AS last FROM cairn.metrics_1m WHERE minute >= {lo:DateTime('UTC')} - INTERVAL 1 HOUR AND minute <= {hi:DateTime('UTC')} GROUP BY service LIMIT 1000", a)
+        logs, pts = ({r["service"]: int(r["n"]) for r in rows if int(r["n"])} for rows in (lr, mr))
+        # A feed that dies half-way still answers every query. Compare the gap at the end with the rate an hour earlier.
+        stopped = []
+        for feed, rows in (("logs", lr), ("metrics", mr)):
+            for r in rows:
+                gap = (a.end - ts(r["last"])).total_seconds() / 60
+                if gap >= 5 and int(r["before"]) / 60 * gap >= 10: stopped.append({"service": r["service"], "feed": feed, "last": r["last"], "expected_since": round(int(r["before"]) / 60 * gap)})
+        feeds = {"logs": sum(int(r["n"]) + int(r["before"]) for r in lr), "metrics": sum(int(r["n"]) + int(r["before"]) for r in mr)}
+        for r in self.q(" UNION ALL ".join(f"SELECT '{t}' AS feed, count() AS n FROM cairn.{t} WHERE {c} >= {{hi:DateTime('UTC')}} - INTERVAL 1 DAY" for t, c in (("pipeline_runs", "ts"), ("dq_checks", "ts"), ("schema_snapshots", "captured_at"), ("commits", "ts"))) + " LIMIT 10", a): feeds[r["feed"]] = int(r["n"])
         want = a.services or sorted(set(logs) | set(pts))
         cov = {s: {"log_lines": logs.get(s, 0), "metric_points": pts.get(s, 0)} for s in want}
         silent = [s for s, c in cov.items() if not any(c.values())]
-        return [make("COVER", "get_telemetry_coverage", f"No telemetry from {', '.join(silent)}" if silent else f"Telemetry present for {len(cov)} services", {"services": cov, "silent": silent})]
+        return [make("COVER", "get_telemetry_coverage", f"No telemetry from {', '.join(silent)}" if silent else f"Telemetry present for {len(cov)} services", {"services": cov, "silent": silent, "stopped": sorted(stopped, key=lambda s: (s["service"], s["feed"])), "feeds": feeds})]
+
+    def get_prior_occurrences(self, a: Before):
+        """Tries to prove a diagnosis wrong: were these same errors already there before the suspected cause?"""
+        rows = self.q("""SELECT sum(b) AS before, sum(a) AS after, max(b) AS peak, argMax(t, b) AS peak_at FROM (
+SELECT toStartOfInterval(minute, INTERVAL 15 MINUTE) AS t, sumIf(hits, minute < {at:DateTime('UTC')}) AS b, sumIf(hits, minute >= {at:DateTime('UTC')}) AS a
+FROM cairn.error_clusters_1m WHERE minute >= {lo:DateTime('UTC')} AND minute <= {hi:DateTime('UTC')} AND service IN {svc:Array(String)}
+  AND signature IN (SELECT arrayJoin(arrayMap(x -> toUInt64(x), {sig:Array(String)}))) GROUP BY t) LIMIT 1""", a, at=a.pivot.astimezone(UTC), sig=[s.translate(TO_DIGITS) for s in a.signatures if re.fullmatch("[a-j]{1,20}", s)])
+        before, after, peak = (int(rows[0][k]) for k in ("before", "after", "peak"))
+        m0, m1 = max((a.pivot - a.start).total_seconds() / 60, 1), max((a.end - a.pivot).total_seconds() / 60, 1)
+        return [make("PROBE", "get_prior_occurrences", f"The same errors: {before} lines in the {m0 / 60:.0f} h before, {after} lines after",
+                     {"before": before, "after": after, "busiest_15_min_before": peak, "busiest_at": rows[0]["peak_at"] if peak else "", "minutes_before": round(m0), "minutes_after": round(m1), "pivot": a.pivot.isoformat(), "services": a.services})]
 
     def get_dependencies(self, a: Nothing):
         rows = self.q("SELECT DISTINCT upstream, downstream, kind FROM cairn.dependencies ORDER BY upstream, downstream LIMIT 2000")
@@ -248,6 +273,7 @@ REGISTRY: dict[str, tuple[type[BaseModel], str]] = {
     "get_metrics_rollup": (Window, "1-minute metric rollups that left their normal range"),
     "get_recent_commits": (Window, "Commits and config changes in a window"),
     "get_telemetry_coverage": (Window, "How many log lines and metric points each service sent"),
+    "get_prior_occurrences": (Before, "Whether the same errors already existed before a suspected cause"),
     "get_dependencies": (Nothing, "Upstream and downstream service links"),
     "get_pipeline_runs": (Window, "Failed pipeline runs"),
     "get_data_quality": (Window, "Failed data-quality checks"),
@@ -268,6 +294,7 @@ class Gateway:
         self.ledger: dict[str, Evidence] = {}
         self.calls: Counter[str] = Counter()
         self.missing: list[str] = []
+        self.failed: set[str] = set()
         self.ms: Counter[str] = Counter()
 
     async def call(self, agent: str, tool: str, **args: Any) -> list[Evidence]:
@@ -287,6 +314,7 @@ class Gateway:
             self.ms[tool] += int((time.perf_counter() - t0) * 1000)
             why = f"timed out after {self.timeout:g}s" if isinstance(e, (asyncio.TimeoutError, TimeoutError)) else f"failed ({type(e).__name__})"
             note = f"{tool} {why}; its findings are not part of this diagnosis"
+            self.failed.add(tool)
             if note not in self.missing: self.missing.append(note)
             self.state.audit(agent, "tool.error", self.iid, {"tool": tool, "error": str(e)[:200]})
             await self.emit("tool.end", {"agent": agent, "tool": tool, "ok": False, "ms": int((time.perf_counter() - t0) * 1000), "note": why})
@@ -300,6 +328,8 @@ class Gateway:
     def _admit(self, agent: str, e: Evidence) -> Evidence:
         (title, data), found = clean([e.title, e.data])
         e = make(e.kind, e.tool, title, data, e.service, e.ts).model_copy(update={"source": self.box.origin(e)})
+        if (twin := self.ledger.get(e.id)) and twin.digest != e.digest:  # two facts, one short id: lengthen the second so neither is lost
+            e = e.model_copy(update={"id": f"{e.kind}-{e.digest[:12].upper()}"})
         if e.id not in self.ledger:
             self.ledger[e.id] = e
             self.state.save_evidence(self.iid, self.rid, e)

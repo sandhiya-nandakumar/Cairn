@@ -15,7 +15,10 @@ from pathlib import Path
 
 import yaml
 
-from .models import ChainStep, ConcurrentFault, Diagnosis, Domain, Evidence, Hypothesis, RemediationStep, TimelineEvent
+from .models import ChainStep, ConcurrentFault, Diagnosis, Domain, Evidence, Hypothesis, TimelineEvent
+
+
+SKEW = timedelta(seconds=60)  # clocks on two machines may disagree by this much; closer than this, order is not proven
 
 
 @lru_cache
@@ -126,7 +129,7 @@ def candidates(ledger: dict[str, Evidence]) -> list[Fault]:
     # 1. changes whose identifiers appear in later errors at or below the changed service
     for c in sorted(changes, key=lambda e: (e.kind != "SCHEMA", e.ts)):
         ids = identifiers(change_text(c), ignore) | ({x.lower() for k in ("removed", "added") for x in c.data[k]} if c.kind == "SCHEMA" else set())
-        hits = [s for s in symptoms if s.service in down[c.service] and s.onset >= c.ts - timedelta(minutes=1) and s.idents & ids]
+        hits = [s for s in symptoms if s.service in down[c.service] and s.onset >= c.ts - SKEW and s.idents & ids]
         if not hits: continue
         shared = set().union(*[s.idents & ids for s in hits])
         twin = next((f for f in faults if f.shared & shared and (f.root == c.service or c.service in down[f.root])), None)
@@ -254,14 +257,3 @@ def concurrent(faults: list[Fault], skip: int = 1) -> list[ConcurrentFault]:
 def timeline(ledger) -> list[TimelineEvent]:
     ev = [e for e in ledger.values() if e.ts and e.kind in ("LOG", "METRIC", "SCHEMA", "GIT", "DQ", "RUN") and e.tool != "get_log_samples"]
     return [TimelineEvent(ts=e.ts, service=e.service, event=e.title[:200], evidence_id=e.id) for e in sorted(ev, key=lambda e: (e.ts, e.id))][:40]
-
-
-def remediation(diag: Diagnosis, ledger) -> list[RemediationStep]:
-    """Steps come from the retrieved runbook, filled with entities from the evidence."""
-    books = [e for e in ledger.values() if e.kind == "RUNBOOK" and e.data.get("domain") == diag.failure_domain.value]
-    if not books: return []
-    b = max(books, key=lambda e: e.data["similarity"])
-    entity = diag.entities[0] if diag.entities else diag.root_service
-    fill = lambda t: t.replace("{entity}", entity).replace("{service}", diag.root_service)
-    return [RemediationStep(order=i, source_id=b.id, **{k: fill(s[k]) for k in ("action", "risks", "impact", "validation", "rollback")})
-            for i, s in enumerate(b.data["steps"], 1)]

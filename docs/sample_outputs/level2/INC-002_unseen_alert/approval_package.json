@@ -1,0 +1,422 @@
+{
+  "schema_version": "2.1",
+  "levels": {
+    "level_1_detection_and_diagnosis": [
+      "status",
+      "root_cause",
+      "causal_chain",
+      "timeline",
+      "blast_radius",
+      "concurrent_faults",
+      "causal_order",
+      "falsification",
+      "evidence_coverage",
+      "confidence",
+      "verification",
+      "evidence_ids",
+      "missing_evidence"
+    ],
+    "level_2_recommendation_and_approval": [
+      "remediation_plan",
+      "plan_version",
+      "plan_sha256",
+      "plan_lock",
+      "approval_required",
+      "approval",
+      "execution_permitted"
+    ]
+  },
+  "incident_id": "INC-002",
+  "run_id": "6cd6ef96baf2",
+  "revision": 1,
+  "created_at": "2026-12-28T04:38:46.972519Z",
+  "title": "Unexplained alert on billing-gateway",
+  "severity": "medium",
+  "status": "INCONCLUSIVE",
+  "failure_domain": "undetermined",
+  "data_origin": {
+    "label": "SIMULATED",
+    "cited_evidence": {
+      "SIMULATED": 7
+    },
+    "live_services": []
+  },
+  "root_service": "unknown",
+  "root_cause": "No cause was found for the alert on billing-gateway. A separate fault is active on inventory-db and is listed below.",
+  "causal_chain": [],
+  "timeline": [
+    {
+      "ts": "2026-12-28T04:24:00Z",
+      "service": "inventory-db",
+      "event": "b80662a refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "evidence_id": "GIT-0486E0"
+    },
+    {
+      "ts": "2026-12-28T04:25:00Z",
+      "service": "inventory-db",
+      "event": "raw_inventory: hub_id became hub_id_v2",
+      "evidence_id": "SCHEMA-A0615B"
+    },
+    {
+      "ts": "2026-12-28T04:26:00Z",
+      "service": "clickhouse",
+      "event": "insert_errors rose from 0.192 to 30.4",
+      "evidence_id": "METRIC-FF298D"
+    },
+    {
+      "ts": "2026-12-28T04:26:01.924000Z",
+      "service": "clickhouse",
+      "event": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+      "evidence_id": "LOG-5CCAF1"
+    },
+    {
+      "ts": "2026-12-28T04:27:00Z",
+      "service": "clickhouse",
+      "event": "rows_inserted_per_min fell from 57,006 to 29,335",
+      "evidence_id": "METRIC-D4E5FC"
+    },
+    {
+      "ts": "2026-12-28T04:28:00Z",
+      "service": "dbt",
+      "event": "models_failed rose from 0 to 2.27",
+      "evidence_id": "METRIC-9A62B9"
+    },
+    {
+      "ts": "2026-12-28T04:28:00Z",
+      "service": "auth-service",
+      "event": "token_refresh_success fell from 0.999 to 0.48",
+      "evidence_id": "METRIC-DE7EAE"
+    },
+    {
+      "ts": "2026-12-28T04:28:00Z",
+      "service": "dbt",
+      "event": "dbt_hourly failed 3 of 3 runs",
+      "evidence_id": "RUN-31D959"
+    },
+    {
+      "ts": "2026-12-28T04:28:01.575000Z",
+      "service": "auth-service",
+      "event": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+      "evidence_id": "LOG-1382BD"
+    },
+    {
+      "ts": "2026-12-28T04:28:05.249000Z",
+      "service": "dbt",
+      "event": "61 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+      "evidence_id": "LOG-FBBDC5"
+    },
+    {
+      "ts": "2026-12-28T04:29:00Z",
+      "service": "source-api",
+      "event": "error_rate rose from 0.004 to 0.349",
+      "evidence_id": "METRIC-3D1896"
+    },
+    {
+      "ts": "2026-12-28T04:29:00Z",
+      "service": "bi-dashboard",
+      "event": "freshness_min rose from 4.01 to 33.8",
+      "evidence_id": "METRIC-E55756"
+    },
+    {
+      "ts": "2026-12-28T04:29:00Z",
+      "service": "source-api",
+      "event": "requests_per_min fell from 1,193 to 771",
+      "evidence_id": "METRIC-F0034C"
+    },
+    {
+      "ts": "2026-12-28T04:29:01.901000Z",
+      "service": "source-api",
+      "event": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+      "evidence_id": "LOG-6F1B12"
+    },
+    {
+      "ts": "2026-12-28T04:29:07Z",
+      "service": "inventory-db",
+      "event": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "LOG-5776C5"
+    },
+    {
+      "ts": "2026-12-28T04:29:07Z",
+      "service": "inventory-db",
+      "event": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "evidence_id": "LOG-D95F3D"
+    },
+    {
+      "ts": "2026-12-28T04:30:00Z",
+      "service": "redpanda",
+      "event": "throughput_rps fell from 948 to 537",
+      "evidence_id": "METRIC-2D8AD1"
+    }
+  ],
+  "blast_radius": [],
+  "concurrent_faults": [
+    {
+      "root_cause": "hub_id was renamed to hub_id_v2 in raw_inventory in commit b80662a, and readers still use the old shape. First error: Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3467 (UNKNOWN_IDENTIFIER)",
+      "failure_domain": "schema_contract",
+      "root_service": "inventory-db",
+      "evidence_ids": [
+        "SCHEMA-A0615B",
+        "GIT-0486E0",
+        "LOG-5CCAF1",
+        "RUN-31D959",
+        "LOG-FBBDC5"
+      ]
+    },
+    {
+      "root_cause": "auth-service is where the failure starts: OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z. No related change was found.",
+      "failure_domain": "auth_connectivity",
+      "root_service": "auth-service",
+      "evidence_ids": [
+        "LOG-1382BD",
+        "LOG-6F1B12"
+      ]
+    }
+  ],
+  "alternatives_considered": [],
+  "causal_order": {
+    "verdict": "not_established",
+    "commit_ts": null,
+    "schema_change_ts": null,
+    "symptom_onset_ts": null,
+    "lead_seconds": null,
+    "clock_skew_tolerance_s": 120,
+    "note": "No dated symptom is cited, so nothing can be ordered"
+  },
+  "falsification": {
+    "verdict": "not_tested",
+    "checks": [],
+    "competing": [
+      {
+        "hypothesis": "Auth, permissions or connectivity",
+        "outcome": "separate_fault",
+        "why": "True, but on auth-service and with its own cause. It is reported as a second fault",
+        "evidence_ids": [
+          "LOG-1382BD",
+          "LOG-6F1B12"
+        ]
+      },
+      {
+        "hypothesis": "Schema or data contract",
+        "outcome": "separate_fault",
+        "why": "True, but on inventory-db and with its own cause. It is reported as a second fault",
+        "evidence_ids": [
+          "SCHEMA-A0615B",
+          "GIT-0486E0",
+          "LOG-5CCAF1"
+        ]
+      },
+      {
+        "hypothesis": "SQL or dbt model",
+        "outcome": "weaker",
+        "why": "Some words in the errors fit it, but nothing links them to the service in the alert",
+        "evidence_ids": [
+          "LOG-FBBDC5"
+        ]
+      }
+    ],
+    "would_change_the_diagnosis": []
+  },
+  "evidence_coverage": {
+    "score": 1.0,
+    "level": "complete",
+    "sources_queried": [
+      "logs",
+      "metrics",
+      "pipeline runs",
+      "data checks",
+      "schemas",
+      "commits",
+      "dependencies",
+      "telemetry coverage"
+    ],
+    "sources_succeeded": [
+      "logs",
+      "metrics",
+      "pipeline runs",
+      "data checks",
+      "schemas",
+      "commits",
+      "dependencies",
+      "telemetry coverage"
+    ],
+    "sources_failed": [],
+    "sources_silent": [],
+    "feeds_stopped": [],
+    "missing_evidence": [
+      "billing-gateway sent no logs or metrics in this window; connect its telemetry or check the service name",
+      "No evidence links the active fault on inventory-db to billing-gateway",
+      "No commit or schema change explains the start; ask the service owner about manual changes",
+      "No error text was found for the affected services",
+      "The cause is not established, so no steps are proposed"
+    ]
+  },
+  "confidence": {
+    "score": 0.0,
+    "level": "low",
+    "factors": {
+      "corroboration": 0.0,
+      "temporal_alignment": 0.0,
+      "citation_validity": 0.0,
+      "penalty": 0.0
+    },
+    "caps": [
+      "No change event explains the start (max 75%)",
+      "Only one kind of evidence (max 45%)",
+      "Metrics moved but nothing says why (max 30%)",
+      "No failure domain fits (max 25%)"
+    ]
+  },
+  "verification": {
+    "passed": false,
+    "cited": 0,
+    "verified": 0,
+    "rejected_ids": [],
+    "unsupported_entities": [],
+    "contradictions": [],
+    "confidence": {
+      "score": 0.0,
+      "level": "low",
+      "factors": {
+        "corroboration": 0.0,
+        "temporal_alignment": 0.0,
+        "citation_validity": 0.0,
+        "penalty": 0.0
+      },
+      "caps": [
+        "No change event explains the start (max 75%)",
+        "Only one kind of evidence (max 45%)",
+        "Metrics moved but nothing says why (max 30%)",
+        "No failure domain fits (max 25%)"
+      ]
+    }
+  },
+  "evidence_ids": [],
+  "missing_evidence": [
+    "billing-gateway sent no logs or metrics in this window; connect its telemetry or check the service name",
+    "No evidence links the active fault on inventory-db to billing-gateway",
+    "No commit or schema change explains the start; ask the service owner about manual changes",
+    "No error text was found for the affected services",
+    "The cause is not established, so no steps are proposed"
+  ],
+  "remediation_plan": [],
+  "plan_version": "INC-002-r1",
+  "plan_sha256": "9186fef05f4e59f0ab83f787ce01e159b36a0b0a2161fd3a3361205786839365",
+  "plan_lock": {
+    "algorithm": "sha256",
+    "covers": [
+      "incident_id",
+      "revision",
+      "root_cause",
+      "failure_domain",
+      "root_service",
+      "remediation_plan",
+      "plan_lock"
+    ],
+    "diagnosed_at": "2026-12-28T04:38:46.972519Z",
+    "expires_at": "2026-12-28T08:38:46.972519Z",
+    "plan_ttl_minutes": 240,
+    "approval_ttl_minutes": 60,
+    "superseded_by_commits_on": []
+  },
+  "similar_incidents": [],
+  "approval": {
+    "state": "PENDING",
+    "reviewer": null,
+    "note": null,
+    "decided_at": null,
+    "plan_version": null,
+    "plan_sha256": null,
+    "expires_at": null,
+    "ended_at": null,
+    "ended_reason": null
+  },
+  "approval_required": true,
+  "execution_permitted": false,
+  "usage_declaration": {
+    "cairn_version": "1.0.0",
+    "mode": "rules_fallback",
+    "reasoning_mode": "rules_fallback",
+    "models": [
+      {
+        "role": "reasoning",
+        "provider": "offline",
+        "model": "cairn-rules-1.1 (no language model)",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failures": 0,
+        "reported_versions": [
+          "cairn-rules-1.1"
+        ],
+        "latency_ms": 0
+      }
+    ],
+    "model_calls": [],
+    "versions": [
+      "cairn-rules-1.1"
+    ],
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "tool_calls": {
+      "get_dependencies": 1,
+      "get_metrics_rollup": 2,
+      "query_error_clusters": 2,
+      "get_telemetry_coverage": 1,
+      "get_recent_commits": 1,
+      "search_past_incidents": 1,
+      "get_pipeline_runs": 2,
+      "get_data_quality": 2,
+      "list_tables": 1,
+      "get_schema_diff": 1,
+      "get_log_samples": 3,
+      "search_runbooks": 1
+    },
+    "tool_calls_total": 18,
+    "tool_timeouts": 0,
+    "tool_latency_ms": {
+      "get_dependencies": 6,
+      "get_metrics_rollup": 174,
+      "query_error_clusters": 75,
+      "get_telemetry_coverage": 24,
+      "search_past_incidents": 53,
+      "get_recent_commits": 55,
+      "get_pipeline_runs": 122,
+      "get_data_quality": 100,
+      "list_tables": 65,
+      "get_schema_diff": 68,
+      "get_log_samples": 117,
+      "search_runbooks": 14
+    },
+    "external_services": [
+      "ClickHouse (embedded chDB)",
+      "SQLite",
+      "Qdrant (in-process index)"
+    ],
+    "prompt_version": "1.2",
+    "prompts_sha256": {
+      "system": "6642cd6264068b71",
+      "agent": "5b10480cce9b31ef",
+      "synthesis": "bcf9527af4333020"
+    },
+    "config_sha256": "e6ea04b57780538b",
+    "configuration": {
+      "window_min": 15,
+      "top_k": 24,
+      "tool_timeout_s": 5.0,
+      "llm_provider": "offline",
+      "window_start": "2026-12-28T04:18:46.586416+00:00",
+      "window_end": "2026-12-28T04:38:46.599163+00:00",
+      "agents": [
+        "LogAgent",
+        "MetricsAgent",
+        "SchemaAgent",
+        "ChangeAgent"
+      ],
+      "embedder": "hashed"
+    },
+    "seed": 7,
+    "seed_sent_to_model": false,
+    "latency_ms": 373
+  }
+}

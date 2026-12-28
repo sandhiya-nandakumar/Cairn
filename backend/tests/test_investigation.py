@@ -21,7 +21,7 @@ async def test_diagnosis(world, key):
     p, _ = svc.state.package(iid)
     want = svc.engine.faults[0].facts()
     assert (p["failure_domain"], p["root_service"]) == (want["domain"], want["service"])
-    assert p["verification"]["passed"] and p["remediation"] and p["execution_permitted"] is False
+    assert p["verification"]["passed"] and p["remediation_plan"] and p["execution_permitted"] is False
     jsonschema.validate(p, SCHEMA)
     ids = {e["id"] for e in svc.state.evidence(p["run_id"])}
     assert set(p["evidence_ids"]) <= ids and all(set(s["evidence_ids"]) <= ids for s in p["causal_chain"])
@@ -30,7 +30,7 @@ async def test_diagnosis(world, key):
 async def test_false_alarm(world):
     svc, iid = await world("false_alarm")
     p, _ = svc.state.package(iid)
-    assert p["status"] == "FALSE_ALARM" and not p["remediation"]
+    assert p["status"] == "FALSE_ALARM" and not p["remediation_plan"]
     jsonschema.validate(p, SCHEMA)
     with pytest.raises(Conflict): svc.decide(iid, "APPROVE", "Asha", "", svc.state.package(iid)[1])
 
@@ -53,7 +53,7 @@ async def test_everything_down_is_inconclusive_not_a_false_alarm(world):
     from cairn.tools import REGISTRY
     svc, iid = await world("schema_drift", fault_tools=",".join(REGISTRY))
     p, _ = svc.state.package(iid)
-    assert p["status"] == "INCONCLUSIVE" and p["confidence"]["score"] <= .25 and not p["remediation"]
+    assert p["status"] == "INCONCLUSIVE" and p["confidence"]["score"] <= .25 and not p["remediation_plan"]
 
 
 async def test_invented_evidence_is_rejected(world):

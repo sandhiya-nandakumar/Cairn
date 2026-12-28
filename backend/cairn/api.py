@@ -48,6 +48,7 @@ async def conflict(_: Request, e: Conflict): return JSONResponse({"detail": str(
 
 
 def pack(iid: str) -> tuple[dict, str]:
+    svc.settle(iid)
     found = svc.state.package(iid)
     if not found: raise HTTPException(404, f"{iid} has no approval package yet.")
     return found
@@ -83,8 +84,9 @@ def incidents(severity: str = "", domain: str = "", approval: str = ""):
 
 @app.get("/api/incidents/{iid}")
 def incident(iid: str):
+    if not svc.state.incident(iid): raise KeyError(iid)
+    svc.settle(iid)
     inc = svc.state.incident(iid)
-    if not inc: raise KeyError(iid)
     found = svc.state.package(iid)
     ev = {e["id"]: e for e in svc.state.evidence(found[0]["run_id"])} if found else {}
     return {"incident": inc, "package": found[0] if found else None, "sha256": found[1] if found else None, "evidence": ev}
@@ -101,12 +103,19 @@ class Decision(BaseModel):
     reviewer: str = Field(min_length=2, max_length=80)
     note: str = Field(default="", max_length=2000)
     sha256: str
+    plan_sha256: str = ""
 
 
 @app.post("/api/incidents/{iid}/decision", dependencies=[Depends(bearer("reviewer_token"))])
 async def decide(iid: str, d: Decision):
-    try: return svc.decide(iid, d.decision, d.reviewer.strip(), d.note, d.sha256)
+    try: return svc.decide(iid, d.decision, d.reviewer.strip(), d.note, d.sha256, d.plan_sha256)
     except ValueError as e: raise HTTPException(422, str(e)) from e
+
+
+@app.post("/api/incidents/{iid}/checks")
+def checks(iid: str):
+    """Run the plan's validation queries now. SELECT only, through the same guard as every other query."""
+    return svc.checks(iid)
 
 
 @app.get("/api/incidents/{iid}/stream")

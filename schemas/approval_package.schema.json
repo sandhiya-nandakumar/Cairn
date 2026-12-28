@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "approval_package.schema.json",
-  "description": "Cairn hands this to a human engineer. It never authorises execution.",
   "title": "Cairn approval package",
+  "description": "Contract 2.1: Level 1 diagnosis and Level 2 plan in one package. approval_required is always true and execution_permitted is always false.",
   "$defs": {
     "Approval": {
       "additionalProperties": false,
@@ -13,7 +13,9 @@
             "PENDING",
             "APPROVED",
             "REJECTED",
-            "MORE_EVIDENCE_REQUESTED"
+            "MORE_EVIDENCE_REQUESTED",
+            "EXPIRED",
+            "SUPERSEDED"
           ],
           "title": "State",
           "type": "string"
@@ -54,9 +56,154 @@
           ],
           "default": null,
           "title": "Decided At"
+        },
+        "plan_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Version"
+        },
+        "plan_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Sha256"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        },
+        "ended_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended Reason"
         }
       },
       "title": "Approval",
+      "type": "object"
+    },
+    "CausalOrder": {
+      "additionalProperties": false,
+      "description": "Did the suspected change really come before the first symptom? Every time is read from evidence.",
+      "properties": {
+        "verdict": {
+          "enum": [
+            "cause_first",
+            "within_clock_skew",
+            "cause_after_symptom",
+            "no_change_event",
+            "not_established"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "commit_ts": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Ts"
+        },
+        "schema_change_ts": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Change Ts"
+        },
+        "symptom_onset_ts": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symptom Onset Ts"
+        },
+        "lead_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lead Seconds"
+        },
+        "clock_skew_tolerance_s": {
+          "default": 60,
+          "title": "Clock Skew Tolerance S",
+          "type": "integer"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "title": "CausalOrder",
       "type": "object"
     },
     "ChainStep": {
@@ -102,6 +249,127 @@
         "evidence_ids"
       ],
       "title": "ChainStep",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "description": "A read-only query. Cairn runs it once at diagnosis, so the reading today is on record.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "phase": {
+          "default": "post_apply",
+          "enum": [
+            "preflight",
+            "post_apply"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sql": {
+          "title": "Sql",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "<=",
+            ">=",
+            "=",
+            ">",
+            "<",
+            "!="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "number"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "observed_at_diagnosis": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At Diagnosis"
+        },
+        "passed_at_diagnosis": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passed At Diagnosis"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sql",
+        "op",
+        "target"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "CompetingHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis": {
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "separate_fault",
+            "no_evidence",
+            "weaker",
+            "downstream",
+            "wrong_time",
+            "out_of_reach",
+            "no_link"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis",
+        "outcome",
+        "why"
+      ],
+      "title": "CompetingHypothesis",
       "type": "object"
     },
     "ConcurrentFault": {
@@ -226,6 +494,199 @@
       "title": "Domain",
       "type": "string"
     },
+    "EvidenceCoverage": {
+      "additionalProperties": false,
+      "description": "How much Cairn could see. Kept apart from confidence, which says how well the visible evidence fits.",
+      "properties": {
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "level": {
+          "enum": [
+            "complete",
+            "partial",
+            "thin"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "sources_queried": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources Queried",
+          "type": "array"
+        },
+        "sources_succeeded": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources Succeeded",
+          "type": "array"
+        },
+        "sources_failed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources Failed",
+          "type": "array"
+        },
+        "sources_silent": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources Silent",
+          "type": "array"
+        },
+        "feeds_stopped": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feeds Stopped",
+          "type": "array"
+        },
+        "missing_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "level",
+        "sources_queried",
+        "sources_succeeded"
+      ],
+      "title": "EvidenceCoverage",
+      "type": "object"
+    },
+    "Falsification": {
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "default": "not_tested",
+          "enum": [
+            "survived",
+            "falsified",
+            "inconclusive",
+            "not_tested"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/FalsificationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "competing": {
+          "items": {
+            "$ref": "#/$defs/CompetingHypothesis"
+          },
+          "title": "Competing",
+          "type": "array"
+        },
+        "would_change_the_diagnosis": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Would Change The Diagnosis",
+          "type": "array"
+        }
+      },
+      "title": "Falsification",
+      "type": "object"
+    },
+    "FalsificationCheck": {
+      "additionalProperties": false,
+      "description": "One attempt to prove the diagnosis wrong.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "would_disprove": {
+          "title": "Would Disprove",
+          "type": "string"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "survived",
+            "falsified",
+            "inconclusive"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "would_disprove",
+        "observed",
+        "result"
+      ],
+      "title": "FalsificationCheck",
+      "type": "object"
+    },
+    "Impact": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "latency": {
+          "title": "Latency",
+          "type": "string"
+        },
+        "freshness": {
+          "title": "Freshness",
+          "type": "string"
+        },
+        "downstream_consumers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Downstream Consumers",
+          "type": "array"
+        },
+        "service_objectives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Service Objectives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "latency",
+        "freshness"
+      ],
+      "title": "Impact",
+      "type": "object"
+    },
     "ModelCall": {
       "additionalProperties": false,
       "description": "One request to a model provider, as measured here and as reported by the provider.",
@@ -332,48 +793,209 @@
       "title": "ModelUse",
       "type": "object"
     },
+    "PlanLock": {
+      "additionalProperties": false,
+      "description": "What ties a decision to one plan. The hash covers this block too, so the expiry cannot be moved.",
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "covers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covers",
+          "type": "array"
+        },
+        "diagnosed_at": {
+          "format": "date-time",
+          "title": "Diagnosed At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "plan_ttl_minutes": {
+          "title": "Plan Ttl Minutes",
+          "type": "integer"
+        },
+        "approval_ttl_minutes": {
+          "title": "Approval Ttl Minutes",
+          "type": "integer"
+        },
+        "superseded_by_commits_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Superseded By Commits On",
+          "type": "array"
+        }
+      },
+      "required": [
+        "covers",
+        "diagnosed_at",
+        "expires_at",
+        "plan_ttl_minutes",
+        "approval_ttl_minutes",
+        "superseded_by_commits_on"
+      ],
+      "title": "PlanLock",
+      "type": "object"
+    },
     "RemediationStep": {
       "additionalProperties": false,
+      "description": "Advice for a person. There is no field, method or tool that could carry it out.",
       "properties": {
         "order": {
           "title": "Order",
           "type": "integer"
         },
+        "fault": {
+          "default": "primary",
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "title": "Fault",
+          "type": "string"
+        },
+        "fault_service": {
+          "title": "Fault Service",
+          "type": "string"
+        },
         "action": {
           "title": "Action",
           "type": "string"
         },
-        "risks": {
-          "title": "Risks",
+        "target": {
+          "title": "Target",
           "type": "string"
+        },
+        "tags": {
+          "$ref": "#/$defs/Tags"
+        },
+        "risks": {
+          "$ref": "#/$defs/Risks"
         },
         "impact": {
-          "title": "Impact",
-          "type": "string"
+          "$ref": "#/$defs/Impact"
         },
         "validation": {
-          "title": "Validation",
-          "type": "string"
+          "$ref": "#/$defs/Validation"
         },
         "rollback": {
-          "title": "Rollback",
-          "type": "string"
+          "$ref": "#/$defs/Rollback"
         },
         "source_id": {
           "default": "",
           "title": "Source Id",
           "type": "string"
+        },
+        "execution_permitted": {
+          "const": false,
+          "default": false,
+          "title": "Execution Permitted",
+          "type": "boolean"
         }
       },
       "required": [
         "order",
+        "fault_service",
         "action",
+        "target",
+        "tags",
         "risks",
         "impact",
         "validation",
         "rollback"
       ],
       "title": "RemediationStep",
+      "type": "object"
+    },
+    "Risks": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "side_effects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Side Effects",
+          "type": "array"
+        },
+        "blast_radius": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blast Radius",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "summary"
+      ],
+      "title": "Risks",
+      "type": "object"
+    },
+    "Rollback": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "reversible",
+            "lossy",
+            "manual_only"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "when": {
+          "title": "When",
+          "type": "string"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "summary",
+        "when"
+      ],
+      "title": "Rollback",
       "type": "object"
     },
     "Severity": {
@@ -385,6 +1007,35 @@
       ],
       "title": "Severity",
       "type": "string"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "properties": {
+        "blast_radius": {
+          "enum": [
+            "contained",
+            "downstream",
+            "wide"
+          ],
+          "title": "Blast Radius",
+          "type": "string"
+        },
+        "sla": {
+          "enum": [
+            "breaching",
+            "within_objective",
+            "not_measured"
+          ],
+          "title": "Sla",
+          "type": "string"
+        }
+      },
+      "required": [
+        "blast_radius",
+        "sla"
+      ],
+      "title": "Tags",
+      "type": "object"
     },
     "TimelineEvent": {
       "additionalProperties": false,
@@ -556,6 +1207,46 @@
       "title": "UsageDeclaration",
       "type": "object"
     },
+    "Validation": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "canary": {
+          "title": "Canary",
+          "type": "string"
+        },
+        "preflight": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Preflight",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "manual_checks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manual Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "canary"
+      ],
+      "title": "Validation",
+      "type": "object"
+    },
     "Verification": {
       "additionalProperties": false,
       "properties": {
@@ -609,10 +1300,20 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "const": "2.1",
+      "default": "2.1",
       "title": "Schema Version",
       "type": "string"
+    },
+    "levels": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Levels",
+      "type": "object"
     },
     "incident_id": {
       "title": "Incident Id",
@@ -696,6 +1397,15 @@
       "title": "Alternatives Considered",
       "type": "array"
     },
+    "causal_order": {
+      "$ref": "#/$defs/CausalOrder"
+    },
+    "falsification": {
+      "$ref": "#/$defs/Falsification"
+    },
+    "evidence_coverage": {
+      "$ref": "#/$defs/EvidenceCoverage"
+    },
     "confidence": {
       "$ref": "#/$defs/Confidence"
     },
@@ -716,12 +1426,25 @@
       "title": "Missing Evidence",
       "type": "array"
     },
-    "remediation": {
+    "remediation_plan": {
       "items": {
         "$ref": "#/$defs/RemediationStep"
       },
-      "title": "Remediation",
+      "title": "Remediation Plan",
       "type": "array"
+    },
+    "plan_version": {
+      "default": "",
+      "title": "Plan Version",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "default": "",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "plan_lock": {
+      "$ref": "#/$defs/PlanLock"
     },
     "similar_incidents": {
       "items": {
@@ -732,6 +1455,12 @@
     },
     "approval": {
       "$ref": "#/$defs/Approval"
+    },
+    "approval_required": {
+      "const": true,
+      "default": true,
+      "title": "Approval Required",
+      "type": "boolean"
     },
     "execution_permitted": {
       "const": false,
@@ -760,11 +1489,15 @@
     "blast_radius",
     "concurrent_faults",
     "alternatives_considered",
+    "causal_order",
+    "falsification",
+    "evidence_coverage",
     "confidence",
     "verification",
     "evidence_ids",
     "missing_evidence",
-    "remediation",
+    "remediation_plan",
+    "plan_lock",
     "similar_incidents",
     "approval",
     "usage_declaration"

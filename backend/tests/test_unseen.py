@@ -41,7 +41,7 @@ async def alerted():
 
 async def test_alert_without_telemetry_is_never_called_a_false_alarm(alerted):
     p = await alerted("billing-gateway", "PaymentLatencyHigh")
-    assert p["status"] == "INCONCLUSIVE" and p["confidence"]["level"] == "low" and not p["remediation"]
+    assert p["status"] == "INCONCLUSIVE" and p["confidence"]["level"] == "low" and not p["remediation_plan"]
     assert any("billing-gateway sent no logs or metrics" in m for m in p["missing_evidence"])
     assert any("neither confirmed nor dismissed" in m for m in p["missing_evidence"])
     assert p["title"] == "Unexplained alert on billing-gateway"
@@ -49,7 +49,7 @@ async def test_alert_without_telemetry_is_never_called_a_false_alarm(alerted):
 
 async def test_unrelated_fault_is_not_blamed(alerted):
     p = await alerted("billing-gateway", "PaymentLatencyHigh", [("source-api", "429 Too Many Requests from maps: quota exceeded")])
-    assert p["status"] == "INCONCLUSIVE" and p["failure_domain"] == "undetermined" and p["confidence"]["level"] == "low" and not p["remediation"]
+    assert p["status"] == "INCONCLUSIVE" and p["failure_domain"] == "undetermined" and p["confidence"]["level"] == "low" and not p["remediation_plan"]
     assert [f["root_service"] for f in p["concurrent_faults"]] == ["source-api"]
     assert any("No evidence links" in m for m in p["missing_evidence"])
 
@@ -78,7 +78,7 @@ async def test_unseen_failures_are_classified_from_their_text(alerted, service, 
 
 async def test_text_that_fits_no_domain_is_admitted(alerted):
     p = await alerted("source-api", "WidgetFailures", [("source-api", "flux capacitor misaligned at stage delta")])
-    assert p["failure_domain"] == "undetermined" and p["status"] == "INCONCLUSIVE" and not p["remediation"]
+    assert p["failure_domain"] == "undetermined" and p["status"] == "INCONCLUSIVE" and not p["remediation_plan"]
     assert "flux capacitor" in p["root_cause"]
 
 

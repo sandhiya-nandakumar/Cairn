@@ -15,7 +15,8 @@ async function call(path, opt = {}) {
 const post = (p, b, h) => call(p, { method: "POST", body: b ? JSON.stringify(b) : undefined, headers: h });
 
 export async function connect() {
-  try { return await call("/api/health"); }
+  // ?recorded plays the saved runs on purpose, for a demo without a network or a server.
+  try { if (new URLSearchParams(location.search).has("recorded")) throw 0; return await call("/api/health"); }
   catch { rec = await (await fetch("replay.json")).json(); rec.played = [...rec.order]; return rec.health; }
 }
 const R = id => rec.incidents[id];
@@ -30,6 +31,10 @@ export const api = {
     return rec.played.map(id => R(id).incident).filter(i => (!f.severity || i.severity === f.severity) && (!f.domain || i.failure_domain === f.domain) && (!f.approval || i.approval === f.approval));
   },
   incident: async id => rec ? structuredClone(R(id)) : call(`/api/incidents/${id}`),
+  /** Runs the plan's read-only checks again. In a recording, plays the readings saved before and after the fault was fixed. */
+  checks: async id => rec ? structuredClone(session.healed ? R(id).checks_after : R(id).checks_before) : post(`/api/incidents/${id}/checks`),
+  /** Demo only: asks the simulator, not Cairn, to return to a healthy state. */
+  heal: async () => { if (rec) { session.healed = true; return; } await post("/sim/reset", null, { "X-Admin-Token": auth("cairn-admin") }); },
   health: () => call("/api/health"),
   audit: async id => {
     if (!rec) return call(`/api/incidents/${id}/audit`);
@@ -41,7 +46,7 @@ export const api = {
   investigate: async id => rec ? { replay: true } : post(`/api/incidents/${id}/investigate`),
   /** Returns the id of the incident that the fault opened. */
   inject: async key => {
-    if (rec) return rec.by_scenario[key];
+    if (rec) { session.healed = false; return rec.by_scenario[key]; }
     await post("/sim/inject", { scenario: key, clean: true }, { "X-Admin-Token": auth("cairn-admin") });
     const { opened } = await post("/api/detect?force=true"); return opened[0];
   },
@@ -49,8 +54,8 @@ export const api = {
     if (!rec) return post(`/api/incidents/${id}/decision`, body, { Authorization: `Bearer ${auth("cairn-reviewer")}` });
     if (body.decision !== "APPROVE" && !body.note.trim()) throw new Error("Add a note so the next person knows why.");
     const state = { APPROVE: "APPROVED", REJECT: "REJECTED", REQUEST_MORE_EVIDENCE: "MORE_EVIDENCE_REQUESTED" }[body.decision];
-    R(id).package.approval = { state, reviewer: body.reviewer, note: body.note || null, decided_at: new Date().toISOString() }; R(id).incident.approval = state;
-    (session[`audit-${id}`] ||= []).unshift({ timestamp: new Date().toISOString(), reviewer: body.reviewer, decision: `decision.${body.decision.toLowerCase()}`, incident_id: id, execution_permitted: false, hash: "" }); return {};
+    R(id).package.approval = { state, reviewer: body.reviewer, note: body.note || null, decided_at: new Date().toISOString(), plan_version: R(id).package.plan_version, plan_sha256: R(id).package.plan_sha256, expires_at: body.decision === "APPROVE" ? new Date(Date.now() + 6e4 * R(id).package.plan_lock.approval_ttl_minutes).toISOString() : null }; R(id).incident.approval = state;
+    (session[`audit-${id}`] ||= []).unshift({ timestamp: new Date().toISOString(), reviewer: body.reviewer, decision: `decision.${body.decision.toLowerCase()}`, incident_id: id, execution_permitted: false, detail: { note: body.note, plan_version: R(id).package.plan_version, plan_sha256: R(id).package.plan_sha256 }, hash: "" }); return {};
   },
   download: async (id, kind) => {
     const name = { package: "approval_package.json", report: `${id}_report.md`, trace: `${id}_reasoning_trace.json` }[kind];

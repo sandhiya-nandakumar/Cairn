@@ -80,7 +80,7 @@ def check_llm():
 
 @app.command("run-unseen")
 def run_unseen(unreachable: str = typer.Option("get_pipeline_runs", help="Read-only tool to cut off, or empty for none"), seed: int = typer.Option(1),
-               out: str = typer.Option("", help="Folder; default is docs/sample_outputs/unseen_incident, or live_ai/unseen_incident when a model answered")):
+               out: str = typer.Option("", help="Folder; default is docs/sample_outputs/level2/unseen_incident, or level2/live_llm/unseen_incident when a model answered")):
     """Investigate a composite incident that is not a preset, with a hostile commit message and a source cut off.
 
     Uses the running server, or starts one inside this command. Replaces the simulated data on that server.
@@ -117,7 +117,7 @@ def _unseen(c, unreachable: str, seed: int, folder, head: dict):
     u = json.loads(text["package"])["usage_declaration"]
     if not folder:  # filed by what really happened, not by what was configured
         from .config import ROOT
-        folder = ROOT / "docs" / "sample_outputs" / ("live_ai" if u["mode"].startswith("live_llm") else ".") / "unseen_incident"
+        folder = ROOT / "docs" / "sample_outputs" / "level2" / ("live_llm" if u["mode"].startswith("live_llm") else ".") / "unseen_incident"
     folder.mkdir(parents=True, exist_ok=True)
     for kind, name in (("package", "approval_package.json"), ("report", "report.md"), ("trace", "reasoning_trace.json")):
         (folder / name).write_text(text[kind])
@@ -132,8 +132,37 @@ def _unseen(c, unreachable: str, seed: int, folder, head: dict):
     print(f"instructions blocked {everything.count('[BLOCKED:INSTRUCTION]')} places in the outputs")
     print(f"secrets masked       {everything.count('[MASKED:')} places in the outputs")
     print(f"tokens               {u['tokens_in']} in, {u['tokens_out']} out;  tool calls {u['tool_calls_total']};  {u['latency_ms']} ms")
+    print(f"plan                 {len(p['remediation_plan'])} steps for {len({(s['fault'], s['fault_service']) for s in p['remediation_plan']})} faults, {p['plan_version']} {p['plan_sha256'][:12]}")
     print(f"approval             {p['approval']['state']}, execution_permitted {str(p['execution_permitted']).lower()}")
     print(f"saved                {folder}")
+
+
+@app.command()
+def checks(incident: str):
+    """Run a plan's read-only checks now, to see whether a fix has worked. Exit code 1 means not recovered."""
+    r = get(f"/api/incidents/{incident}/checks", method="POST").json()
+    print(f"Plan {r['plan_version']}  {r['plan_sha256']}")
+    for k in r["checks"]: print(f"  {'met    ' if k['passed'] else 'NOT MET'} {k['id']:4} {k['name']}: {'no data' if k['value'] is None else format(k['value'], 'g')}, target {k['op']} {k['target']:g} {k['unit']}")
+    for k in ([] if r["recovered"] else r["preflight"]): print(f"  before you apply: {'ok     ' if k['passed'] else 'STOP   '} {k['id']:4} {k['name']}")
+    print("Recovered" if r["recovered"] else "Not recovered"); sys.exit(0 if r["recovered"] else 1)
+
+
+@app.command("verify-package")
+def verify_package(file: str):
+    """Check an exported approval package offline: contract, plan hash, and that it still needs a person."""
+    from .models import ApprovalPackage
+    from .remedy import plan_hash, upgrade
+    try: p = ApprovalPackage.model_validate(upgrade(json.loads(open(file).read()))).model_dump(mode="json")
+    except (ValueError, KeyError, OSError) as e: sys.exit(f"Not a valid package: {str(e)[:400]}")
+    if plan_hash(p) != p["plan_sha256"]: sys.exit(f"The plan was changed after it was made. Recorded {p['plan_sha256'][:12]}, found {plan_hash(p)[:12]}.")
+    from datetime import datetime, timezone
+    a, f, cov = p["approval"], p["falsification"], p["evidence_coverage"]
+    if a["plan_sha256"] and a["plan_sha256"] != p["plan_sha256"]: sys.exit("The decision was made on a different plan.")
+    print(f"{p['incident_id']}: valid, plan {p['plan_version']} {p['plan_sha256'][:12]}, {len(p['remediation_plan'])} steps, {a['state']}, approval_required true, execution_permitted false")
+    print(f"  falsification {f['verdict']} ({len(f['checks'])} checks), order {p['causal_order']['verdict']}, coverage {len(cov['sources_succeeded'])} of {len(cov['sources_queried'])} sources, confidence {p['confidence']['score']:.0%}")
+    until = a["expires_at"] or p["plan_lock"]["expires_at"]
+    late = datetime.fromisoformat(until.replace("Z", "+00:00")) <= datetime.now(timezone.utc)
+    print(f"  {'approval' if a['expires_at'] else 'plan'} {'EXPIRED' if late else 'valid until'} {'at ' if late else ''}{until[:16].replace('T', ' ')} UTC. Newer commits can only be checked on a running server")
 
 
 @app.command()

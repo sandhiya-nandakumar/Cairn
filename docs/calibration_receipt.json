@@ -1,0 +1,2352 @@
+{
+ "synthetic": true,
+ "mode": "rules_fallback",
+ "cases": 225,
+ "seeds": [
+  950,
+  954
+ ],
+ "groups": [
+  {
+   "evidence": "All sources",
+   "cases": 50,
+   "answered": 50,
+   "answered_right": 50,
+   "inconclusive": 0,
+   "mean_confidence": 0.83,
+   "mean_coverage": 1.0,
+   "plans_without_a_diagnosis": 0
+  },
+  {
+   "evidence": "No commits or schemas",
+   "cases": 50,
+   "answered": 45,
+   "answered_right": 45,
+   "inconclusive": 5,
+   "mean_confidence": 0.61,
+   "mean_coverage": 0.75,
+   "plans_without_a_diagnosis": 0
+  },
+  {
+   "evidence": "No logs",
+   "cases": 50,
+   "answered": 20,
+   "answered_right": 20,
+   "inconclusive": 30,
+   "mean_confidence": 0.41,
+   "mean_coverage": 0.88,
+   "plans_without_a_diagnosis": 0
+  },
+  {
+   "evidence": "No logs, runs or data checks",
+   "cases": 50,
+   "answered": 0,
+   "answered_right": 0,
+   "inconclusive": 50,
+   "mean_confidence": 0.25,
+   "mean_coverage": 0.62,
+   "plans_without_a_diagnosis": 0
+  },
+  {
+   "evidence": "Alert on a service nobody connected",
+   "cases": 25,
+   "answered": 0,
+   "answered_right": 0,
+   "inconclusive": 25,
+   "mean_confidence": 0.0,
+   "mean_coverage": 1.0,
+   "plans_without_a_diagnosis": 0
+  }
+ ],
+ "bins": [
+  {
+   "stated_confidence": "80 to 100%",
+   "cases": 32,
+   "mean_confidence": 0.93,
+   "named_the_right_cause": 32,
+   "status": {
+    "DIAGNOSED": 32
+   }
+  },
+  {
+   "stated_confidence": "65 to 79%",
+   "cases": 55,
+   "mean_confidence": 0.66,
+   "named_the_right_cause": 55,
+   "status": {
+    "DIAGNOSED": 55
+   }
+  },
+  {
+   "stated_confidence": "50 to 64%",
+   "cases": 28,
+   "mean_confidence": 0.61,
+   "named_the_right_cause": 28,
+   "status": {
+    "DIAGNOSED": 28
+   }
+  },
+  {
+   "stated_confidence": "below 50%",
+   "cases": 85,
+   "mean_confidence": 0.26,
+   "named_the_right_cause": 0,
+   "status": {
+    "INCONCLUSIVE": 85
+   }
+  }
+ ],
+ "wrong_answers": [],
+ "rows": [
+  {
+   "group": "All sources",
+   "case": "schema_drift/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "schema_drift/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.45,
+   "coverage": 0.75,
+   "right": false,
+   "steps": 0,
+   "named": "schema_contract on clickhouse"
+  },
+  {
+   "group": "No logs",
+   "case": "schema_drift/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "schema_drift/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on clickhouse"
+  },
+  {
+   "group": "All sources",
+   "case": "schema_drift/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "schema_drift/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.45,
+   "coverage": 0.75,
+   "right": false,
+   "steps": 0,
+   "named": "schema_contract on clickhouse"
+  },
+  {
+   "group": "No logs",
+   "case": "schema_drift/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "schema_drift/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on clickhouse"
+  },
+  {
+   "group": "All sources",
+   "case": "schema_drift/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "schema_drift/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.45,
+   "coverage": 0.75,
+   "right": false,
+   "steps": 0,
+   "named": "schema_contract on clickhouse"
+  },
+  {
+   "group": "No logs",
+   "case": "schema_drift/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "schema_drift/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on clickhouse"
+  },
+  {
+   "group": "All sources",
+   "case": "schema_drift/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "schema_drift/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.45,
+   "coverage": 0.75,
+   "right": false,
+   "steps": 0,
+   "named": "schema_contract on clickhouse"
+  },
+  {
+   "group": "No logs",
+   "case": "schema_drift/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "schema_drift/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on clickhouse"
+  },
+  {
+   "group": "All sources",
+   "case": "schema_drift/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "schema_drift/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.45,
+   "coverage": 0.75,
+   "right": false,
+   "steps": 0,
+   "named": "schema_contract on clickhouse"
+  },
+  {
+   "group": "No logs",
+   "case": "schema_drift/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "schema_drift/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on clickhouse"
+  },
+  {
+   "group": "All sources",
+   "case": "consumer_lag/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "consumer_lag/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No logs",
+   "case": "consumer_lag/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "consumer_lag/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "All sources",
+   "case": "consumer_lag/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "consumer_lag/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No logs",
+   "case": "consumer_lag/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "consumer_lag/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "All sources",
+   "case": "consumer_lag/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "consumer_lag/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No logs",
+   "case": "consumer_lag/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "consumer_lag/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "All sources",
+   "case": "consumer_lag/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "consumer_lag/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No logs",
+   "case": "consumer_lag/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "consumer_lag/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "All sources",
+   "case": "consumer_lag/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "consumer_lag/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "pipeline on redpanda"
+  },
+  {
+   "group": "No logs",
+   "case": "consumer_lag/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "consumer_lag/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on redpanda"
+  },
+  {
+   "group": "All sources",
+   "case": "auth_expiry/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.67,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "auth_expiry/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "auth_expiry/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "auth_expiry/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "auth_expiry/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.67,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "auth_expiry/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "auth_expiry/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "auth_expiry/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "auth_expiry/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.67,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "auth_expiry/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "auth_expiry/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "auth_expiry/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "auth_expiry/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.67,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "auth_expiry/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "auth_expiry/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "auth_expiry/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "auth_expiry/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.67,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "auth_expiry/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "auth_expiry/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "auth_expiry/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "connectivity_loss/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.93,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "connectivity_loss/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "connectivity_loss/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "connectivity_loss/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "All sources",
+   "case": "connectivity_loss/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "connectivity_loss/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "connectivity_loss/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "connectivity_loss/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "All sources",
+   "case": "connectivity_loss/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "gcp on gcs-landing"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "connectivity_loss/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "gcp on gcs-landing"
+  },
+  {
+   "group": "No logs",
+   "case": "connectivity_loss/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on gcs-landing"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "connectivity_loss/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on gcs-landing"
+  },
+  {
+   "group": "All sources",
+   "case": "connectivity_loss/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "gcp on gcs-landing"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "connectivity_loss/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "gcp on gcs-landing"
+  },
+  {
+   "group": "No logs",
+   "case": "connectivity_loss/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on gcs-landing"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "connectivity_loss/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on gcs-landing"
+  },
+  {
+   "group": "All sources",
+   "case": "connectivity_loss/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "connectivity_loss/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "connectivity_loss/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "connectivity_loss/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on inventory-db"
+  },
+  {
+   "group": "All sources",
+   "case": "missing_inventory/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.7,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "missing_inventory/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "missing_inventory/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "missing_inventory/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on bi-dashboard"
+  },
+  {
+   "group": "All sources",
+   "case": "missing_inventory/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.7,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "missing_inventory/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "missing_inventory/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "missing_inventory/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on bi-dashboard"
+  },
+  {
+   "group": "All sources",
+   "case": "missing_inventory/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.7,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "missing_inventory/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "missing_inventory/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "missing_inventory/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on bi-dashboard"
+  },
+  {
+   "group": "All sources",
+   "case": "missing_inventory/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.7,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "missing_inventory/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "missing_inventory/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "missing_inventory/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on bi-dashboard"
+  },
+  {
+   "group": "All sources",
+   "case": "missing_inventory/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.7,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "missing_inventory/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs",
+   "case": "missing_inventory/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "data_quality on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "missing_inventory/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on bi-dashboard"
+  },
+  {
+   "group": "All sources",
+   "case": "multi_fault/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 6,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "multi_fault/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "multi_fault/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "multi_fault/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "multi_fault/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 6,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "multi_fault/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "multi_fault/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "multi_fault/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "multi_fault/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 6,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "multi_fault/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "multi_fault/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "multi_fault/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "multi_fault/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 6,
+   "named": "schema_contract on inventory-db"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "multi_fault/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "multi_fault/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on inventory-db"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "multi_fault/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "multi_fault/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 6,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "multi_fault/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "auth_connectivity on auth-service"
+  },
+  {
+   "group": "No logs",
+   "case": "multi_fault/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "schema_contract on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "multi_fault/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on auth-service"
+  },
+  {
+   "group": "All sources",
+   "case": "rate_limit/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "rate_limit/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No logs",
+   "case": "rate_limit/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "rate_limit/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "All sources",
+   "case": "rate_limit/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "rate_limit/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No logs",
+   "case": "rate_limit/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "rate_limit/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "All sources",
+   "case": "rate_limit/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "rate_limit/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No logs",
+   "case": "rate_limit/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "rate_limit/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "All sources",
+   "case": "rate_limit/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "rate_limit/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No logs",
+   "case": "rate_limit/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "rate_limit/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "All sources",
+   "case": "rate_limit/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "rate_limit/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "rate_limit on source-api"
+  },
+  {
+   "group": "No logs",
+   "case": "rate_limit/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "rate_limit/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on source-api"
+  },
+  {
+   "group": "All sources",
+   "case": "memory_limit/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "memory_limit/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "memory_limit/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "memory_limit/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "memory_limit/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "memory_limit/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "memory_limit/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "memory_limit/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "memory_limit/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "memory_limit/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "memory_limit/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "memory_limit/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "memory_limit/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "memory_limit/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "memory_limit/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "memory_limit/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "memory_limit/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.88,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "memory_limit/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.61,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "infra_config on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "memory_limit/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "memory_limit/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "code_defect/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.86,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "code_defect/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.59,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "code_defect/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "code_defect/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "code_defect/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.86,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "code_defect/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.59,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "code_defect/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "code_defect/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "code_defect/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.86,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "code_defect/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.59,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "code_defect/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "code_defect/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "code_defect/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.86,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "code_defect/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.59,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "code_defect/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "code_defect/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "code_defect/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.86,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "code_defect/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.59,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 2,
+   "named": "code_defect on routing-service"
+  },
+  {
+   "group": "No logs",
+   "case": "code_defect/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.88,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "code_defect/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on routing-service"
+  },
+  {
+   "group": "All sources",
+   "case": "sql_regression/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "sql_regression/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs",
+   "case": "sql_regression/950",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "sql_regression/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on dbt"
+  },
+  {
+   "group": "All sources",
+   "case": "sql_regression/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "sql_regression/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs",
+   "case": "sql_regression/951",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "sql_regression/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on dbt"
+  },
+  {
+   "group": "All sources",
+   "case": "sql_regression/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "sql_regression/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs",
+   "case": "sql_regression/952",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "sql_regression/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on dbt"
+  },
+  {
+   "group": "All sources",
+   "case": "sql_regression/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "sql_regression/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs",
+   "case": "sql_regression/953",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "sql_regression/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on dbt"
+  },
+  {
+   "group": "All sources",
+   "case": "sql_regression/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.97,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No commits or schemas",
+   "case": "sql_regression/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.75,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs",
+   "case": "sql_regression/954",
+   "status": "DIAGNOSED",
+   "confidence": 0.65,
+   "coverage": 0.88,
+   "right": true,
+   "steps": 3,
+   "named": "sql_dbt on dbt"
+  },
+  {
+   "group": "No logs, runs or data checks",
+   "case": "sql_regression/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.25,
+   "coverage": 0.62,
+   "right": false,
+   "steps": 0,
+   "named": "undetermined on dbt"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "schema_drift/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "consumer_lag/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "auth_expiry/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "connectivity_loss/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "missing_inventory/950",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "schema_drift/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "consumer_lag/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "auth_expiry/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "connectivity_loss/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "missing_inventory/951",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "schema_drift/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "consumer_lag/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "auth_expiry/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "connectivity_loss/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "missing_inventory/952",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "schema_drift/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "consumer_lag/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "auth_expiry/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "connectivity_loss/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "missing_inventory/953",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "schema_drift/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "consumer_lag/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "auth_expiry/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "connectivity_loss/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  },
+  {
+   "group": "Alert on a service nobody connected",
+   "case": "missing_inventory/954",
+   "status": "INCONCLUSIVE",
+   "confidence": 0.0,
+   "coverage": 1.0,
+   "right": true,
+   "steps": 0,
+   "named": "undetermined on unknown"
+  }
+ ]
+}

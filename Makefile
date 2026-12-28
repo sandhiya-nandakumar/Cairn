@@ -1,4 +1,4 @@
-.PHONY: live up up-core down clean lite test judge ui-test smoke eval bench logs sample record
+.PHONY: live up up-core down clean lite test judge calibration ui-test smoke eval bench logs sample record
 PY := .venv/bin/python
 URL ?= http://localhost:8080
 
@@ -19,7 +19,7 @@ logs:
 	python3 -m venv .venv && .venv/bin/pip install -q -e "backend[lite,sim,dev]" && touch .venv
 lite: .venv    ## one process, no Docker: http://localhost:8000
 	$(PY) -m uvicorn cairn.lite:app --port 8000 --log-level warning
-live: .venv    ## one real run with the model in .env (asks for a key if there is none); saves docs/sample_outputs/live_ai
+live: .venv    ## one real run with the model in .env (asks for a key if there is none); saves docs/sample_outputs/level2/live_llm
 	$(PY) benchmarks/live.py
 smoke: .venv   ## checks a running server: make smoke, or make smoke URL=http://localhost:8000 for lite
 	$(PY) benchmarks/smoke.py $(URL)
@@ -32,9 +32,11 @@ judge: .venv   ## red-team suite only
 	cd backend && ../$(PY) -m pytest tests/test_judge_proofing.py -v
 eval: .venv    ## accuracy on injected faults
 	$(PY) benchmarks/evaluate.py --seeds 10
+calibration: .venv ## synthetic: when Cairn answers, when it abstains, and how often it is right
+	$(PY) benchmarks/calibration.py
 bench: .venv   ## throughput, query latency and investigation time on 1M rows
 	$(PY) benchmarks/bench.py --rows 1000000
-sample: .venv  ## save INC-001 and INC-002 to docs/sample_outputs
+sample: .venv  ## save the Level 1 + Level 2 samples to docs/sample_outputs/level2
 	$(PY) benchmarks/sample.py
 record: .venv  ## refresh the recorded runs the UI plays without a server
 	$(PY) benchmarks/record.py

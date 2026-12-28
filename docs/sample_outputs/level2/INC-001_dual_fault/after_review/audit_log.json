@@ -1,0 +1,116 @@
+{
+  "intact": true,
+  "entries": [
+    {
+      "id": 9,
+      "timestamp": "2026-12-28T04:38:48.871447+00:00",
+      "reviewer": "cairn",
+      "decision": "checks.run",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "passed": 15,
+        "total": 15,
+        "plan_sha256": "6b991fba4445e90e7128a3940d1f70ed0326425da409ad5b808390f4d9618226"
+      },
+      "prev_hash": "a93df8bb3215e8b1d3cb969c1fdd9c0eadc272e213c9e1451b2f71527e01a1a7",
+      "hash": "a2d5b63b640db62819a15e611c4816f0b2162b7cc0c14699294ea52ec703c501"
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-12-28T04:38:48.382973+00:00",
+      "reviewer": "cairn",
+      "decision": "checks.run",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "passed": 1,
+        "total": 15,
+        "plan_sha256": "6b991fba4445e90e7128a3940d1f70ed0326425da409ad5b808390f4d9618226"
+      },
+      "prev_hash": "64fdc0124affacdbc5426121ef944209c89e783b1836a9557c1d9f6303d34a41",
+      "hash": "a93df8bb3215e8b1d3cb969c1fdd9c0eadc272e213c9e1451b2f71527e01a1a7"
+    },
+    {
+      "id": 7,
+      "timestamp": "2026-12-28T04:38:48.279760+00:00",
+      "reviewer": "Demo reviewer",
+      "decision": "decision.approve",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "note": "Two separate faults confirmed. Schema owner takes steps 1 to 3, identity team steps 4 to 6.",
+        "reviewed_sha256": "d70a3ac1a8a47d0ef62558c9c4cf7263cdeeda15ec805bd228ddd2e88cbbfb95",
+        "new_sha256": "37bf694ef4406a0d027f218b10de1bccf76293619cb9013094e2c9f7f94790bd",
+        "plan_version": "INC-001-r2",
+        "plan_sha256": "6b991fba4445e90e7128a3940d1f70ed0326425da409ad5b808390f4d9618226",
+        "expires_at": "2026-12-28T05:38:48.276549Z",
+        "execution_permitted": false
+      },
+      "prev_hash": "705a64790f2f7800925fe14dd50baada80ad040b2ded8837740cf5309dfdbd2a",
+      "hash": "64fdc0124affacdbc5426121ef944209c89e783b1836a9557c1d9f6303d34a41"
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-12-28T04:38:47.886840+00:00",
+      "reviewer": "cairn",
+      "decision": "package.created",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "revision": 2,
+        "sha256": "d70a3ac1a8a47d0ef62558c9c4cf7263cdeeda15ec805bd228ddd2e88cbbfb95",
+        "plan_sha256": "6b991fba4445e90e7128a3940d1f70ed0326425da409ad5b808390f4d9618226"
+      },
+      "prev_hash": "d8ac711f3e622e37f5340dc69bced2051db3f25d0126b1b3099a62a07c2299d3",
+      "hash": "705a64790f2f7800925fe14dd50baada80ad040b2ded8837740cf5309dfdbd2a"
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-12-28T04:38:47.324255+00:00",
+      "reviewer": "Demo reviewer",
+      "decision": "decision.request_more_evidence",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "note": "Look again before we act: is the expired credential part of the same change?",
+        "reviewed_sha256": "c8c2e8cd591a2a2b0e10760ff0af0405d8be0bc76d957c216f3939c9a108fb77",
+        "new_sha256": "560922ad7479b70ea2a97718e9bcb62ba3dab5e352ad6379f4f9f4d7cade45ff",
+        "plan_version": "INC-001-r1",
+        "plan_sha256": "1b4e67ca7acda3c4e533626f8dd5e18c9e087cbb405cc12082148ab5591b7356",
+        "expires_at": null,
+        "execution_permitted": false
+      },
+      "prev_hash": "73ed96a09a32198fdaf7f8e4f3a2286db44c01ed25183d7221f4b02d2896b4d7",
+      "hash": "d8ac711f3e622e37f5340dc69bced2051db3f25d0126b1b3099a62a07c2299d3"
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-12-28T04:38:46.239908+00:00",
+      "reviewer": "cairn",
+      "decision": "package.created",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "revision": 1,
+        "sha256": "c8c2e8cd591a2a2b0e10760ff0af0405d8be0bc76d957c216f3939c9a108fb77",
+        "plan_sha256": "1b4e67ca7acda3c4e533626f8dd5e18c9e087cbb405cc12082148ab5591b7356"
+      },
+      "prev_hash": "c1e76e02dd3f47c8b1c342163ac4702ef9c8db7de0d0345b15802a0772f5ebe1",
+      "hash": "0b1a3d2ff7959b99af6845ca7e94c6717bbc24ac37fbaf4119097ba5a55631bb"
+    },
+    {
+      "id": 1,
+      "timestamp": "2026-12-28T04:38:45.661233+00:00",
+      "reviewer": "detector",
+      "decision": "incident.opened",
+      "incident_id": "INC-001",
+      "execution_permitted": false,
+      "detail": {
+        "title": "insert errors is abnormal on clickhouse"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c1e76e02dd3f47c8b1c342163ac4702ef9c8db7de0d0345b15802a0772f5ebe1"
+    }
+  ]
+}

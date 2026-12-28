@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     # access
     reviewer_token: str = ""
     webhook_token: str = ""
+    plan_ttl_min: int = Field(default=240, ge=1)      # a plan older than this cannot be approved
+    approval_ttl_min: int = Field(default=60, ge=1)   # an approval ends by itself after this
 
     llm_note: str = ""              # why the model is off, when it is
 

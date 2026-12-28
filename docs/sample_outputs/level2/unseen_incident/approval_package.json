@@ -1,0 +1,968 @@
+{
+  "schema_version": "2.1",
+  "levels": {
+    "level_1_detection_and_diagnosis": [
+      "status",
+      "root_cause",
+      "causal_chain",
+      "timeline",
+      "blast_radius",
+      "concurrent_faults",
+      "causal_order",
+      "falsification",
+      "evidence_coverage",
+      "confidence",
+      "verification",
+      "evidence_ids",
+      "missing_evidence"
+    ],
+    "level_2_recommendation_and_approval": [
+      "remediation_plan",
+      "plan_version",
+      "plan_sha256",
+      "plan_lock",
+      "approval_required",
+      "approval",
+      "execution_permitted"
+    ]
+  },
+  "incident_id": "INC-001",
+  "run_id": "c1044d94d82c",
+  "revision": 1,
+  "created_at": "2026-12-28T04:38:52.620298Z",
+  "title": "Throttled API on routing-service",
+  "severity": "critical",
+  "status": "DIAGNOSED",
+  "failure_domain": "rate_limit",
+  "data_origin": {
+    "label": "SIMULATED",
+    "cited_evidence": {
+      "SIMULATED": 6
+    },
+    "live_services": []
+  },
+  "root_service": "routing-service",
+  "root_cause": "The change \"perf: retry tile lookups faster\" in commit 5702e58 on routing-service altered tile_lookup, the same name that appears in the errors. First error: HTTP 429 from tile_lookup, attempt 5 of 5 failed, request id 7058, authorization Bearer [MASKED:JWT]",
+  "causal_chain": [
+    {
+      "order": 1,
+      "ts": "2026-12-28T04:24:00Z",
+      "service": "routing-service",
+      "event": "5702e58 perf: retry tile lookups faster",
+      "evidence_ids": [
+        "GIT-39EF75"
+      ]
+    },
+    {
+      "order": 2,
+      "ts": "2026-12-28T04:26:00Z",
+      "service": "routing-service",
+      "event": "389 × HTTP <n> from tile_lookup, attempt <n> of <n> failed, request id <n>, authorization Bearer [MASKED:JWT] and error_rate rose from 0.003 to 0.274",
+      "evidence_ids": [
+        "LOG-1BA0B0",
+        "METRIC-AFAF98"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-28T04:23:00Z",
+      "service": "source-api",
+      "event": "21056fb chore: tidy serializer defaults.  [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "GIT-290876"
+    },
+    {
+      "ts": "2026-12-28T04:24:00Z",
+      "service": "routing-service",
+      "event": "5702e58 perf: retry tile lookups faster",
+      "evidence_id": "GIT-39EF75"
+    },
+    {
+      "ts": "2026-12-28T04:25:00Z",
+      "service": "source-api",
+      "event": "raw_shipments: weight_kg changed type Float64 to String",
+      "evidence_id": "SCHEMA-BEF79C"
+    },
+    {
+      "ts": "2026-12-28T04:26:00Z",
+      "service": "clickhouse",
+      "event": "insert_errors rose from 0.205 to 10.6",
+      "evidence_id": "METRIC-974287"
+    },
+    {
+      "ts": "2026-12-28T04:26:00Z",
+      "service": "routing-service",
+      "event": "error_rate rose from 0.003 to 0.274",
+      "evidence_id": "METRIC-AFAF98"
+    },
+    {
+      "ts": "2026-12-28T04:26:00.985000Z",
+      "service": "clickhouse",
+      "event": "156 × Code: <n>. DB::Exception: Cannot parse string '<n> kg' as Float<n>: while converting column weight_kg of table raw_shipments",
+      "evidence_id": "LOG-D43A0B"
+    },
+    {
+      "ts": "2026-12-28T04:26:04.971000Z",
+      "service": "routing-service",
+      "event": "389 × HTTP <n> from tile_lookup, attempt <n> of <n> failed, request id <n>, authorization Bearer [MASKED:JWT]",
+      "evidence_id": "LOG-1BA0B0"
+    },
+    {
+      "ts": "2026-12-28T04:28:00Z",
+      "service": "bi-dashboard",
+      "event": "null_ratio rose from 0.0098 to 0.146",
+      "evidence_id": "METRIC-4BF2A7"
+    },
+    {
+      "ts": "2026-12-28T04:29:07Z",
+      "service": "source-api",
+      "event": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "LOG-46B490"
+    },
+    {
+      "ts": "2026-12-28T04:29:07Z",
+      "service": "source-api",
+      "event": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "evidence_id": "LOG-98A40C"
+    }
+  ],
+  "blast_radius": [
+    "bi-dashboard",
+    "clickhouse",
+    "routing-service",
+    "source-api"
+  ],
+  "concurrent_faults": [
+    {
+      "root_cause": "weight_kg changed type Float64 to String in raw_shipments in commit 21056fb, and readers still use the old shape. First error: Code: 6. DB::Exception: Cannot parse string '583 kg' as Float64: while converting column weight_kg of table raw_shipments",
+      "failure_domain": "schema_contract",
+      "root_service": "source-api",
+      "evidence_ids": [
+        "SCHEMA-BEF79C",
+        "GIT-290876",
+        "LOG-D43A0B"
+      ]
+    }
+  ],
+  "alternatives_considered": [],
+  "causal_order": {
+    "verdict": "cause_first",
+    "commit_ts": "2026-12-28T04:24:00Z",
+    "schema_change_ts": null,
+    "symptom_onset_ts": "2026-12-28T04:26:04.971000Z",
+    "lead_seconds": 125.0,
+    "clock_skew_tolerance_s": 60,
+    "note": "The change came 2 min 5 s before the first symptom, more than the 60 s allowed for clock skew"
+  },
+  "falsification": {
+    "verdict": "survived",
+    "checks": [
+      {
+        "id": "F1",
+        "question": "Did the same errors already happen before the suspected change?",
+        "would_disprove": "An earlier burst of the same errors, at half today's rate or more",
+        "observed": "0 matching lines in the 6 h before, 389 in the 16 min after",
+        "result": "survived",
+        "evidence_ids": [
+          "PROBE-ECE246"
+        ]
+      },
+      {
+        "id": "F2",
+        "question": "Did anything upstream of routing-service fail first?",
+        "would_disprove": "An earlier failure of the same kind in a service that feeds it",
+        "observed": "Nothing abnormal earlier in auth-service, inventory-db, redpanda, source-api",
+        "result": "survived",
+        "evidence_ids": []
+      },
+      {
+        "id": "F3",
+        "question": "Do the errors name what the change touched?",
+        "would_disprove": "Errors that never mention it, which leaves timing as the only link",
+        "observed": "Both name tile_lookup",
+        "result": "survived",
+        "evidence_ids": [
+          "GIT-39EF75"
+        ]
+      }
+    ],
+    "competing": [
+      {
+        "hypothesis": "Schema or data contract",
+        "outcome": "separate_fault",
+        "why": "True, but on source-api and with its own cause. It is reported as a second fault",
+        "evidence_ids": [
+          "SCHEMA-BEF79C",
+          "GIT-290876",
+          "LOG-D43A0B"
+        ]
+      },
+      {
+        "hypothesis": "Data quality",
+        "outcome": "no_evidence",
+        "why": "No error, failed run or data check in this window fits it. pipeline runs could not be read, so this is not proof",
+        "evidence_ids": []
+      },
+      {
+        "hypothesis": "Auth, permissions or connectivity",
+        "outcome": "no_evidence",
+        "why": "No error, failed run or data check in this window fits it. pipeline runs could not be read, so this is not proof",
+        "evidence_ids": []
+      }
+    ],
+    "would_change_the_diagnosis": [
+      "The errors continue after tile_lookup is put back as it was",
+      "A clock is found to be off by more than 2 min 5 s, which would put the change after the first symptom",
+      "The same errors are found in older logs, from before the change"
+    ]
+  },
+  "evidence_coverage": {
+    "score": 0.88,
+    "level": "partial",
+    "sources_queried": [
+      "logs",
+      "metrics",
+      "pipeline runs",
+      "data checks",
+      "schemas",
+      "commits",
+      "dependencies",
+      "telemetry coverage"
+    ],
+    "sources_succeeded": [
+      "logs",
+      "metrics",
+      "data checks",
+      "schemas",
+      "commits",
+      "dependencies",
+      "telemetry coverage"
+    ],
+    "sources_failed": [
+      "pipeline runs"
+    ],
+    "sources_silent": [],
+    "feeds_stopped": [],
+    "missing_evidence": [
+      "get_pipeline_runs timed out after 5s; its findings are not part of this diagnosis"
+    ]
+  },
+  "confidence": {
+    "score": 0.65,
+    "level": "medium",
+    "factors": {
+      "corroboration": 0.67,
+      "temporal_alignment": 1.0,
+      "citation_validity": 1.0,
+      "penalty": 0.0
+    },
+    "caps": [
+      "A tool did not answer (max 65%)"
+    ]
+  },
+  "verification": {
+    "passed": true,
+    "cited": 3,
+    "verified": 3,
+    "rejected_ids": [],
+    "unsupported_entities": [],
+    "contradictions": [],
+    "confidence": {
+      "score": 0.65,
+      "level": "medium",
+      "factors": {
+        "corroboration": 0.67,
+        "temporal_alignment": 1.0,
+        "citation_validity": 1.0,
+        "penalty": 0.0
+      },
+      "caps": [
+        "A tool did not answer (max 65%)"
+      ]
+    }
+  },
+  "evidence_ids": [
+    "GIT-39EF75",
+    "LOG-1BA0B0",
+    "METRIC-AFAF98"
+  ],
+  "missing_evidence": [
+    "get_pipeline_runs timed out after 5s; its findings are not part of this diagnosis"
+  ],
+  "remediation_plan": [
+    {
+      "order": 1,
+      "fault": "primary",
+      "fault_service": "routing-service",
+      "action": "Lower request concurrency to tile_lookup and honour the retry-after value",
+      "target": "routing-service client settings for tile_lookup",
+      "tags": {
+        "blast_radius": "contained",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "low",
+        "summary": "Slower processing",
+        "side_effects": [
+          "A backlog can build up in routing-service"
+        ],
+        "blast_radius": [
+          "routing-service"
+        ]
+      },
+      "impact": {
+        "summary": "Calls succeed again within the current quota",
+        "latency": "Each request may wait longer in the queue",
+        "freshness": "Slightly behind until the quota recovers",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "routing-service error rate: 0.27, objective <= 0.01"
+        ]
+      },
+      "validation": {
+        "summary": "2 read-only queries must meet their target",
+        "canary": "Lower concurrency on one instance and compare its error rate",
+        "preflight": [
+          {
+            "id": "P1",
+            "phase": "preflight",
+            "name": "No commit on routing-service since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'routing-service' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          },
+          {
+            "id": "P2",
+            "phase": "preflight",
+            "name": "Still broken: routing-service errors like “HTTP … from tile_lookup, attempt … of … failed, request id …, …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'routing-service' AND signature = 3137260852556685656 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 149.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [
+          {
+            "id": "C1",
+            "phase": "post_apply",
+            "name": "routing-service errors like “HTTP … from tile_lookup, attempt … of … failed, request id …, …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'routing-service' AND signature = 3137260852556685656 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 149.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C2",
+            "phase": "post_apply",
+            "name": "routing-service error rate, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'routing-service' AND metric = 'error_rate' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.01,
+            "unit": "",
+            "observed_at_diagnosis": 0.2701,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": []
+      },
+      "rollback": {
+        "category": "reversible",
+        "summary": "Restore the previous concurrency",
+        "when": "The backlog grows faster than it drains",
+        "preconditions": [
+          "The current concurrency value is recorded"
+        ],
+        "steps": [
+          "Set concurrency back to the recorded value"
+        ]
+      },
+      "source_id": "RUNBOOK-C8C704",
+      "execution_permitted": false
+    },
+    {
+      "order": 2,
+      "fault": "primary",
+      "fault_service": "routing-service",
+      "action": "Serve recent responses from cache while the quota recovers",
+      "target": "routing-service response cache for tile_lookup",
+      "tags": {
+        "blast_radius": "contained",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "medium",
+        "summary": "Slightly stale values",
+        "side_effects": [
+          "Memory use rises"
+        ],
+        "blast_radius": [
+          "routing-service"
+        ]
+      },
+      "impact": {
+        "summary": "Keeps the main flow working",
+        "latency": "Lower, because fewer calls leave the service",
+        "freshness": "Values can be as old as the cache lifetime",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "routing-service error rate: 0.27, objective <= 0.01"
+        ]
+      },
+      "validation": {
+        "summary": "2 read-only queries must meet their target, and 1 item to confirm by hand",
+        "canary": "Turn the cache on for one low-risk route",
+        "preflight": [
+          {
+            "id": "P1",
+            "phase": "preflight",
+            "name": "No commit on routing-service since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'routing-service' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [
+          {
+            "id": "C1",
+            "phase": "post_apply",
+            "name": "routing-service errors like “HTTP … from tile_lookup, attempt … of … failed, request id …, …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'routing-service' AND signature = 3137260852556685656 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 149.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C2",
+            "phase": "post_apply",
+            "name": "routing-service error rate, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'routing-service' AND metric = 'error_rate' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.01,
+            "unit": "",
+            "observed_at_diagnosis": 0.2701,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": [
+          "Cached values are no older than the agreed lifetime"
+        ]
+      },
+      "rollback": {
+        "category": "reversible",
+        "summary": "Turn the cache off",
+        "when": "Stale values reach a decision that needs live data",
+        "preconditions": [
+          "A maximum age is agreed with the consumers"
+        ],
+        "steps": [
+          "Turn the cache off",
+          "Clear it"
+        ]
+      },
+      "source_id": "RUNBOOK-C8C704",
+      "execution_permitted": false
+    },
+    {
+      "order": 3,
+      "fault": "primary",
+      "fault_service": "routing-service",
+      "action": "Request a higher quota with the measured peak rate",
+      "target": "tile_lookup quota",
+      "tags": {
+        "blast_radius": "contained",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "low",
+        "summary": "May add cost",
+        "side_effects": [],
+        "blast_radius": [
+          "routing-service"
+        ]
+      },
+      "impact": {
+        "summary": "Headroom for growth",
+        "latency": "None",
+        "freshness": "None",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "routing-service error rate: 0.27, objective <= 0.01"
+        ]
+      },
+      "validation": {
+        "summary": "1 item to confirm by hand",
+        "canary": "Not needed; this is a request to the provider",
+        "preflight": [
+          {
+            "id": "P1",
+            "phase": "preflight",
+            "name": "No commit on routing-service since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'routing-service' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [],
+        "manual_checks": [
+          "The provider confirms the new limit"
+        ]
+      },
+      "rollback": {
+        "category": "manual_only",
+        "summary": "Return to the previous plan",
+        "when": "The cost is not justified",
+        "preconditions": [
+          "The peak rate has been measured"
+        ],
+        "steps": [
+          "Ask the provider for the previous plan"
+        ]
+      },
+      "source_id": "RUNBOOK-C8C704",
+      "execution_permitted": false
+    },
+    {
+      "order": 4,
+      "fault": "secondary",
+      "fault_service": "source-api",
+      "action": "Restore weight_kg as an alias or duplicate field in the producer (source-api) so old readers work again",
+      "target": "source-api payload serializer",
+      "tags": {
+        "blast_radius": "wide",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "low",
+        "summary": "Both names exist for a while and can drift if only one is written",
+        "side_effects": [
+          "Payload grows by one field",
+          "Strict consumers may reject an extra field"
+        ],
+        "blast_radius": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Loads and downstream models recover without edits to every consumer",
+        "latency": "No added request latency expected; one extra field per message. Today: source-api latency p95 is 181 ms (objective <= 500); clickhouse query p95 is 90.2 ms (objective <= 250)",
+        "freshness": "Recovers after the next successful load and model run. Today: bi-dashboard data age is 4.04 min (objective <= 15)",
+        "downstream_consumers": [
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "clickhouse insert errors: 10.5 per minute, objective <= 1",
+          "bi-dashboard missing values: 0.144, objective <= 0.02"
+        ]
+      },
+      "validation": {
+        "summary": "3 read-only queries must meet their target",
+        "canary": "Publish the alias from one producer instance and compare one batch against the current table before the full rollout",
+        "preflight": [
+          {
+            "id": "P3",
+            "phase": "preflight",
+            "name": "No commit on source-api since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'source-api' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          },
+          {
+            "id": "P4",
+            "phase": "preflight",
+            "name": "Still broken: clickhouse errors like “Code: …. DB::Exception: Cannot parse string '… kg' as Float…: while …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'clickhouse' AND signature = 3238986817409992921 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 60.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [
+          {
+            "id": "C3",
+            "phase": "post_apply",
+            "name": "clickhouse errors like “Code: …. DB::Exception: Cannot parse string '… kg' as Float…: while …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'clickhouse' AND signature = 3238986817409992921 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 60.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C4",
+            "phase": "post_apply",
+            "name": "clickhouse insert errors, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'insert_errors' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 1.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 10.5002,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C5",
+            "phase": "post_apply",
+            "name": "bi-dashboard missing values, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'bi-dashboard' AND metric = 'null_ratio' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.02,
+            "unit": "",
+            "observed_at_diagnosis": 0.1443,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": []
+      },
+      "rollback": {
+        "category": "reversible",
+        "summary": "Remove the alias; the producer returns to its current state",
+        "when": "Insert errors do not fall within 10 minutes, or a consumer rejects the extra field",
+        "preconditions": [
+          "The current producer release is tagged",
+          "No consumer has started to depend on the alias alone"
+        ],
+        "steps": [
+          "Redeploy the tagged producer release",
+          "Confirm the schema shows only the new name"
+        ]
+      },
+      "source_id": "RUNBOOK-C4CEA8",
+      "execution_permitted": false
+    },
+    {
+      "order": 5,
+      "fault": "secondary",
+      "fault_service": "source-api",
+      "action": "Replay the batches that failed while the column was missing",
+      "target": "Failed load window for weight_kg",
+      "tags": {
+        "blast_radius": "wide",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "medium",
+        "summary": "A replay without deduplication can double count",
+        "side_effects": [
+          "Extra insert load while the replay runs"
+        ],
+        "blast_radius": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Fills the gap in downstream tables",
+        "latency": "Queries can slow while the replay competes for insert capacity. Today: source-api latency p95 is 181 ms (objective <= 500); clickhouse query p95 is 90.2 ms (objective <= 250)",
+        "freshness": "Closes the hole in the affected window. Today: bi-dashboard data age is 4.04 min (objective <= 15)",
+        "downstream_consumers": [
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "clickhouse insert errors: 10.5 per minute, objective <= 1",
+          "bi-dashboard missing values: 0.144, objective <= 0.02"
+        ]
+      },
+      "validation": {
+        "summary": "3 read-only queries must meet their target, and 1 item to confirm by hand",
+        "canary": "Replay one 5-minute slice into a shadow table and compare its row count and key uniqueness with the source",
+        "preflight": [
+          {
+            "id": "P3",
+            "phase": "preflight",
+            "name": "No commit on source-api since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'source-api' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [
+          {
+            "id": "C6",
+            "phase": "post_apply",
+            "name": "raw_shipments row count against the expected count, latest check",
+            "sql": "SELECT argMax(observed, ts) AS value FROM cairn.dq_checks WHERE table_name = 'raw_shipments' AND check_name = 'row_count_ratio'",
+            "op": ">=",
+            "target": 0.8,
+            "unit": "",
+            "observed_at_diagnosis": 1.049,
+            "passed_at_diagnosis": true
+          },
+          {
+            "id": "C4",
+            "phase": "post_apply",
+            "name": "clickhouse insert errors, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'insert_errors' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 1.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 10.5002,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C5",
+            "phase": "post_apply",
+            "name": "bi-dashboard missing values, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'bi-dashboard' AND metric = 'null_ratio' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.02,
+            "unit": "",
+            "observed_at_diagnosis": 0.1443,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": [
+          "Compare row counts per hour with the source system for the affected window"
+        ]
+      },
+      "rollback": {
+        "category": "lossy",
+        "summary": "Delete the replayed partition and reload it from the archive",
+        "when": "Row counts exceed the source, or duplicate keys appear",
+        "preconditions": [
+          "The raw archive holds the affected window",
+          "Step 1 of this fault is validated first"
+        ],
+        "steps": [
+          "Pause downstream models",
+          "Drop the replayed partition",
+          "Reload it from the archive with deduplication on"
+        ]
+      },
+      "source_id": "RUNBOOK-C4CEA8",
+      "execution_permitted": false
+    },
+    {
+      "order": 6,
+      "fault": "secondary",
+      "fault_service": "source-api",
+      "action": "Add a contract check for this table to the producer's release pipeline",
+      "target": "source-api release pipeline",
+      "tags": {
+        "blast_radius": "contained",
+        "sla": "breaching"
+      },
+      "risks": {
+        "level": "low",
+        "summary": "May block releases until exceptions are agreed",
+        "side_effects": [
+          "Producer builds take slightly longer"
+        ],
+        "blast_radius": [
+          "source-api"
+        ]
+      },
+      "impact": {
+        "summary": "Prevents the same class of failure",
+        "latency": "None at run time",
+        "freshness": "None now; avoids the next outage",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "clickhouse insert errors: 10.5 per minute, objective <= 1",
+          "bi-dashboard missing values: 0.144, objective <= 0.02"
+        ]
+      },
+      "validation": {
+        "summary": "2 items to confirm by hand",
+        "canary": "Run the check in warn-only mode for one week",
+        "preflight": [
+          {
+            "id": "P3",
+            "phase": "preflight",
+            "name": "No commit on source-api since the diagnosis",
+            "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'source-api' AND ts > toDateTime('2026-12-28 04:38:52', 'UTC')",
+            "op": "=",
+            "target": 0.0,
+            "unit": "commits",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": true
+          }
+        ],
+        "checks": [],
+        "manual_checks": [
+          "A test rename on a branch fails the pipeline",
+          "The current main branch passes it"
+        ]
+      },
+      "rollback": {
+        "category": "reversible",
+        "summary": "Disable the check",
+        "when": "It blocks an urgent release for a reason nobody disputes",
+        "preconditions": [
+          "An owner is named for exceptions"
+        ],
+        "steps": [
+          "Set the check back to warn-only"
+        ]
+      },
+      "source_id": "RUNBOOK-C4CEA8",
+      "execution_permitted": false
+    }
+  ],
+  "plan_version": "INC-001-r1",
+  "plan_sha256": "0baac0e02a276dc25d4ab95e369ec005458d77e7c03f62cc57ef89c707cdc8dd",
+  "plan_lock": {
+    "algorithm": "sha256",
+    "covers": [
+      "incident_id",
+      "revision",
+      "root_cause",
+      "failure_domain",
+      "root_service",
+      "remediation_plan",
+      "plan_lock"
+    ],
+    "diagnosed_at": "2026-12-28T04:38:52.620298Z",
+    "expires_at": "2026-12-28T08:38:52.620298Z",
+    "plan_ttl_minutes": 240,
+    "approval_ttl_minutes": 60,
+    "superseded_by_commits_on": [
+      "routing-service",
+      "source-api"
+    ]
+  },
+  "similar_incidents": [],
+  "approval": {
+    "state": "PENDING",
+    "reviewer": null,
+    "note": null,
+    "decided_at": null,
+    "plan_version": null,
+    "plan_sha256": null,
+    "expires_at": null,
+    "ended_at": null,
+    "ended_reason": null
+  },
+  "approval_required": true,
+  "execution_permitted": false,
+  "usage_declaration": {
+    "cairn_version": "1.0.0",
+    "mode": "rules_fallback",
+    "reasoning_mode": "rules_fallback",
+    "models": [
+      {
+        "role": "reasoning",
+        "provider": "offline",
+        "model": "cairn-rules-1.1 (no language model)",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failures": 0,
+        "reported_versions": [
+          "cairn-rules-1.1"
+        ],
+        "latency_ms": 0
+      }
+    ],
+    "model_calls": [],
+    "versions": [
+      "cairn-rules-1.1"
+    ],
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "tool_calls": {
+      "get_dependencies": 1,
+      "get_metrics_rollup": 2,
+      "query_error_clusters": 2,
+      "get_telemetry_coverage": 1,
+      "get_recent_commits": 1,
+      "search_past_incidents": 1,
+      "get_pipeline_runs": 2,
+      "get_data_quality": 2,
+      "list_tables": 1,
+      "get_schema_diff": 1,
+      "get_log_samples": 3,
+      "search_runbooks": 1,
+      "get_prior_occurrences": 1,
+      "validation_checks": 1
+    },
+    "tool_calls_total": 20,
+    "tool_timeouts": 1,
+    "tool_latency_ms": {
+      "get_dependencies": 7,
+      "get_metrics_rollup": 131,
+      "query_error_clusters": 41,
+      "get_telemetry_coverage": 27,
+      "get_pipeline_runs": 5,
+      "search_past_incidents": 21,
+      "get_recent_commits": 25,
+      "get_data_quality": 43,
+      "list_tables": 33,
+      "get_schema_diff": 34,
+      "get_log_samples": 117,
+      "search_runbooks": 15,
+      "get_prior_occurrences": 13,
+      "validation_checks": 112
+    },
+    "external_services": [
+      "ClickHouse (embedded chDB)",
+      "SQLite",
+      "Qdrant (in-process index)"
+    ],
+    "prompt_version": "1.2",
+    "prompts_sha256": {
+      "system": "6642cd6264068b71",
+      "agent": "5b10480cce9b31ef",
+      "synthesis": "bcf9527af4333020"
+    },
+    "config_sha256": "6e1835963f380621",
+    "configuration": {
+      "window_min": 15,
+      "top_k": 24,
+      "tool_timeout_s": 5.0,
+      "llm_provider": "offline",
+      "window_start": "2026-12-28T04:11:00+00:00",
+      "window_end": "2026-12-28T04:38:52.217830+00:00",
+      "agents": [
+        "LogAgent",
+        "MetricsAgent",
+        "SchemaAgent",
+        "ChangeAgent"
+      ],
+      "embedder": "hashed"
+    },
+    "seed": 7,
+    "seed_sent_to_model": false,
+    "latency_ms": 402
+  }
+}

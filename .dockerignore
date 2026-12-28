@@ -1,5 +1,8 @@
 .venv
 .cairn
 .env
+.env.*
 **/__pycache__
+**/*.egg-info
 .git
+docs

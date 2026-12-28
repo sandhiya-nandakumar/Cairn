@@ -22,7 +22,7 @@ os.environ |= {"CAIRN_DATA_DIR": tempfile.mkdtemp(), "CAIRN_LLM_PROVIDER": "offl
 from cairn.config import Settings  # noqa: E402
 from cairn.service import Service  # noqa: E402
 from cairn.state import State, now  # noqa: E402
-from cairn.tools import Nothing, Samples, Window  # noqa: E402
+from cairn.tools import Before, Nothing, Samples, Window  # noqa: E402
 from cairn.warehouse import embedded_session as sql  # noqa: E402
 from cairn_sim.engine import Engine  # noqa: E402
 from cairn_sim.ingest import Loader  # noqa: E402
@@ -78,7 +78,7 @@ async def main(a):
     svc = Service(Settings(), state=State()); w = Window(start=now() - timedelta(minutes=27), end=now())
     sig = svc.box.query_error_clusters(w)[0]
     calls = {"get_metrics_rollup": w, "query_error_clusters": w, "get_schema_diff": w, "get_recent_commits": w, "get_pipeline_runs": w, "get_data_quality": w,
-             "get_dependencies": Nothing(), "list_tables": Nothing(), "get_log_samples": Samples(**w.model_dump() | {"services": [sig.service]}, signature=sig.data["signature"])}
+             "get_dependencies": Nothing(), "list_tables": Nothing(), "get_prior_occurrences": Before(start=w.start - timedelta(hours=6), end=w.end, pivot=w.start, services=[sig.service], signatures=[sig.data["signature"]]), "get_log_samples": Samples(**w.model_dump() | {"services": [sig.service]}, signature=sig.data["signature"])}
     lat = {}
     for name, arg in calls.items():
         v = []

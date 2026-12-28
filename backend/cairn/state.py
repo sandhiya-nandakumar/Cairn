@@ -108,7 +108,9 @@ class State:
 
     def package(self, iid) -> tuple[dict, str] | None:
         r = self.run("SELECT body, sha256 FROM packages WHERE incident_id=? ORDER BY revision DESC LIMIT 1", (iid,))
-        return (json.loads(r[0]["body"]), r[0]["sha256"]) if r else None
+        if not r: return None
+        from .remedy import upgrade
+        return upgrade(json.loads(r[0]["body"])), r[0]["sha256"]
 
     # sanitizer and audit
     def add_sanitizer(self, iid, tool, evidence_id, findings, excerpt):

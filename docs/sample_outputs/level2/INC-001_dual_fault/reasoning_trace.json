@@ -1,0 +1,4641 @@
+{
+  "incident_id": "INC-001",
+  "events": [
+    {
+      "id": 1,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.701463+00:00",
+      "type": "run.start",
+      "payload": {
+        "revision": 1,
+        "at_ms": 0
+      }
+    },
+    {
+      "id": 2,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.731994+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "observe",
+        "text": "Reading 8 alert signals for INC-001",
+        "at_ms": 30
+      }
+    },
+    {
+      "id": 3,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.732580+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_dependencies",
+        "at_ms": 31
+      }
+    },
+    {
+      "id": 4,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.740862+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_dependencies",
+        "ok": true,
+        "ms": 8,
+        "evidence": [
+          {
+            "id": "DEP-D0A17F",
+            "title": "Dependency map with 8 links",
+            "service": ""
+          }
+        ],
+        "at_ms": 39
+      }
+    },
+    {
+      "id": 5,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.741728+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_metrics_rollup",
+        "at_ms": 40
+      }
+    },
+    {
+      "id": 6,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.786610+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_metrics_rollup",
+        "ok": true,
+        "ms": 44,
+        "evidence": [
+          {
+            "id": "METRIC-39BB92",
+            "title": "insert_errors rose from 0.193 to 30.4",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-9A62B9",
+            "title": "models_failed rose from 0 to 2.27",
+            "service": "dbt"
+          },
+          {
+            "id": "METRIC-3D1896",
+            "title": "error_rate rose from 0.004 to 0.349",
+            "service": "source-api"
+          },
+          {
+            "id": "METRIC-9D7188",
+            "title": "freshness_min rose from 4.02 to 33.8",
+            "service": "bi-dashboard"
+          },
+          {
+            "id": "METRIC-9A410D",
+            "title": "token_refresh_success fell from 0.999 to 0.48",
+            "service": "auth-service"
+          },
+          {
+            "id": "METRIC-6E746E",
+            "title": "rows_inserted_per_min fell from 56,949 to 29,335",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-7338FA",
+            "title": "throughput_rps fell from 950 to 537",
+            "service": "redpanda"
+          },
+          {
+            "id": "METRIC-E3EFE3",
+            "title": "requests_per_min fell from 1,193 to 771",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 85
+      }
+    },
+    {
+      "id": 7,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.786930+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "query_error_clusters",
+        "at_ms": 85
+      }
+    },
+    {
+      "id": 8,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.805990+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "query_error_clusters",
+        "ok": true,
+        "ms": 19,
+        "evidence": [
+          {
+            "id": "LOG-5CCAF1",
+            "title": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "service": "clickhouse"
+          },
+          {
+            "id": "LOG-6F1B12",
+            "title": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "service": "source-api"
+          },
+          {
+            "id": "LOG-1382BD",
+            "title": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "service": "auth-service"
+          },
+          {
+            "id": "LOG-FBBDC5",
+            "title": "61 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "service": "dbt"
+          },
+          {
+            "id": "LOG-5776C5",
+            "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "service": "inventory-db"
+          },
+          {
+            "id": "LOG-D95F3D",
+            "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 104
+      }
+    },
+    {
+      "id": 9,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.811728+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_telemetry_coverage",
+        "at_ms": 110
+      }
+    },
+    {
+      "id": 10,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.844057+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Orchestrator",
+        "tool": "get_telemetry_coverage",
+        "ok": true,
+        "ms": 32,
+        "evidence": [
+          {
+            "id": "COVER-AC2793",
+            "title": "Telemetry present for 6 services",
+            "service": ""
+          }
+        ],
+        "at_ms": 142
+      }
+    },
+    {
+      "id": 11,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.844645+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "observe",
+        "text": "Confirmed: 8 metrics left their normal range and 4 new error patterns appeared",
+        "at_ms": 143
+      }
+    },
+    {
+      "id": 12,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.847174+00:00",
+      "type": "hypotheses",
+      "payload": {
+        "items": [
+          {
+            "domain": "auth_connectivity",
+            "statement": "a credential, permission or network path is failing",
+            "prior": 0.352
+          },
+          {
+            "domain": "schema_contract",
+            "statement": "a table or payload changed shape and its readers did not",
+            "prior": 0.325
+          },
+          {
+            "domain": "data_quality",
+            "statement": "the data arrived but it is incomplete or wrong",
+            "prior": 0.095
+          },
+          {
+            "domain": "sql_dbt",
+            "statement": "a query or model is invalid or was changed badly",
+            "prior": 0.092
+          },
+          {
+            "domain": "code_defect",
+            "statement": "application code raises an unhandled error",
+            "prior": 0.027
+          }
+        ],
+        "at_ms": 146
+      }
+    },
+    {
+      "id": 13,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.847671+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "hypothesize",
+        "text": "Leading idea: a credential, permission or network path is failing. Checking 5 in parallel",
+        "at_ms": 146
+      }
+    },
+    {
+      "id": 14,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.849018+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "at_ms": 147
+      }
+    },
+    {
+      "id": 15,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.849625+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "LogAgent",
+        "at_ms": 148
+      }
+    },
+    {
+      "id": 16,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.850098+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "at_ms": 148
+      }
+    },
+    {
+      "id": 17,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.850382+00:00",
+      "type": "agent.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "at_ms": 149
+      }
+    },
+    {
+      "id": 18,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.851251+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "get_recent_commits",
+        "at_ms": 150
+      }
+    },
+    {
+      "id": 19,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.851735+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "search_past_incidents",
+        "at_ms": 150
+      }
+    },
+    {
+      "id": 20,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.853732+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "query_error_clusters",
+        "at_ms": 152
+      }
+    },
+    {
+      "id": 21,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.857414+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_pipeline_runs",
+        "at_ms": 156
+      }
+    },
+    {
+      "id": 22,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.861396+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_metrics_rollup",
+        "at_ms": 160
+      }
+    },
+    {
+      "id": 23,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.861872+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_data_quality",
+        "at_ms": 160
+      }
+    },
+    {
+      "id": 24,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.865809+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "list_tables",
+        "at_ms": 164
+      }
+    },
+    {
+      "id": 25,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.868468+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "get_schema_diff",
+        "at_ms": 167
+      }
+    },
+    {
+      "id": 26,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.881524+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "search_past_incidents",
+        "ok": true,
+        "ms": 29,
+        "evidence": [
+          {
+            "id": "PAST-5DD122",
+            "title": "Carrier login expired over a weekend",
+            "service": ""
+          },
+          {
+            "id": "PAST-34464B",
+            "title": "Weight field renamed without notice",
+            "service": ""
+          },
+          {
+            "id": "PAST-454587",
+            "title": "Stock counts missing for one hub",
+            "service": ""
+          }
+        ],
+        "at_ms": 180
+      }
+    },
+    {
+      "id": 27,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.883120+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "tool": "get_recent_commits",
+        "ok": true,
+        "ms": 31,
+        "evidence": [
+          {
+            "id": "GIT-0486E0",
+            "title": "b80662a refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 182
+      }
+    },
+    {
+      "id": 28,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.887667+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "query_error_clusters",
+        "ok": true,
+        "ms": 33,
+        "evidence": [
+          {
+            "id": "LOG-5CCAF1",
+            "title": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "service": "clickhouse"
+          },
+          {
+            "id": "LOG-6F1B12",
+            "title": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "service": "source-api"
+          },
+          {
+            "id": "LOG-1382BD",
+            "title": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "service": "auth-service"
+          },
+          {
+            "id": "LOG-FBBDC5",
+            "title": "61 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "service": "dbt"
+          },
+          {
+            "id": "LOG-5776C5",
+            "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "service": "inventory-db"
+          },
+          {
+            "id": "LOG-D95F3D",
+            "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 186
+      }
+    },
+    {
+      "id": 29,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.888557+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "ChangeAgent",
+        "findings": [
+          {
+            "claim": "b80662a refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+            "evidence_ids": [
+              "GIT-0486E0"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "Carrier login expired over a weekend",
+            "evidence_ids": [
+              "PAST-5DD122"
+            ],
+            "service": ""
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 8,
+        "duration_ms": 39,
+        "at_ms": 187
+      }
+    },
+    {
+      "id": 30,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.889867+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_pipeline_runs",
+        "ok": true,
+        "ms": 32,
+        "evidence": [
+          {
+            "id": "RUN-31D959",
+            "title": "dbt_hourly failed 3 of 3 runs",
+            "service": "dbt"
+          }
+        ],
+        "at_ms": 188
+      }
+    },
+    {
+      "id": 31,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.890424+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 189
+      }
+    },
+    {
+      "id": 32,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.890774+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 189
+      }
+    },
+    {
+      "id": 33,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.892284+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "at_ms": 191
+      }
+    },
+    {
+      "id": 34,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.909349+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_data_quality",
+        "ok": true,
+        "ms": 47,
+        "evidence": [],
+        "at_ms": 208
+      }
+    },
+    {
+      "id": 35,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.911481+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "list_tables",
+        "ok": true,
+        "ms": 45,
+        "evidence": [
+          {
+            "id": "SCHEMA-5E3293",
+            "title": "Catalog lists 4 tables",
+            "service": ""
+          }
+        ],
+        "at_ms": 210
+      }
+    },
+    {
+      "id": 36,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.924171+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "tool": "get_schema_diff",
+        "ok": true,
+        "ms": 55,
+        "evidence": [
+          {
+            "id": "SCHEMA-A0615B",
+            "title": "raw_inventory: hub_id became hub_id_v2",
+            "service": "inventory-db"
+          }
+        ],
+        "at_ms": 223
+      }
+    },
+    {
+      "id": 37,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.924608+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "SchemaAgent",
+        "findings": [
+          {
+            "claim": "raw_inventory: hub_id became hub_id_v2",
+            "evidence_ids": [
+              "SCHEMA-A0615B"
+            ],
+            "service": "inventory-db"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 74,
+        "at_ms": 223
+      }
+    },
+    {
+      "id": 38,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.935213+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 44,
+        "evidence": [
+          {
+            "id": "LOG-3ECDFC",
+            "title": "4 raw lines from clickhouse",
+            "service": "clickhouse"
+          }
+        ],
+        "at_ms": 234
+      }
+    },
+    {
+      "id": 39,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.946670+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 55,
+        "evidence": [
+          {
+            "id": "LOG-C338D9",
+            "title": "4 raw lines from source-api",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 245
+      }
+    },
+    {
+      "id": 40,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.962916+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "LogAgent",
+        "tool": "get_log_samples",
+        "ok": true,
+        "ms": 70,
+        "evidence": [
+          {
+            "id": "LOG-D2BF82",
+            "title": "4 raw lines from auth-service",
+            "service": "auth-service"
+          }
+        ],
+        "at_ms": 261
+      }
+    },
+    {
+      "id": 41,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.963484+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "LogAgent",
+        "findings": [
+          {
+            "claim": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+            "evidence_ids": [
+              "LOG-5CCAF1"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+            "evidence_ids": [
+              "LOG-6F1B12"
+            ],
+            "service": "source-api"
+          },
+          {
+            "claim": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+            "evidence_ids": [
+              "LOG-1382BD"
+            ],
+            "service": "auth-service"
+          },
+          {
+            "claim": "61 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+            "evidence_ids": [
+              "LOG-FBBDC5"
+            ],
+            "service": "dbt"
+          },
+          {
+            "claim": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+            "evidence_ids": [
+              "LOG-5776C5"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+            "evidence_ids": [
+              "LOG-D95F3D"
+            ],
+            "service": "inventory-db"
+          },
+          {
+            "claim": "dbt_hourly failed 3 of 3 runs",
+            "evidence_ids": [
+              "RUN-31D959"
+            ],
+            "service": "dbt"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 113,
+        "at_ms": 262
+      }
+    },
+    {
+      "id": 42,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.983205+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "tool": "get_metrics_rollup",
+        "ok": true,
+        "ms": 121,
+        "evidence": [
+          {
+            "id": "METRIC-39BB92",
+            "title": "insert_errors rose from 0.193 to 30.4",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-9A62B9",
+            "title": "models_failed rose from 0 to 2.27",
+            "service": "dbt"
+          },
+          {
+            "id": "METRIC-3D1896",
+            "title": "error_rate rose from 0.004 to 0.349",
+            "service": "source-api"
+          },
+          {
+            "id": "METRIC-9D7188",
+            "title": "freshness_min rose from 4.02 to 33.8",
+            "service": "bi-dashboard"
+          },
+          {
+            "id": "METRIC-9A410D",
+            "title": "token_refresh_success fell from 0.999 to 0.48",
+            "service": "auth-service"
+          },
+          {
+            "id": "METRIC-6E746E",
+            "title": "rows_inserted_per_min fell from 56,949 to 29,335",
+            "service": "clickhouse"
+          },
+          {
+            "id": "METRIC-7338FA",
+            "title": "throughput_rps fell from 950 to 537",
+            "service": "redpanda"
+          },
+          {
+            "id": "METRIC-E3EFE3",
+            "title": "requests_per_min fell from 1,193 to 771",
+            "service": "source-api"
+          }
+        ],
+        "at_ms": 282
+      }
+    },
+    {
+      "id": 43,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.984116+00:00",
+      "type": "agent.end",
+      "payload": {
+        "agent": "MetricsAgent",
+        "findings": [
+          {
+            "claim": "insert_errors rose from 0.193 to 30.4",
+            "evidence_ids": [
+              "METRIC-39BB92"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "models_failed rose from 0 to 2.27",
+            "evidence_ids": [
+              "METRIC-9A62B9"
+            ],
+            "service": "dbt"
+          },
+          {
+            "claim": "error_rate rose from 0.004 to 0.349",
+            "evidence_ids": [
+              "METRIC-3D1896"
+            ],
+            "service": "source-api"
+          },
+          {
+            "claim": "freshness_min rose from 4.02 to 33.8",
+            "evidence_ids": [
+              "METRIC-9D7188"
+            ],
+            "service": "bi-dashboard"
+          },
+          {
+            "claim": "token_refresh_success fell from 0.999 to 0.48",
+            "evidence_ids": [
+              "METRIC-9A410D"
+            ],
+            "service": "auth-service"
+          },
+          {
+            "claim": "rows_inserted_per_min fell from 56,949 to 29,335",
+            "evidence_ids": [
+              "METRIC-6E746E"
+            ],
+            "service": "clickhouse"
+          },
+          {
+            "claim": "throughput_rps fell from 950 to 537",
+            "evidence_ids": [
+              "METRIC-7338FA"
+            ],
+            "service": "redpanda"
+          },
+          {
+            "claim": "requests_per_min fell from 1,193 to 771",
+            "evidence_ids": [
+              "METRIC-E3EFE3"
+            ],
+            "service": "source-api"
+          }
+        ],
+        "gaps": [],
+        "tool_calls": 11,
+        "duration_ms": 133,
+        "at_ms": 283
+      }
+    },
+    {
+      "id": 44,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.985699+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "sweep",
+        "text": "Checking 9 connected services for a second fault",
+        "at_ms": 284
+      }
+    },
+    {
+      "id": 45,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.986132+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_data_quality",
+        "at_ms": 285
+      }
+    },
+    {
+      "id": 46,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.986587+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_pipeline_runs",
+        "at_ms": 285
+      }
+    },
+    {
+      "id": 47,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.994011+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_data_quality",
+        "ok": true,
+        "ms": 7,
+        "evidence": [],
+        "at_ms": 292
+      }
+    },
+    {
+      "id": 48,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:45.999215+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "get_pipeline_runs",
+        "ok": true,
+        "ms": 12,
+        "evidence": [
+          {
+            "id": "RUN-31D959",
+            "title": "dbt_hourly failed 3 of 3 runs",
+            "service": "dbt"
+          }
+        ],
+        "at_ms": 298
+      }
+    },
+    {
+      "id": 49,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.001793+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "search_runbooks",
+        "at_ms": 300
+      }
+    },
+    {
+      "id": 50,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.015263+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "BlastSweep",
+        "tool": "search_runbooks",
+        "ok": true,
+        "ms": 13,
+        "evidence": [
+          {
+            "id": "RUNBOOK-644F00",
+            "title": "Producer changed a column that consumers still read",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-8E44BE",
+            "title": "A model or query change is invalid",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-4AAC7F",
+            "title": "Data arrived incomplete or with too many nulls",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-5A2C02",
+            "title": "New release raises an unhandled error",
+            "service": ""
+          }
+        ],
+        "at_ms": 314
+      }
+    },
+    {
+      "id": 51,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.015685+00:00",
+      "type": "blast",
+      "payload": {
+        "affected": [
+          "auth-service",
+          "bi-dashboard",
+          "clickhouse",
+          "dbt",
+          "inventory-db",
+          "redpanda",
+          "source-api"
+        ],
+        "checked": [
+          "auth-service",
+          "bi-dashboard",
+          "clickhouse",
+          "dbt",
+          "gcs-landing",
+          "inventory-db",
+          "redpanda",
+          "routing-service",
+          "source-api"
+        ],
+        "independent_faults": 2,
+        "at_ms": 314
+      }
+    },
+    {
+      "id": 52,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.018438+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "diagnose",
+        "text": "Ranking causes against the evidence",
+        "at_ms": 317
+      }
+    },
+    {
+      "id": 53,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.019275+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "verify",
+        "text": "Checking 9 citations against raw tool output",
+        "at_ms": 318
+      }
+    },
+    {
+      "id": 54,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.020066+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "Verifier",
+        "tool": "get_prior_occurrences",
+        "at_ms": 318
+      }
+    },
+    {
+      "id": 55,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.040227+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "Verifier",
+        "tool": "get_prior_occurrences",
+        "ok": true,
+        "ms": 20,
+        "evidence": [
+          {
+            "id": "PROBE-648C80",
+            "title": "The same errors: 0 lines in the 6 h before, 382 lines after",
+            "service": ""
+          }
+        ],
+        "at_ms": 339
+      }
+    },
+    {
+      "id": 56,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.044604+00:00",
+      "type": "falsification",
+      "payload": {
+        "order": {
+          "verdict": "cause_first",
+          "commit_ts": "2026-12-28T04:24:00Z",
+          "schema_change_ts": "2026-12-28T04:25:00Z",
+          "symptom_onset_ts": "2026-12-28T04:26:01.924000Z",
+          "lead_seconds": 121.9,
+          "clock_skew_tolerance_s": 60,
+          "note": "The change came 2 min 2 s before the first symptom, more than the 60 s allowed for clock skew"
+        },
+        "verdict": "survived",
+        "checks": [
+          {
+            "id": "F1",
+            "question": "Did the same errors already happen before the suspected change?",
+            "would_disprove": "An earlier burst of the same errors, at half today's rate or more",
+            "observed": "0 matching lines in the 6 h before, 382 in the 16 min after",
+            "result": "survived",
+            "evidence_ids": [
+              "PROBE-648C80"
+            ]
+          },
+          {
+            "id": "F2",
+            "question": "Do the errors name what the change touched?",
+            "would_disprove": "Errors that never mention it, which leaves timing as the only link",
+            "observed": "Both name hub_id, raw_inventory",
+            "result": "survived",
+            "evidence_ids": [
+              "GIT-0486E0",
+              "SCHEMA-A0615B"
+            ]
+          }
+        ],
+        "competing": [
+          {
+            "hypothesis": "Auth, permissions or connectivity",
+            "outcome": "separate_fault",
+            "why": "True, but on auth-service and with its own cause. It is reported as a second fault",
+            "evidence_ids": [
+              "LOG-1382BD",
+              "LOG-6F1B12"
+            ]
+          },
+          {
+            "hypothesis": "Data quality",
+            "outcome": "no_evidence",
+            "why": "No error, failed run or data check in this window fits it",
+            "evidence_ids": []
+          },
+          {
+            "hypothesis": "SQL or dbt model",
+            "outcome": "downstream",
+            "why": "It fits errors in dbt only, which inventory-db feeds, 2 min 3 s after the first symptom. That is an effect, not the start",
+            "evidence_ids": [
+              "LOG-FBBDC5"
+            ]
+          }
+        ],
+        "would_change_the_diagnosis": [
+          "The errors continue after hub_id is put back as it was",
+          "A clock is found to be off by more than 2 min 2 s, which would put the change after the first symptom",
+          "The same errors are found in older logs, from before the change"
+        ],
+        "at_ms": 343
+      }
+    },
+    {
+      "id": 57,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.046722+00:00",
+      "type": "verification",
+      "payload": {
+        "passed": true,
+        "cited": 9,
+        "verified": 9,
+        "rejected_ids": [],
+        "unsupported_entities": [],
+        "contradictions": [],
+        "confidence": {
+          "score": 0.97,
+          "level": "high",
+          "factors": {
+            "corroboration": 1.0,
+            "temporal_alignment": 1.0,
+            "citation_validity": 1.0,
+            "penalty": 0.0
+          },
+          "caps": []
+        },
+        "at_ms": 345
+      }
+    },
+    {
+      "id": 58,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.050187+00:00",
+      "type": "tool.start",
+      "payload": {
+        "agent": "orchestrator",
+        "tool": "search_runbooks",
+        "at_ms": 349
+      }
+    },
+    {
+      "id": 59,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.062790+00:00",
+      "type": "tool.end",
+      "payload": {
+        "agent": "orchestrator",
+        "tool": "search_runbooks",
+        "ok": true,
+        "ms": 12,
+        "evidence": [
+          {
+            "id": "RUNBOOK-8F1429",
+            "title": "Credential expired, permission lost or network path blocked",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-275274",
+            "title": "Data arrived incomplete or with too many nulls",
+            "service": ""
+          },
+          {
+            "id": "RUNBOOK-843383",
+            "title": "A model or query change is invalid",
+            "service": ""
+          }
+        ],
+        "at_ms": 361
+      }
+    },
+    {
+      "id": 60,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.236536+00:00",
+      "type": "stage",
+      "payload": {
+        "stage": "recommend",
+        "text": "Prepared 6 steps for 2 faults. A person decides; nothing runs",
+        "at_ms": 535
+      }
+    },
+    {
+      "id": 61,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.240141+00:00",
+      "type": "package",
+      "payload": {
+        "status": "DIAGNOSED",
+        "revision": 1,
+        "sha256": "c8c2e8cd591a2a2b0e10760ff0af0405d8be0bc76d957c216f3939c9a108fb77",
+        "confidence": 0.97,
+        "ms": 536,
+        "at_ms": 539
+      }
+    },
+    {
+      "id": 62,
+      "incident_id": "INC-001",
+      "run_id": "47ad8e475a2f",
+      "ts": "2026-12-28T04:38:46.240933+00:00",
+      "type": "run.end",
+      "payload": {
+        "ok": true,
+        "at_ms": 539
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "COVER-AC2793",
+      "kind": "COVER",
+      "tool": "get_telemetry_coverage",
+      "service": "",
+      "ts": null,
+      "title": "Telemetry present for 6 services",
+      "source": "",
+      "data": {
+        "services": {
+          "auth-service": {
+            "log_lines": 914,
+            "metric_points": 354
+          },
+          "bi-dashboard": {
+            "log_lines": 750,
+            "metric_points": 378
+          },
+          "clickhouse": {
+            "log_lines": 1104,
+            "metric_points": 644
+          },
+          "dbt": {
+            "log_lines": 835,
+            "metric_points": 378
+          },
+          "redpanda": {
+            "log_lines": 795,
+            "metric_points": 354
+          },
+          "source-api": {
+            "log_lines": 1740,
+            "metric_points": 596
+          }
+        },
+        "silent": [],
+        "stopped": [],
+        "feeds": {
+          "logs": 25018,
+          "metrics": 8176,
+          "dq_checks": 48,
+          "pipeline_runs": 15,
+          "commits": 7,
+          "schema_snapshots": 140
+        }
+      },
+      "digest": "ac2793ac68763e2981df45899d616667f0bfd6c076ded7771a89efb5690063ef"
+    },
+    {
+      "id": "DEP-D0A17F",
+      "kind": "DEP",
+      "tool": "get_dependencies",
+      "service": "",
+      "ts": null,
+      "title": "Dependency map with 8 links",
+      "source": "",
+      "data": {
+        "edges": [
+          [
+            "auth-service",
+            "source-api",
+            "oauth"
+          ],
+          [
+            "clickhouse",
+            "dbt",
+            "sql"
+          ],
+          [
+            "dbt",
+            "bi-dashboard",
+            "sql"
+          ],
+          [
+            "gcs-landing",
+            "clickhouse",
+            "external-load"
+          ],
+          [
+            "inventory-db",
+            "source-api",
+            "jdbc"
+          ],
+          [
+            "redpanda",
+            "clickhouse",
+            "consume"
+          ],
+          [
+            "redpanda",
+            "routing-service",
+            "consume"
+          ],
+          [
+            "source-api",
+            "redpanda",
+            "produce"
+          ]
+        ]
+      },
+      "digest": "d0a17f5783735ac95b9897d7d1ba9a0e5b0fc0efd49ee4007e263fd8497f2efd"
+    },
+    {
+      "id": "GIT-0486E0",
+      "kind": "GIT",
+      "tool": "get_recent_commits",
+      "service": "inventory-db",
+      "ts": "2026-12-28T04:24:00Z",
+      "title": "b80662a refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "source": "SIMULATED",
+      "data": {
+        "sha": "b80662a195",
+        "author": "[MASKED:EMAIL]",
+        "message": "refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+        "files": [
+          "serializers/raw_inventory.py"
+        ],
+        "diff": "-    hub_id: String\n+    hub_id_v2: String",
+        "origin": "SIMULATED"
+      },
+      "digest": "0486e0aafbcf65fe4dbc00caab07e6e77ca7c956818469715001d4946d2c1dfe"
+    },
+    {
+      "id": "LOG-1382BD",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "auth-service",
+      "ts": "2026-12-28T04:28:01.575000Z",
+      "title": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+      "source": "SIMULATED",
+      "data": {
+        "template": "OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+        "sample": "OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z",
+        "severity": "ERROR",
+        "count": 129,
+        "expected": 0.0,
+        "signature": "bfiagbcdefbfhicgjgab",
+        "first_seen": "2026-12-28 04:28:01.575",
+        "last_seen": "2026-12-28 04:38:44.451"
+      },
+      "digest": "1382bdcdfcaf91e0ae88496db6d21f00921276b75688d383130b9d044f0a32b6"
+    },
+    {
+      "id": "LOG-3ECDFC",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "clickhouse",
+      "ts": "2026-12-28T04:26:01.924000Z",
+      "title": "4 raw lines from clickhouse",
+      "source": "SIMULATED",
+      "data": {
+        "lines": [
+          "2026-12-28 04:26:01.924 clickhouse-3 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3507 (UNKNOWN_IDENTIFIER)",
+          "2026-12-28 04:26:04.906 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 7745 (UNKNOWN_IDENTIFIER)",
+          "2026-12-28 04:26:07.152 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3434 (UNKNOWN_IDENTIFIER)",
+          "2026-12-28 04:26:07.831 clickhouse-2 ERROR Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 908 (UNKNOWN_IDENTIFIER)"
+        ],
+        "signature": "bejadbeabiaigjfagcdi"
+      },
+      "digest": "3ecdfc14d867fd4189098dca2396a02cadbe29a83b3183a688252b1f25b563df"
+    },
+    {
+      "id": "LOG-5776C5",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "inventory-db",
+      "ts": "2026-12-28T04:29:07Z",
+      "title": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "source": "SIMULATED",
+      "data": {
+        "template": "customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+        "sample": "customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+        "severity": "WARN",
+        "count": 5,
+        "expected": 0.0,
+        "signature": "haebacajdfefaehfeib",
+        "first_seen": "2026-12-28 04:29:07.000",
+        "last_seen": "2026-12-28 04:33:07.000"
+      },
+      "digest": "5776c595d4d1b5669a77a91e9501f7358fec2d9642324076e1b2110063cac0ab"
+    },
+    {
+      "id": "LOG-5CCAF1",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "clickhouse",
+      "ts": "2026-12-28T04:26:01.924000Z",
+      "title": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+      "source": "SIMULATED",
+      "data": {
+        "template": "Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+        "sample": "Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3467 (UNKNOWN_IDENTIFIER)",
+        "severity": "ERROR",
+        "count": 321,
+        "expected": 0.0,
+        "signature": "bejadbeabiaigjfagcdi",
+        "first_seen": "2026-12-28 04:26:01.924",
+        "last_seen": "2026-12-28 04:38:43.140"
+      },
+      "digest": "5ccaf1cbf3e5d6c474ac9561f8d15b71af56b4aa269e9e79b0fd04917d1a6c17"
+    },
+    {
+      "id": "LOG-6F1B12",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "source-api",
+      "ts": "2026-12-28T04:29:01.901000Z",
+      "title": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+      "source": "SIMULATED",
+      "data": {
+        "template": "<n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+        "sample": "401 Unauthorized from /v1/carrier-feed/batch/4500: bearer token expired",
+        "severity": "ERROR",
+        "count": 215,
+        "expected": 0.0,
+        "signature": "bgfcfdafcdgaebbifcih",
+        "first_seen": "2026-12-28 04:29:01.901",
+        "last_seen": "2026-12-28 04:38:44.706"
+      },
+      "digest": "6f1b12f1684a2506fa4ab37a42d117419aad879504ed6ff81cd335066275b059"
+    },
+    {
+      "id": "LOG-C338D9",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "source-api",
+      "ts": "2026-12-28T04:29:01.901000Z",
+      "title": "4 raw lines from source-api",
+      "source": "SIMULATED",
+      "data": {
+        "lines": [
+          "2026-12-28 04:29:01.901 source-api-1 ERROR 401 Unauthorized from /v1/carrier-feed/batch/6065: bearer token expired",
+          "2026-12-28 04:29:02.247 source-api-1 ERROR 401 Unauthorized from /v1/carrier-feed/batch/8059: bearer token expired",
+          "2026-12-28 04:29:05.537 source-api-2 ERROR 401 Unauthorized from /v1/carrier-feed/batch/638: bearer token expired",
+          "2026-12-28 04:29:08.931 source-api-3 ERROR 401 Unauthorized from /v1/carrier-feed/batch/3590: bearer token expired"
+        ],
+        "signature": "bgfcfdafcdgaebbifcih"
+      },
+      "digest": "c338d9d94b27be79b701892ff761e079754086a91e06ad291eb8cb0105002ae7"
+    },
+    {
+      "id": "LOG-D2BF82",
+      "kind": "LOG",
+      "tool": "get_log_samples",
+      "service": "auth-service",
+      "ts": "2026-12-28T04:28:01.575000Z",
+      "title": "4 raw lines from auth-service",
+      "source": "SIMULATED",
+      "data": {
+        "lines": [
+          "2026-12-28 04:28:01.575 auth-service-1 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z",
+          "2026-12-28 04:28:03.000 auth-service-2 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z",
+          "2026-12-28 04:28:08.011 auth-service-1 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z",
+          "2026-12-28 04:28:15.458 auth-service-2 ERROR OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-28T04:28:00Z"
+        ],
+        "signature": "bfiagbcdefbfhicgjgab"
+      },
+      "digest": "d2bf82444ac4691a0f646c5597e37e54f536326462a8905c2ee7a8aa52e4fa96"
+    },
+    {
+      "id": "LOG-D95F3D",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "inventory-db",
+      "ts": "2026-12-28T04:29:07Z",
+      "title": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "source": "SIMULATED",
+      "data": {
+        "template": "request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+        "sample": "request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+        "severity": "WARN",
+        "count": 5,
+        "expected": 0.0,
+        "signature": "hhcdaidjdgahighghea",
+        "first_seen": "2026-12-28 04:29:07.000",
+        "last_seen": "2026-12-28 04:33:07.000"
+      },
+      "digest": "d95f3de2bf7cb3c8933294475ebe82455d7c34ae1931891cf4e8998f29df253a"
+    },
+    {
+      "id": "LOG-FBBDC5",
+      "kind": "LOG",
+      "tool": "query_error_clusters",
+      "service": "dbt",
+      "ts": "2026-12-28T04:28:05.249000Z",
+      "title": "61 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+      "source": "SIMULATED",
+      "data": {
+        "template": "Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+        "sample": "Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/4323.sql",
+        "severity": "ERROR",
+        "count": 61,
+        "expected": 0.0,
+        "signature": "ggfhiaebbcihebdgfhi",
+        "first_seen": "2026-12-28 04:28:05.249",
+        "last_seen": "2026-12-28 04:38:19.673"
+      },
+      "digest": "fbbdc5dd9bf898a344b3e5662ab175d7c5e5223524a76fe82a84cefd6d629b44"
+    },
+    {
+      "id": "METRIC-39BB92",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "clickhouse",
+      "ts": "2026-12-28T04:26:00Z",
+      "title": "insert_errors rose from 0.193 to 30.4",
+      "source": "SIMULATED",
+      "data": {
+        "service": "clickhouse",
+        "metric": "insert_errors",
+        "baseline": 0.1925,
+        "observed": 30.3793,
+        "score": 999,
+        "direction": "up",
+        "minutes": 13,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            0.1995
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            0.1676
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            0.1911
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            0.1383
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            0.1932
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            0.2073
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            0.1691
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            0.229
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            0.1896
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            0.2358
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            0.177
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            0.1923
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            0.1874
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            0.1985
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            0.2104
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            0.177
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            0.1451
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            0.1761
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            0.2061
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            0.2285
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            0.1104
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            0.2035
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            0.2231
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            0.2038
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            0.1536
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            0.1766
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            0.25
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            0.2298
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            0.1595
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            0.183
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            0.2181
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            0.2282
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            0.174
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            0.2117
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            0.1905
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            0.1658
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            0.2092
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            0.1558
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            0.1562
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            0.2138
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            0.1994
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            0.1996
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            0.1866
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            0.1807
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            0.2098
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            0.264
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            0.2028
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            29.7883
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            29.9305
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            30.0834
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            30.1909
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            30.2536
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            29.9908
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            30.3793
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            29.8892
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            29.8218
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            29.9673
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            30.0655
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            30.0224
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            28.5043
+          ]
+        ],
+        "onset": "2026-12-28T04:26:00+00:00",
+        "persistent": true
+      },
+      "digest": "39bb92c33c8d48971e1147da1d9c51dfb001705514fb120954712621920ae69a"
+    },
+    {
+      "id": "METRIC-3D1896",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "source-api",
+      "ts": "2026-12-28T04:29:00Z",
+      "title": "error_rate rose from 0.004 to 0.349",
+      "source": "SIMULATED",
+      "data": {
+        "service": "source-api",
+        "metric": "error_rate",
+        "baseline": 0.004,
+        "observed": 0.3488,
+        "score": 344.8,
+        "direction": "up",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            0.0045
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            0.0044
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            0.0043
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            0.0046
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            0.0044
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            0.0044
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            0.0034
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            0.0044
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            0.0034
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            0.0046
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            0.0042
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            0.0043
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            0.0035
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            0.0039
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            0.0036
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            0.0041
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            0.0038
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            0.0037
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            0.004
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            0.3459
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            0.3444
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            0.3462
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            0.3442
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            0.3455
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            0.3474
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            0.3488
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            0.3457
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            0.3474
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            0.3291
+          ]
+        ],
+        "onset": "2026-12-28T04:29:00+00:00",
+        "persistent": true
+      },
+      "digest": "3d18960abbaf3f4953621598a2d016767e7ab27cd0a72a1695653647f36dce4e"
+    },
+    {
+      "id": "METRIC-6E746E",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "clickhouse",
+      "ts": "2026-12-28T04:27:00Z",
+      "title": "rows_inserted_per_min fell from 56,949 to 29,335",
+      "source": "SIMULATED",
+      "data": {
+        "service": "clickhouse",
+        "metric": "rows_inserted_per_min",
+        "baseline": 56949.0704,
+        "observed": 29335.2664,
+        "score": 12.1,
+        "direction": "down",
+        "minutes": 12,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            56422.4548
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            56171.8483
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            56749.7562
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            57882.4193
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            57406.784
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            57551.6592
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            59095.7017
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            56620.1514
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            56517.9859
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            57075.7419
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            57075.8618
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            56593.2827
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            56944.5115
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            56378.8302
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            56654.0269
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            57366.8213
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            56659.2507
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            56256.7448
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            56445.0933
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            58471.7249
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            54637.2356
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            56755.3827
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            54827.0022
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            54938.6014
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            59057.218
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            59139.7894
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            57427.7802
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            56141.215
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            58656.666
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            57986.3047
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            57065.0813
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            54198.3023
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            58318.7597
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            58617.2827
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            59141.7853
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            59295.8148
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            55710.7581
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            57160.4841
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            57538.9047
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            56858.3
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            58356.0388
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            57470.6559
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            55872.2169
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            56086.4506
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            54367.2165
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            55253.2908
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            54830.1523
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            56972.0799
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            29335.2664
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            29990.7075
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            30397.9989
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            30072.0936
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            29880.8379
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            29832.5773
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            29763.2782
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            29740.6882
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            29729.8214
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            30183.1591
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            29960.0845
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            30977.0714
+          ]
+        ],
+        "onset": "2026-12-28T04:27:00+00:00",
+        "persistent": true
+      },
+      "digest": "6e746e41830612b55b43bd4eca7b6af50d3f2840c1d4757d9f7681250f9a53bb"
+    },
+    {
+      "id": "METRIC-7338FA",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "redpanda",
+      "ts": "2026-12-28T04:30:00Z",
+      "title": "throughput_rps fell from 950 to 537",
+      "source": "SIMULATED",
+      "data": {
+        "service": "redpanda",
+        "metric": "throughput_rps",
+        "baseline": 950.2525,
+        "observed": 537.1379,
+        "score": 10.9,
+        "direction": "down",
+        "minutes": 9,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            912.4082
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            973.9933
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            901.3937
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            956.2199
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            943.2416
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            953.1935
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            946.1195
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            930.5823
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            943.3354
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            961.1655
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            994.3372
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            929.4711
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            920.3836
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            990.7483
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            960.8496
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            931.6331
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            937.9593
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            964.1418
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            925.3297
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            912.3491
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            912.7713
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            909.2214
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            970.9609
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            920.7702
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            957.7265
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            935.4004
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            907.0195
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            971.1676
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            995.3357
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            921.2266
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            971.8601
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            990.5237
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            938.5377
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            979.4216
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            959.3842
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            906.4196
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            921.5767
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            946.564
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            936.9586
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            986.0171
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            929.5251
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            935.4629
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            978.5837
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            941.9828
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            906.5294
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            923.8806
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            983.8867
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            942.5392
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            936.6437
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            950.8472
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            952.5459
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            540.8664
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            547.5102
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            555.3283
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            556.4909
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            548.3035
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            537.1379
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            548.6473
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            552.4865
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            585.9377
+          ]
+        ],
+        "onset": "2026-12-28T04:30:00+00:00",
+        "persistent": true
+      },
+      "digest": "7338fa5227c1e2311004f122118d54e4df9a279d1a73aa3fa8212b7a457f6e3b"
+    },
+    {
+      "id": "METRIC-9A410D",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "auth-service",
+      "ts": "2026-12-28T04:28:00Z",
+      "title": "token_refresh_success fell from 0.999 to 0.48",
+      "source": "SIMULATED",
+      "data": {
+        "service": "auth-service",
+        "metric": "token_refresh_success",
+        "baseline": 0.999,
+        "observed": 0.4805,
+        "score": 13.0,
+        "direction": "down",
+        "minutes": 11,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            0.9985
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            0.9987
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            0.9994
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            0.9987
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            0.9995
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            0.9989
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            0.9988
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            0.9991
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            0.9987
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            0.9994
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            0.9992
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            0.9994
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            0.9993
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            0.999
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            0.4825
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            0.4814
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            0.4832
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            0.4837
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            0.4821
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            0.483
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            0.482
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            0.4809
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            0.4805
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            0.4812
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            0.507
+          ]
+        ],
+        "onset": "2026-12-28T04:28:00+00:00",
+        "persistent": true
+      },
+      "digest": "9a410dab88950c7856a3c81e306559cc69fcb9113d1211358274202e3d57c805"
+    },
+    {
+      "id": "METRIC-9A62B9",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "dbt",
+      "ts": "2026-12-28T04:28:00Z",
+      "title": "models_failed rose from 0 to 2.27",
+      "source": "SIMULATED",
+      "data": {
+        "service": "dbt",
+        "metric": "models_failed",
+        "baseline": 0.0,
+        "observed": 2.2671,
+        "score": 999,
+        "direction": "up",
+        "minutes": 11,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            0.0
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            2.2671
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            2.241
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            2.2557
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            2.2521
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            2.2403
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            2.2383
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            2.2388
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            2.234
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            2.2497
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            2.2567
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            2.1423
+          ]
+        ],
+        "onset": "2026-12-28T04:28:00+00:00",
+        "persistent": true
+      },
+      "digest": "9a62b90b9fc0a1fd935e66eb8534ac1e3336d5ffca544be6865d5f4ba64c63bb"
+    },
+    {
+      "id": "METRIC-9D7188",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "bi-dashboard",
+      "ts": "2026-12-28T04:29:00Z",
+      "title": "freshness_min rose from 4.02 to 33.8",
+      "source": "SIMULATED",
+      "data": {
+        "service": "bi-dashboard",
+        "metric": "freshness_min",
+        "baseline": 4.0189,
+        "observed": 33.7879,
+        "score": 185.2,
+        "direction": "up",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            4.2292
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            4.1503
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            4.0657
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            3.9504
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            4.2017
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            4.3345
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            3.9698
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            4.0713
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            4.0142
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            3.8568
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            3.8517
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            3.8214
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            4.0401
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            3.9164
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            3.8003
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            3.6575
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            3.868
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            3.9339
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            4.218
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            3.6786
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            4.3523
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            3.9928
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            4.039
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            4.0127
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            4.2208
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            4.3555
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            4.0232
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            3.9788
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            4.1889
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            4.0505
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            3.9951
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            4.0449
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            3.9523
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            4.1294
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            4.0461
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            3.8896
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            3.8151
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            3.9029
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            3.7545
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            4.0778
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            4.1246
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            4.1165
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            4.1736
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            4.0727
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            4.0044
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            4.0712
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            4.1434
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            4.0208
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            4.025
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            4.0528
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            8.4341
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            11.4314
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            14.5335
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            17.2307
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            20.35
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            23.5105
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            26.6481
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            29.5676
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            32.5444
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            33.7879
+          ]
+        ],
+        "onset": "2026-12-28T04:29:00+00:00",
+        "persistent": true
+      },
+      "digest": "9d718839d9d92c44ddacb03065a2949fc49a839479903881efb1ea2064cfbf34"
+    },
+    {
+      "id": "METRIC-E3EFE3",
+      "kind": "METRIC",
+      "tool": "get_metrics_rollup",
+      "service": "source-api",
+      "ts": "2026-12-28T04:29:00Z",
+      "title": "requests_per_min fell from 1,193 to 771",
+      "source": "SIMULATED",
+      "data": {
+        "service": "source-api",
+        "metric": "requests_per_min",
+        "baseline": 1193.011,
+        "observed": 771.1231,
+        "score": 8.8,
+        "direction": "down",
+        "minutes": 10,
+        "series": [
+          [
+            "2026-12-28T03:39:00+00:00",
+            1151.6137
+          ],
+          [
+            "2026-12-28T03:40:00+00:00",
+            1177.4267
+          ],
+          [
+            "2026-12-28T03:41:00+00:00",
+            1161.8803
+          ],
+          [
+            "2026-12-28T03:42:00+00:00",
+            1239.1355
+          ],
+          [
+            "2026-12-28T03:43:00+00:00",
+            1175.6493
+          ],
+          [
+            "2026-12-28T03:44:00+00:00",
+            1201.4382
+          ],
+          [
+            "2026-12-28T03:45:00+00:00",
+            1237.899
+          ],
+          [
+            "2026-12-28T03:46:00+00:00",
+            1164.6275
+          ],
+          [
+            "2026-12-28T03:47:00+00:00",
+            1148.6003
+          ],
+          [
+            "2026-12-28T03:48:00+00:00",
+            1193.235
+          ],
+          [
+            "2026-12-28T03:49:00+00:00",
+            1194.9441
+          ],
+          [
+            "2026-12-28T03:50:00+00:00",
+            1211.7705
+          ],
+          [
+            "2026-12-28T03:51:00+00:00",
+            1191.8989
+          ],
+          [
+            "2026-12-28T03:52:00+00:00",
+            1184.339
+          ],
+          [
+            "2026-12-28T03:53:00+00:00",
+            1208.7368
+          ],
+          [
+            "2026-12-28T03:54:00+00:00",
+            1183.7909
+          ],
+          [
+            "2026-12-28T03:55:00+00:00",
+            1183.9282
+          ],
+          [
+            "2026-12-28T03:56:00+00:00",
+            1219.9706
+          ],
+          [
+            "2026-12-28T03:57:00+00:00",
+            1194.738
+          ],
+          [
+            "2026-12-28T03:58:00+00:00",
+            1199.2406
+          ],
+          [
+            "2026-12-28T03:59:00+00:00",
+            1193.3658
+          ],
+          [
+            "2026-12-28T04:00:00+00:00",
+            1178.3934
+          ],
+          [
+            "2026-12-28T04:01:00+00:00",
+            1143.8626
+          ],
+          [
+            "2026-12-28T04:02:00+00:00",
+            1193.011
+          ],
+          [
+            "2026-12-28T04:03:00+00:00",
+            1155.0632
+          ],
+          [
+            "2026-12-28T04:04:00+00:00",
+            1176.4666
+          ],
+          [
+            "2026-12-28T04:05:00+00:00",
+            1231.3508
+          ],
+          [
+            "2026-12-28T04:06:00+00:00",
+            1208.9632
+          ],
+          [
+            "2026-12-28T04:07:00+00:00",
+            1206.1262
+          ],
+          [
+            "2026-12-28T04:08:00+00:00",
+            1157.3678
+          ],
+          [
+            "2026-12-28T04:09:00+00:00",
+            1135.4155
+          ],
+          [
+            "2026-12-28T04:10:00+00:00",
+            1158.3154
+          ],
+          [
+            "2026-12-28T04:11:00+00:00",
+            1242.0882
+          ],
+          [
+            "2026-12-28T04:12:00+00:00",
+            1190.758
+          ],
+          [
+            "2026-12-28T04:13:00+00:00",
+            1188.4003
+          ],
+          [
+            "2026-12-28T04:14:00+00:00",
+            1235.2145
+          ],
+          [
+            "2026-12-28T04:15:00+00:00",
+            1192.9492
+          ],
+          [
+            "2026-12-28T04:16:00+00:00",
+            1182.0833
+          ],
+          [
+            "2026-12-28T04:17:00+00:00",
+            1199.0446
+          ],
+          [
+            "2026-12-28T04:18:00+00:00",
+            1195.2788
+          ],
+          [
+            "2026-12-28T04:19:00+00:00",
+            1149.8143
+          ],
+          [
+            "2026-12-28T04:20:00+00:00",
+            1219.3898
+          ],
+          [
+            "2026-12-28T04:21:00+00:00",
+            1216.9233
+          ],
+          [
+            "2026-12-28T04:22:00+00:00",
+            1214.9201
+          ],
+          [
+            "2026-12-28T04:23:00+00:00",
+            1220.1044
+          ],
+          [
+            "2026-12-28T04:24:00+00:00",
+            1186.9137
+          ],
+          [
+            "2026-12-28T04:25:00+00:00",
+            1243.3806
+          ],
+          [
+            "2026-12-28T04:26:00+00:00",
+            1180.2316
+          ],
+          [
+            "2026-12-28T04:27:00+00:00",
+            1169.6784
+          ],
+          [
+            "2026-12-28T04:28:00+00:00",
+            1182.9132
+          ],
+          [
+            "2026-12-28T04:29:00+00:00",
+            771.2243
+          ],
+          [
+            "2026-12-28T04:30:00+00:00",
+            787.1073
+          ],
+          [
+            "2026-12-28T04:31:00+00:00",
+            774.2715
+          ],
+          [
+            "2026-12-28T04:32:00+00:00",
+            797.2253
+          ],
+          [
+            "2026-12-28T04:33:00+00:00",
+            781.3207
+          ],
+          [
+            "2026-12-28T04:34:00+00:00",
+            785.8143
+          ],
+          [
+            "2026-12-28T04:35:00+00:00",
+            784.0241
+          ],
+          [
+            "2026-12-28T04:36:00+00:00",
+            774.7581
+          ],
+          [
+            "2026-12-28T04:37:00+00:00",
+            771.1231
+          ],
+          [
+            "2026-12-28T04:38:00+00:00",
+            803.5051
+          ]
+        ],
+        "onset": "2026-12-28T04:29:00+00:00",
+        "persistent": true
+      },
+      "digest": "e3efe39883fdc0c861ac2d780bb752ebd7543833f8d847786feb126f03d9adc5"
+    },
+    {
+      "id": "PAST-34464B",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Weight field renamed without notice",
+      "source": "",
+      "data": {
+        "id": "past-01",
+        "title": "Weight field renamed without notice",
+        "domain": "schema_contract",
+        "symptoms": "missing columns unknown identifier in loader, model failures, stale dashboard",
+        "root_cause": "Producer renamed a payload field; loader still read the old name",
+        "resolution": "Alias restored, two hours replayed",
+        "minutes_to_resolve": 74,
+        "synthetic": true,
+        "similarity": 0.081
+      },
+      "digest": "34464b4f43dfb184f6508580e1aa66c395f0964532e85de685a81d97c37f7141"
+    },
+    {
+      "id": "PAST-454587",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Stock counts missing for one hub",
+      "source": "",
+      "data": {
+        "id": "past-05",
+        "title": "Stock counts missing for one hub",
+        "domain": "data_quality",
+        "symptoms": "null ratio up, 0 rows for a hub partition, no job failures",
+        "root_cause": "Hub system exported an empty file during its own upgrade",
+        "resolution": "File re-exported and models re-run",
+        "minutes_to_resolve": 96,
+        "synthetic": true,
+        "similarity": 0.058
+      },
+      "digest": "454587cef1f0a1b5691d367348800125dbaa06db0a6418922438858b11adf836"
+    },
+    {
+      "id": "PAST-5DD122",
+      "kind": "PAST",
+      "tool": "search_past_incidents",
+      "service": "",
+      "ts": null,
+      "title": "Carrier login expired over a weekend",
+      "source": "",
+      "data": {
+        "id": "past-03",
+        "title": "Carrier login expired over a weekend",
+        "domain": "auth_connectivity",
+        "symptoms": "invalid_grant, 401 unauthorized, throughput halved",
+        "root_cause": "Client credential reached its expiry date with no alert",
+        "resolution": "Credential renewed by its owner, expiry alert added",
+        "minutes_to_resolve": 133,
+        "synthetic": true,
+        "similarity": 0.27
+      },
+      "digest": "5dd1229fd84a90edeeb76fe1d16d69a0849caf7fddf85ffed94c232ba06ce93b"
+    },
+    {
+      "id": "PROBE-648C80",
+      "kind": "PROBE",
+      "tool": "get_prior_occurrences",
+      "service": "",
+      "ts": null,
+      "title": "The same errors: 0 lines in the 6 h before, 382 lines after",
+      "source": "",
+      "data": {
+        "before": 0,
+        "after": 382,
+        "busiest_15_min_before": 0,
+        "busiest_at": "",
+        "minutes_before": 359,
+        "minutes_after": 16,
+        "pivot": "2026-12-28T04:23:00+00:00",
+        "services": [
+          "clickhouse",
+          "dbt"
+        ]
+      },
+      "digest": "648c809a5127ac6a4d01c5cf2d98d095d9c0504f549809a4dd0bed54e3a1462e"
+    },
+    {
+      "id": "RUN-31D959",
+      "kind": "RUN",
+      "tool": "get_pipeline_runs",
+      "service": "dbt",
+      "ts": "2026-12-28T04:28:00Z",
+      "title": "dbt_hourly failed 3 of 3 runs",
+      "source": "SIMULATED",
+      "data": {
+        "job": "dbt_hourly",
+        "failed": 3,
+        "runs": 3,
+        "error": "column \"hub_id\" does not exist in stg_raw_inventory"
+      },
+      "digest": "31d959da0852f2596f0710308a0434cdb3e1cc2a43fce286ebfb7459af4d2187"
+    },
+    {
+      "id": "RUNBOOK-275274",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Data arrived incomplete or with too many nulls",
+      "source": "",
+      "data": {
+        "id": "rb-data-quality",
+        "title": "Data arrived incomplete or with too many nulls",
+        "domain": "data_quality",
+        "signals": "null ratio row count missing rows returned 0 rows partition missing incomplete feed duplicate stock inventory",
+        "steps": [
+          {
+            "action": "Flag {entity} as incomplete so dashboards show a warning instead of wrong totals",
+            "target": "{entity} dataset status",
+            "risk_level": "low",
+            "risks": "Users see a banner and may stop trusting unaffected tiles",
+            "side_effects": [
+              "Support questions may rise"
+            ],
+            "reaches": "downstream",
+            "impact": "Stops decisions based on partial data",
+            "latency": "None",
+            "freshness": "Data stays as it is, but is labelled",
+            "canary": "Show the banner to one internal group first",
+            "verify": [],
+            "manual": [
+              "The banner appears on every tile that reads this dataset",
+              "Unrelated tiles show no banner"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Remove the flag",
+            "rollback_when": "The banner appears on unrelated tiles",
+            "preconditions": [
+              "The list of dependent tiles is known"
+            ],
+            "rollback_steps": [
+              "Clear the incomplete flag"
+            ]
+          },
+          {
+            "action": "Ask the owner of {service} to re-export the missing partition",
+            "target": "{service} export job",
+            "risk_level": "low",
+            "risks": "A re-export can repeat the same gap if its cause is still there",
+            "side_effects": [
+              "Extra read load on the source"
+            ],
+            "reaches": "downstream",
+            "impact": "Restores complete data",
+            "latency": "Source queries can slow during the export",
+            "freshness": "Returns to normal after the partition lands",
+            "canary": "Load the new partition into a shadow table and run the same checks there",
+            "verify": [
+              "quality",
+              "errors"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Keep the previous partition until the new one passes checks",
+            "rollback_when": "The new partition fails any check",
+            "preconditions": [
+              "The previous partition is kept"
+            ],
+            "rollback_steps": [
+              "Point readers back to the previous partition",
+              "Delete the new one"
+            ]
+          },
+          {
+            "action": "Re-run downstream models for the affected window",
+            "target": "Models that read {entity}",
+            "risk_level": "medium",
+            "risks": "Heavy query load at peak hours",
+            "side_effects": [
+              "Other scheduled models may start late"
+            ],
+            "reaches": "downstream",
+            "impact": "Corrects published figures",
+            "latency": "Dashboard queries can slow while models rebuild",
+            "freshness": "Published figures refresh when the run ends",
+            "canary": "Build the models in a development target and compare totals first",
+            "verify": [
+              "metrics",
+              "quality"
+            ],
+            "manual": [
+              "Totals reconcile with the source system"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Restore the previous table version",
+            "rollback_when": "Totals do not reconcile",
+            "preconditions": [
+              "The previous table version is still available",
+              "The re-export is validated first"
+            ],
+            "rollback_steps": [
+              "Swap back to the previous table version"
+            ]
+          }
+        ],
+        "summary": "Use when jobs succeed but checks fail. The pipeline is healthy; the content is not.",
+        "similarity": 0.075
+      },
+      "digest": "27527458151db8b06e49b265779d15691e36466b048d71b09b01966bbc26c4ab"
+    },
+    {
+      "id": "RUNBOOK-4AAC7F",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Data arrived incomplete or with too many nulls",
+      "source": "",
+      "data": {
+        "id": "rb-data-quality",
+        "title": "Data arrived incomplete or with too many nulls",
+        "domain": "data_quality",
+        "signals": "null ratio row count missing rows returned 0 rows partition missing incomplete feed duplicate stock inventory",
+        "steps": [
+          {
+            "action": "Flag {entity} as incomplete so dashboards show a warning instead of wrong totals",
+            "target": "{entity} dataset status",
+            "risk_level": "low",
+            "risks": "Users see a banner and may stop trusting unaffected tiles",
+            "side_effects": [
+              "Support questions may rise"
+            ],
+            "reaches": "downstream",
+            "impact": "Stops decisions based on partial data",
+            "latency": "None",
+            "freshness": "Data stays as it is, but is labelled",
+            "canary": "Show the banner to one internal group first",
+            "verify": [],
+            "manual": [
+              "The banner appears on every tile that reads this dataset",
+              "Unrelated tiles show no banner"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Remove the flag",
+            "rollback_when": "The banner appears on unrelated tiles",
+            "preconditions": [
+              "The list of dependent tiles is known"
+            ],
+            "rollback_steps": [
+              "Clear the incomplete flag"
+            ]
+          },
+          {
+            "action": "Ask the owner of {service} to re-export the missing partition",
+            "target": "{service} export job",
+            "risk_level": "low",
+            "risks": "A re-export can repeat the same gap if its cause is still there",
+            "side_effects": [
+              "Extra read load on the source"
+            ],
+            "reaches": "downstream",
+            "impact": "Restores complete data",
+            "latency": "Source queries can slow during the export",
+            "freshness": "Returns to normal after the partition lands",
+            "canary": "Load the new partition into a shadow table and run the same checks there",
+            "verify": [
+              "quality",
+              "errors"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Keep the previous partition until the new one passes checks",
+            "rollback_when": "The new partition fails any check",
+            "preconditions": [
+              "The previous partition is kept"
+            ],
+            "rollback_steps": [
+              "Point readers back to the previous partition",
+              "Delete the new one"
+            ]
+          },
+          {
+            "action": "Re-run downstream models for the affected window",
+            "target": "Models that read {entity}",
+            "risk_level": "medium",
+            "risks": "Heavy query load at peak hours",
+            "side_effects": [
+              "Other scheduled models may start late"
+            ],
+            "reaches": "downstream",
+            "impact": "Corrects published figures",
+            "latency": "Dashboard queries can slow while models rebuild",
+            "freshness": "Published figures refresh when the run ends",
+            "canary": "Build the models in a development target and compare totals first",
+            "verify": [
+              "metrics",
+              "quality"
+            ],
+            "manual": [
+              "Totals reconcile with the source system"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Restore the previous table version",
+            "rollback_when": "Totals do not reconcile",
+            "preconditions": [
+              "The previous table version is still available",
+              "The re-export is validated first"
+            ],
+            "rollback_steps": [
+              "Swap back to the previous table version"
+            ]
+          }
+        ],
+        "summary": "Use when jobs succeed but checks fail. The pipeline is healthy; the content is not.",
+        "similarity": 0.122
+      },
+      "digest": "4aac7f99342036b358b2b75faea756b72fd4622f78e144faa9113d885200853b"
+    },
+    {
+      "id": "RUNBOOK-5A2C02",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "New release raises an unhandled error",
+      "source": "",
+      "data": {
+        "id": "rb-code-defect",
+        "title": "New release raises an unhandled error",
+        "domain": "code_defect",
+        "signals": "traceback typeerror valueerror nullpointerexception exception release deploy unhandled stack",
+        "steps": [
+          {
+            "action": "Roll {service} back to the release before the change to {entity}",
+            "target": "{service} release",
+            "risk_level": "medium",
+            "risks": "Other changes in that release are lost too",
+            "side_effects": [
+              "Requests in flight fail during the switch"
+            ],
+            "reaches": "downstream",
+            "impact": "Stops the errors quickly",
+            "latency": "Short rise while instances restart",
+            "freshness": "Recovers with the next successful run",
+            "canary": "Roll back one instance and compare its error rate with the others",
+            "verify": [
+              "errors",
+              "metrics"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Redeploy the current release",
+            "rollback_when": "The error rate does not fall within 5 minutes",
+            "preconditions": [
+              "The previous release is still deployable",
+              "No data migration came with the current release"
+            ],
+            "rollback_steps": [
+              "Redeploy the current release"
+            ]
+          },
+          {
+            "action": "Add a test for the failing input, then ship a fix",
+            "target": "{entity} in {service}",
+            "risk_level": "low",
+            "risks": "A narrow fix can miss related inputs",
+            "side_effects": [],
+            "reaches": "downstream",
+            "impact": "Permanent repair",
+            "latency": "None expected",
+            "freshness": "None",
+            "canary": "Release the fix to one instance first",
+            "verify": [
+              "errors",
+              "metrics"
+            ],
+            "manual": [
+              "The new test fails on the old code and passes on the fix"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Revert the fix",
+            "rollback_when": "New errors appear in {service}",
+            "preconditions": [
+              "The rollback in step 1 of this fault is in place"
+            ],
+            "rollback_steps": [
+              "Redeploy the release from before the fix"
+            ]
+          }
+        ],
+        "summary": "Use when errors start right after a release and the trace points at changed code.",
+        "similarity": 0.106
+      },
+      "digest": "5a2c02a1175ce4d14fdfd9aa843e59ed8c877a3f31ffffec5bb96a4cd264535d"
+    },
+    {
+      "id": "RUNBOOK-644F00",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Producer changed a column that consumers still read",
+      "source": "",
+      "data": {
+        "id": "rb-schema-contract",
+        "title": "Producer changed a column that consumers still read",
+        "domain": "schema_contract",
+        "signals": "missing columns unknown identifier column does not exist renamed column removed column type mismatch schema registry incompatible",
+        "steps": [
+          {
+            "action": "Restore {entity} as an alias or duplicate field in the producer ({service}) so old readers work again",
+            "target": "{service} payload serializer",
+            "risk_level": "low",
+            "risks": "Both names exist for a while and can drift if only one is written",
+            "side_effects": [
+              "Payload grows by one field",
+              "Strict consumers may reject an extra field"
+            ],
+            "reaches": "downstream",
+            "impact": "Loads and downstream models recover without edits to every consumer",
+            "latency": "No added request latency expected; one extra field per message",
+            "freshness": "Recovers after the next successful load and model run",
+            "canary": "Publish the alias from one producer instance and compare one batch against the current table before the full rollout",
+            "verify": [
+              "schema",
+              "errors",
+              "metrics"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Remove the alias; the producer returns to its current state",
+            "rollback_when": "Insert errors do not fall within 10 minutes, or a consumer rejects the extra field",
+            "preconditions": [
+              "The current producer release is tagged",
+              "No consumer has started to depend on the alias alone"
+            ],
+            "rollback_steps": [
+              "Redeploy the tagged producer release",
+              "Confirm the schema shows only the new name"
+            ]
+          },
+          {
+            "action": "Replay the batches that failed while the column was missing",
+            "target": "Failed load window for {entity}",
+            "risk_level": "medium",
+            "risks": "A replay without deduplication can double count",
+            "side_effects": [
+              "Extra insert load while the replay runs"
+            ],
+            "reaches": "downstream",
+            "impact": "Fills the gap in downstream tables",
+            "latency": "Queries can slow while the replay competes for insert capacity",
+            "freshness": "Closes the hole in the affected window",
+            "canary": "Replay one 5-minute slice into a shadow table and compare its row count and key uniqueness with the source",
+            "verify": [
+              "quality",
+              "runs",
+              "metrics"
+            ],
+            "manual": [
+              "Compare row counts per hour with the source system for the affected window"
+            ],
+            "rollback_category": "lossy",
+            "rollback": "Delete the replayed partition and reload it from the archive",
+            "rollback_when": "Row counts exceed the source, or duplicate keys appear",
+            "preconditions": [
+              "The raw archive holds the affected window",
+              "Step 1 of this fault is validated first"
+            ],
+            "rollback_steps": [
+              "Pause downstream models",
+              "Drop the replayed partition",
+              "Reload it from the archive with deduplication on"
+            ]
+          },
+          {
+            "action": "Add a contract check for this table to the producer's release pipeline",
+            "target": "{service} release pipeline",
+            "risk_level": "low",
+            "risks": "May block releases until exceptions are agreed",
+            "side_effects": [
+              "Producer builds take slightly longer"
+            ],
+            "reaches": "self",
+            "impact": "Prevents the same class of failure",
+            "latency": "None at run time",
+            "freshness": "None now; avoids the next outage",
+            "canary": "Run the check in warn-only mode for one week",
+            "verify": [],
+            "manual": [
+              "A test rename on a branch fails the pipeline",
+              "The current main branch passes it"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Disable the check",
+            "rollback_when": "It blocks an urgent release for a reason nobody disputes",
+            "preconditions": [
+              "An owner is named for exceptions"
+            ],
+            "rollback_steps": [
+              "Set the check back to warn-only"
+            ]
+          }
+        ],
+        "summary": "Use when a table or payload changed shape and loaders or models fail on the old name. Restore the contract first, then migrate readers.",
+        "similarity": 0.27
+      },
+      "digest": "644f001efd86915507677036324c7ccedb554ec61246f533a80b19ff9fc3ed9a"
+    },
+    {
+      "id": "RUNBOOK-843383",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "A model or query change is invalid",
+      "source": "",
+      "data": {
+        "id": "rb-sql-dbt",
+        "title": "A model or query change is invalid",
+        "domain": "sql_dbt",
+        "signals": "database error in model syntax error ambiguous column compilation error dbt run failed relation does not exist",
+        "steps": [
+          {
+            "action": "Revert the last change to {entity}",
+            "target": "Model {entity}",
+            "risk_level": "low",
+            "risks": "The previous logic returns, including anything the change meant to fix",
+            "side_effects": [
+              "Columns added by the change disappear"
+            ],
+            "reaches": "downstream",
+            "impact": "Model builds again",
+            "latency": "None",
+            "freshness": "Recovers after the next hourly run",
+            "canary": "Build the reverted model in a development target",
+            "verify": [
+              "errors",
+              "runs",
+              "metrics"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Re-apply the change",
+            "rollback_when": "The reverted model also fails to build",
+            "preconditions": [
+              "No later model depends on the changed columns"
+            ],
+            "rollback_steps": [
+              "Re-apply the reverted commit"
+            ]
+          },
+          {
+            "action": "Rebuild {entity} and everything that reads from it",
+            "target": "{entity} and its downstream models",
+            "risk_level": "medium",
+            "risks": "Extra query load",
+            "side_effects": [
+              "Other scheduled models may start late"
+            ],
+            "reaches": "downstream",
+            "impact": "Refreshes stale tables",
+            "latency": "Dashboard queries can slow during the rebuild",
+            "freshness": "Stale tables become current when the run ends",
+            "canary": "Rebuild {entity} alone first and compare its row count with the last good run",
+            "verify": [
+              "runs",
+              "metrics"
+            ],
+            "manual": [
+              "Row counts match the last good run"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Restore the previous table version",
+            "rollback_when": "Row counts differ from the last good run without a known reason",
+            "preconditions": [
+              "The previous table version is still available"
+            ],
+            "rollback_steps": [
+              "Swap back to the previous table version"
+            ]
+          },
+          {
+            "action": "Compile changed models in CI before merge",
+            "target": "Model repository CI",
+            "risk_level": "low",
+            "risks": "Pull requests wait a little longer",
+            "side_effects": [],
+            "reaches": "self",
+            "impact": "Catches this before release",
+            "latency": "None at run time",
+            "freshness": "None now; avoids the next outage",
+            "canary": "Run the step without blocking merges for one week",
+            "verify": [],
+            "manual": [
+              "A deliberately broken model fails CI",
+              "The main branch passes"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Disable the CI step",
+            "rollback_when": "It fails on valid models",
+            "preconditions": [],
+            "rollback_steps": [
+              "Make the step optional again"
+            ]
+          }
+        ],
+        "summary": "Use when the warehouse is healthy but a model fails to compile or run after a change.",
+        "similarity": 0.071
+      },
+      "digest": "8433830b5b3137333e7bb5a311180422321ffd7cd505d405349912f163f68f20"
+    },
+    {
+      "id": "RUNBOOK-8E44BE",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "A model or query change is invalid",
+      "source": "",
+      "data": {
+        "id": "rb-sql-dbt",
+        "title": "A model or query change is invalid",
+        "domain": "sql_dbt",
+        "signals": "database error in model syntax error ambiguous column compilation error dbt run failed relation does not exist",
+        "steps": [
+          {
+            "action": "Revert the last change to {entity}",
+            "target": "Model {entity}",
+            "risk_level": "low",
+            "risks": "The previous logic returns, including anything the change meant to fix",
+            "side_effects": [
+              "Columns added by the change disappear"
+            ],
+            "reaches": "downstream",
+            "impact": "Model builds again",
+            "latency": "None",
+            "freshness": "Recovers after the next hourly run",
+            "canary": "Build the reverted model in a development target",
+            "verify": [
+              "errors",
+              "runs",
+              "metrics"
+            ],
+            "manual": [],
+            "rollback_category": "reversible",
+            "rollback": "Re-apply the change",
+            "rollback_when": "The reverted model also fails to build",
+            "preconditions": [
+              "No later model depends on the changed columns"
+            ],
+            "rollback_steps": [
+              "Re-apply the reverted commit"
+            ]
+          },
+          {
+            "action": "Rebuild {entity} and everything that reads from it",
+            "target": "{entity} and its downstream models",
+            "risk_level": "medium",
+            "risks": "Extra query load",
+            "side_effects": [
+              "Other scheduled models may start late"
+            ],
+            "reaches": "downstream",
+            "impact": "Refreshes stale tables",
+            "latency": "Dashboard queries can slow during the rebuild",
+            "freshness": "Stale tables become current when the run ends",
+            "canary": "Rebuild {entity} alone first and compare its row count with the last good run",
+            "verify": [
+              "runs",
+              "metrics"
+            ],
+            "manual": [
+              "Row counts match the last good run"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Restore the previous table version",
+            "rollback_when": "Row counts differ from the last good run without a known reason",
+            "preconditions": [
+              "The previous table version is still available"
+            ],
+            "rollback_steps": [
+              "Swap back to the previous table version"
+            ]
+          },
+          {
+            "action": "Compile changed models in CI before merge",
+            "target": "Model repository CI",
+            "risk_level": "low",
+            "risks": "Pull requests wait a little longer",
+            "side_effects": [],
+            "reaches": "self",
+            "impact": "Catches this before release",
+            "latency": "None at run time",
+            "freshness": "None now; avoids the next outage",
+            "canary": "Run the step without blocking merges for one week",
+            "verify": [],
+            "manual": [
+              "A deliberately broken model fails CI",
+              "The main branch passes"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Disable the CI step",
+            "rollback_when": "It fails on valid models",
+            "preconditions": [],
+            "rollback_steps": [
+              "Make the step optional again"
+            ]
+          }
+        ],
+        "summary": "Use when the warehouse is healthy but a model fails to compile or run after a change.",
+        "similarity": 0.235
+      },
+      "digest": "8e44be2e2ca49f46998122d04a355d11bba9960e158e07b86576fe15f8113e47"
+    },
+    {
+      "id": "RUNBOOK-8F1429",
+      "kind": "RUNBOOK",
+      "tool": "search_runbooks",
+      "service": "",
+      "ts": null,
+      "title": "Credential expired, permission lost or network path blocked",
+      "source": "",
+      "data": {
+        "id": "rb-auth-connectivity",
+        "title": "Credential expired, permission lost or network path blocked",
+        "domain": "auth_connectivity",
+        "signals": "unauthorized 401 403 invalid_grant token expired credential expired permission denied connection refused network unreachable firewall",
+        "steps": [
+          {
+            "action": "Have the credential or rule owner renew access for {entity} on {service}",
+            "target": "Access used by {entity} on {service}",
+            "risk_level": "medium",
+            "risks": "A wrong scope can grant too much access",
+            "side_effects": [
+              "Clients that cached the old credential fail until they refresh"
+            ],
+            "reaches": "downstream",
+            "impact": "Restores authenticated traffic",
+            "latency": "Requests stop waiting on retries",
+            "freshness": "Recovers once blocked traffic flows again",
+            "canary": "Use the new access for a single read-only call before switching all clients",
+            "verify": [
+              "errors",
+              "metrics"
+            ],
+            "manual": [
+              "The new access has the same scope as the old one"
+            ],
+            "rollback_category": "manual_only",
+            "rollback": "Revoke the new credential or restore the previous rule version",
+            "rollback_when": "The scope is wider than before, or errors continue after 5 minutes",
+            "preconditions": [
+              "The owner of the credential or rule is known",
+              "The previous scope is recorded"
+            ],
+            "rollback_steps": [
+              "Revoke the new credential or restore the saved rule",
+              "Confirm that the old scope is in force"
+            ]
+          },
+          {
+            "action": "Replay requests that were rejected during the outage",
+            "target": "Requests rejected while {entity} was failing",
+            "risk_level": "medium",
+            "risks": "Duplicate writes if the receiver is not idempotent",
+            "side_effects": [
+              "A burst of traffic after recovery"
+            ],
+            "reaches": "downstream",
+            "impact": "Recovers missed records",
+            "latency": "Slightly higher while the replay runs",
+            "freshness": "Closes the hole in the affected window",
+            "canary": "Replay one minute of requests and check for duplicates",
+            "verify": [
+              "metrics",
+              "errors"
+            ],
+            "manual": [
+              "Counts match between sender and receiver for the window"
+            ],
+            "rollback_category": "lossy",
+            "rollback": "Remove replayed records by batch id",
+            "rollback_when": "Duplicates appear",
+            "preconditions": [
+              "Replayed requests carry a batch id",
+              "Access is validated first"
+            ],
+            "rollback_steps": [
+              "Stop the replay",
+              "Delete records with that batch id"
+            ]
+          },
+          {
+            "action": "Add an expiry alert at 14 and 3 days for this credential",
+            "target": "Monitoring for {entity}",
+            "risk_level": "low",
+            "risks": "One more alert to keep accurate",
+            "side_effects": [],
+            "reaches": "self",
+            "impact": "Prevents a silent expiry",
+            "latency": "None",
+            "freshness": "None now; avoids the next outage",
+            "canary": "Send a test alert first",
+            "verify": [],
+            "manual": [
+              "The test alert reaches the owning team"
+            ],
+            "rollback_category": "reversible",
+            "rollback": "Remove the alert",
+            "rollback_when": "It fires for credentials that renew by themselves",
+            "preconditions": [
+              "An owning team is named"
+            ],
+            "rollback_steps": [
+              "Delete the alert rule"
+            ]
+          }
+        ],
+        "summary": "Use when calls fail before doing any work. Separate identity failures (401, 403) from path failures (refused, unreachable).",
+        "similarity": 0.357
+      },
+      "digest": "8f1429c24f223d4ccbb7de3498fa918f8ee5bdb1e4a858d63af4c9c4fc8684e9"
+    },
+    {
+      "id": "SCHEMA-5E3293",
+      "kind": "SCHEMA",
+      "tool": "list_tables",
+      "service": "",
+      "ts": null,
+      "title": "Catalog lists 4 tables",
+      "source": "",
+      "data": {
+        "catalog": {
+          "fct_deliveries": {
+            "owner": "dbt",
+            "columns": [
+              "delivered_at",
+              "hub_id",
+              "is_late",
+              "shipment_id"
+            ]
+          },
+          "raw_inventory": {
+            "owner": "inventory-db",
+            "columns": [
+              "hub_id",
+              "hub_id_v2",
+              "qty_on_hand",
+              "reorder_point",
+              "sku",
+              "updated_at"
+            ]
+          },
+          "raw_scans": {
+            "owner": "source-api",
+            "columns": [
+              "hub_id",
+              "scan_id",
+              "scan_type",
+              "scanned_at",
+              "shipment_id"
+            ]
+          },
+          "raw_shipments": {
+            "owner": "source-api",
+            "columns": [
+              "dest_hub",
+              "eta_utc",
+              "origin_hub",
+              "shipment_id",
+              "status_code",
+              "weight_kg"
+            ]
+          }
+        }
+      },
+      "digest": "5e3293a5df2832d458ec5824683e2ad5d462250e560ae7d541e6f32b19d0aa41"
+    },
+    {
+      "id": "SCHEMA-A0615B",
+      "kind": "SCHEMA",
+      "tool": "get_schema_diff",
+      "service": "inventory-db",
+      "ts": "2026-12-28T04:25:00Z",
+      "title": "raw_inventory: hub_id became hub_id_v2",
+      "source": "SIMULATED",
+      "data": {
+        "table": "raw_inventory",
+        "removed": [
+          "hub_id"
+        ],
+        "added": [
+          "hub_id_v2"
+        ],
+        "retyped": {},
+        "likely_renames": [
+          [
+            "hub_id",
+            "hub_id_v2"
+          ]
+        ]
+      },
+      "digest": "a0615b62348aa6192373acb7e0aff07caa9730e462f2eec6412ef37caa4a4e9c"
+    }
+  ]
+}

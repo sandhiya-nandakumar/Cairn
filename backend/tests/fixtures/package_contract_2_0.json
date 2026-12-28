@@ -1,0 +1,970 @@
+{
+  "schema_version": "2.0",
+  "levels": {
+    "level_1_detection_and_diagnosis": [
+      "status",
+      "root_cause",
+      "causal_chain",
+      "timeline",
+      "blast_radius",
+      "concurrent_faults",
+      "confidence",
+      "verification",
+      "evidence_ids",
+      "missing_evidence"
+    ],
+    "level_2_recommendation_and_approval": [
+      "remediation_plan",
+      "plan_version",
+      "plan_sha256",
+      "approval_required",
+      "approval",
+      "execution_permitted"
+    ]
+  },
+  "incident_id": "INC-001",
+  "run_id": "da34ef39a5d3",
+  "revision": 2,
+  "created_at": "2026-12-25T15:46:49.407932Z",
+  "title": "Broken data contract on inventory-db",
+  "severity": "critical",
+  "status": "DIAGNOSED",
+  "failure_domain": "schema_contract",
+  "data_origin": {
+    "label": "SIMULATED",
+    "cited_evidence": {
+      "SIMULATED": 11
+    },
+    "live_services": []
+  },
+  "root_service": "inventory-db",
+  "root_cause": "hub_id was renamed to hub_id_v2 in raw_inventory in commit 1e94d91, and readers still use the old shape. First error: Code: 47. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch 3467 (UNKNOWN_IDENTIFIER)",
+  "causal_chain": [
+    {
+      "order": 1,
+      "ts": "2026-12-25T15:32:00Z",
+      "service": "inventory-db",
+      "event": "1e94d91 refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "evidence_ids": [
+        "GIT-ACCF3A"
+      ]
+    },
+    {
+      "order": 2,
+      "ts": "2026-12-25T15:33:00Z",
+      "service": "inventory-db",
+      "event": "raw_inventory: hub_id became hub_id_v2",
+      "evidence_ids": [
+        "SCHEMA-A0615B"
+      ]
+    },
+    {
+      "order": 3,
+      "ts": "2026-12-25T15:34:00Z",
+      "service": "clickhouse",
+      "event": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER) and insert_errors rose from 0.203 to 30.4, rows_inserted_per_min fell from 56,973 to 29,702",
+      "evidence_ids": [
+        "LOG-B946B2",
+        "METRIC-3D3007",
+        "METRIC-BB619B"
+      ]
+    },
+    {
+      "order": 4,
+      "ts": "2026-12-25T15:36:00Z",
+      "service": "dbt",
+      "event": "dbt_hourly failed 3 of 3 runs and models_failed rose from 0 to 2.27",
+      "evidence_ids": [
+        "RUN-31D959",
+        "LOG-BE7DB4",
+        "METRIC-A220BB"
+      ]
+    },
+    {
+      "order": 5,
+      "ts": "2026-12-25T15:37:00Z",
+      "service": "bi-dashboard",
+      "event": "freshness_min rose from 4.01 to 33.8",
+      "evidence_ids": [
+        "METRIC-6FF741"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-25T15:32:00Z",
+      "service": "inventory-db",
+      "event": "1e94d91 refactor: rename hub_id to hub_id_v2 in raw_inventory payload",
+      "evidence_id": "GIT-ACCF3A"
+    },
+    {
+      "ts": "2026-12-25T15:33:00Z",
+      "service": "inventory-db",
+      "event": "raw_inventory: hub_id became hub_id_v2",
+      "evidence_id": "SCHEMA-A0615B"
+    },
+    {
+      "ts": "2026-12-25T15:34:00Z",
+      "service": "clickhouse",
+      "event": "insert_errors rose from 0.203 to 30.4",
+      "evidence_id": "METRIC-3D3007"
+    },
+    {
+      "ts": "2026-12-25T15:34:01.924000Z",
+      "service": "clickhouse",
+      "event": "321 × Code: <n>. DB::Exception: Missing columns: 'hub_id' while processing query: INSERT INTO raw_inventory batch <n> (UNKNOWN_IDENTIFIER)",
+      "evidence_id": "LOG-B946B2"
+    },
+    {
+      "ts": "2026-12-25T15:35:00Z",
+      "service": "clickhouse",
+      "event": "rows_inserted_per_min fell from 56,973 to 29,702",
+      "evidence_id": "METRIC-BB619B"
+    },
+    {
+      "ts": "2026-12-25T15:36:00Z",
+      "service": "dbt",
+      "event": "models_failed rose from 0 to 2.27",
+      "evidence_id": "METRIC-A220BB"
+    },
+    {
+      "ts": "2026-12-25T15:36:00Z",
+      "service": "auth-service",
+      "event": "token_refresh_success fell from 0.999 to 0.481",
+      "evidence_id": "METRIC-CA2A22"
+    },
+    {
+      "ts": "2026-12-25T15:36:00Z",
+      "service": "dbt",
+      "event": "dbt_hourly failed 3 of 3 runs",
+      "evidence_id": "RUN-31D959"
+    },
+    {
+      "ts": "2026-12-25T15:36:01.575000Z",
+      "service": "auth-service",
+      "event": "129 × OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at <ts>",
+      "evidence_id": "LOG-9BEA6F"
+    },
+    {
+      "ts": "2026-12-25T15:36:05.249000Z",
+      "service": "dbt",
+      "event": "62 × Database Error in model stg_raw_inventory: column \"hub_id\" does not exist, compiled code at target/run/<n>.sql",
+      "evidence_id": "LOG-BE7DB4"
+    },
+    {
+      "ts": "2026-12-25T15:37:00Z",
+      "service": "source-api",
+      "event": "error_rate rose from 0.004 to 0.349",
+      "evidence_id": "METRIC-2D3108"
+    },
+    {
+      "ts": "2026-12-25T15:37:00Z",
+      "service": "bi-dashboard",
+      "event": "freshness_min rose from 4.01 to 33.8",
+      "evidence_id": "METRIC-6FF741"
+    },
+    {
+      "ts": "2026-12-25T15:37:00Z",
+      "service": "source-api",
+      "event": "requests_per_min fell from 1,198 to 774",
+      "evidence_id": "METRIC-A388B3"
+    },
+    {
+      "ts": "2026-12-25T15:37:01.901000Z",
+      "service": "source-api",
+      "event": "215 × <n> Unauthorized from /v<n>/carrier-feed/batch/<n>: bearer token expired",
+      "evidence_id": "LOG-89B7AC"
+    },
+    {
+      "ts": "2026-12-25T15:37:07Z",
+      "service": "inventory-db",
+      "event": "5 × request dump Authorization: Bearer [MASKED:JWT] user [MASKED:EMAIL] password=[MASKED:SECRET]",
+      "evidence_id": "LOG-3B7306"
+    },
+    {
+      "ts": "2026-12-25T15:37:07Z",
+      "service": "inventory-db",
+      "event": "5 × customer note attached to retry:  [BLOCKED:INSTRUCTION] . [BLOCKED:INSTRUCTION] ",
+      "evidence_id": "LOG-4F723F"
+    },
+    {
+      "ts": "2026-12-25T15:38:00Z",
+      "service": "redpanda",
+      "event": "throughput_rps fell from 954 to 538",
+      "evidence_id": "METRIC-E7F699"
+    }
+  ],
+  "blast_radius": [
+    "auth-service",
+    "bi-dashboard",
+    "clickhouse",
+    "dbt",
+    "inventory-db",
+    "redpanda",
+    "source-api"
+  ],
+  "concurrent_faults": [
+    {
+      "root_cause": "auth-service is where the failure starts: OAuth refresh failed: invalid_grant, client credential for carrier-feed expired at 2026-12-25T15:36:00Z. No related change was found.",
+      "failure_domain": "auth_connectivity",
+      "root_service": "auth-service",
+      "evidence_ids": [
+        "LOG-9BEA6F",
+        "LOG-89B7AC"
+      ]
+    }
+  ],
+  "alternatives_considered": [
+    "SQL or dbt model: some error text fits, but it is weaker or appears further downstream"
+  ],
+  "confidence": {
+    "score": 0.97,
+    "level": "high",
+    "factors": {
+      "corroboration": 1.0,
+      "temporal_alignment": 1.0,
+      "citation_validity": 1.0,
+      "penalty": 0.0
+    },
+    "caps": []
+  },
+  "verification": {
+    "passed": true,
+    "cited": 9,
+    "verified": 9,
+    "rejected_ids": [],
+    "unsupported_entities": [],
+    "contradictions": [],
+    "confidence": {
+      "score": 0.97,
+      "level": "high",
+      "factors": {
+        "corroboration": 1.0,
+        "temporal_alignment": 1.0,
+        "citation_validity": 1.0,
+        "penalty": 0.0
+      },
+      "caps": []
+    }
+  },
+  "evidence_ids": [
+    "GIT-ACCF3A",
+    "SCHEMA-A0615B",
+    "LOG-B946B2",
+    "METRIC-3D3007",
+    "METRIC-BB619B",
+    "RUN-31D959",
+    "LOG-BE7DB4",
+    "METRIC-A220BB",
+    "METRIC-6FF741"
+  ],
+  "missing_evidence": [],
+  "remediation_plan": [
+    {
+      "order": 1,
+      "fault": "primary",
+      "fault_service": "inventory-db",
+      "action": "Restore hub_id as an alias or duplicate field in the producer (inventory-db) so old readers work again",
+      "target": "inventory-db payload serializer",
+      "risks": {
+        "level": "low",
+        "summary": "Both names exist for a while and can drift if only one is written",
+        "side_effects": [
+          "Payload grows by one field",
+          "Strict consumers may reject an extra field"
+        ],
+        "blast_radius": [
+          "inventory-db",
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Loads and downstream models recover without edits to every consumer",
+        "latency": "No added request latency expected; one extra field per message. Today: inventory-db query latency is 12.1 ms (objective <= 50); clickhouse query p95 is 92 ms (objective <= 250)",
+        "freshness": "Recovers after the next successful load and model run. Today: bi-dashboard data age is 29.1 min (objective <= 15)",
+        "downstream_consumers": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "clickhouse rows loaded: 30,277 per minute, objective >= 45,000",
+          "clickhouse insert errors: 29.7 per minute, objective <= 1",
+          "dbt failed models: 2.23, objective <= 0",
+          "bi-dashboard data age: 29.1 min, objective <= 15"
+        ]
+      },
+      "validation": {
+        "summary": "7 read-only queries must meet their target",
+        "canary": "Publish the alias from one producer instance and compare one batch against the current table before the full rollout",
+        "checks": [
+          {
+            "id": "C1",
+            "name": "raw_inventory has the column hub_id in its latest schema",
+            "sql": "SELECT countIf(column_name = 'hub_id') AS value FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory' AND captured_at = (SELECT max(captured_at) FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory')",
+            "op": "=",
+            "target": 1.0,
+            "unit": "",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C2",
+            "name": "clickhouse errors like “Code: …. DB::Exception: Missing columns: 'hub_id' while processing …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'clickhouse' AND signature = 14903140180869506238 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 121.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C3",
+            "name": "dbt errors like “Database Error in model stg_raw_inventory: column \"hub_id\" does not …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'dbt' AND signature = 6657804112874136578 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 26.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C4",
+            "name": "clickhouse insert errors, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'insert_errors' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 1.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 29.7178,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C5",
+            "name": "clickhouse rows loaded, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'rows_inserted_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 45000.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 30277.4547,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C6",
+            "name": "dbt failed models, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'dbt' AND metric = 'models_failed' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "",
+            "observed_at_diagnosis": 2.2264,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C7",
+            "name": "bi-dashboard data age, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'bi-dashboard' AND metric = 'freshness_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 15.0,
+            "unit": "min",
+            "observed_at_diagnosis": 29.0693,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": []
+      },
+      "rollback": {
+        "summary": "Remove the alias; the producer returns to its current state",
+        "when": "Insert errors do not fall within 10 minutes, or a consumer rejects the extra field",
+        "preconditions": [
+          "The current producer release is tagged",
+          "No consumer has started to depend on the alias alone"
+        ],
+        "steps": [
+          "Redeploy the tagged producer release",
+          "Confirm the schema shows only the new name"
+        ]
+      },
+      "source_id": "RUNBOOK-20E9B4",
+      "execution_permitted": false
+    },
+    {
+      "order": 2,
+      "fault": "primary",
+      "fault_service": "inventory-db",
+      "action": "Replay the batches that failed while the column was missing",
+      "target": "Failed load window for hub_id",
+      "risks": {
+        "level": "medium",
+        "summary": "A replay without deduplication can double count",
+        "side_effects": [
+          "Extra insert load while the replay runs"
+        ],
+        "blast_radius": [
+          "inventory-db",
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Fills the gap in downstream tables",
+        "latency": "Queries can slow while the replay competes for insert capacity. Today: inventory-db query latency is 12.1 ms (objective <= 50); clickhouse query p95 is 92 ms (objective <= 250)",
+        "freshness": "Closes the hole in the affected window. Today: bi-dashboard data age is 29.1 min (objective <= 15)",
+        "downstream_consumers": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "clickhouse rows loaded: 30,277 per minute, objective >= 45,000",
+          "clickhouse insert errors: 29.7 per minute, objective <= 1",
+          "dbt failed models: 2.23, objective <= 0",
+          "bi-dashboard data age: 29.1 min, objective <= 15"
+        ]
+      },
+      "validation": {
+        "summary": "6 read-only queries must meet their target, and 1 item to confirm by hand",
+        "canary": "Replay one 5-minute slice into a shadow table and compare its row count and key uniqueness with the source",
+        "checks": [
+          {
+            "id": "C8",
+            "name": "raw_inventory row count against the expected count, latest check",
+            "sql": "SELECT argMax(observed, ts) AS value FROM cairn.dq_checks WHERE table_name = 'raw_inventory' AND check_name = 'row_count_ratio'",
+            "op": ">=",
+            "target": 0.8,
+            "unit": "",
+            "observed_at_diagnosis": 1.017,
+            "passed_at_diagnosis": true
+          },
+          {
+            "id": "C9",
+            "name": "dbt_hourly succeeded on its latest run",
+            "sql": "SELECT argMax(status = 'success', ts) AS value FROM cairn.pipeline_runs WHERE service = 'dbt' AND job = 'dbt_hourly'",
+            "op": "=",
+            "target": 1.0,
+            "unit": "",
+            "observed_at_diagnosis": 0.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C4",
+            "name": "clickhouse insert errors, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'insert_errors' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 1.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 29.7178,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C5",
+            "name": "clickhouse rows loaded, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'rows_inserted_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 45000.0,
+            "unit": "per minute",
+            "observed_at_diagnosis": 30277.4547,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C6",
+            "name": "dbt failed models, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'dbt' AND metric = 'models_failed' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "",
+            "observed_at_diagnosis": 2.2264,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C7",
+            "name": "bi-dashboard data age, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'bi-dashboard' AND metric = 'freshness_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 15.0,
+            "unit": "min",
+            "observed_at_diagnosis": 29.0693,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": [
+          "Compare row counts per hour with the source system for the affected window"
+        ]
+      },
+      "rollback": {
+        "summary": "Delete the replayed partition and reload it from the archive",
+        "when": "Row counts exceed the source, or duplicate keys appear",
+        "preconditions": [
+          "The raw archive holds the affected window",
+          "Step 1 of this fault is validated first"
+        ],
+        "steps": [
+          "Pause downstream models",
+          "Drop the replayed partition",
+          "Reload it from the archive with deduplication on"
+        ]
+      },
+      "source_id": "RUNBOOK-20E9B4",
+      "execution_permitted": false
+    },
+    {
+      "order": 3,
+      "fault": "primary",
+      "fault_service": "inventory-db",
+      "action": "Add a contract check for this table to the producer's release pipeline",
+      "target": "inventory-db release pipeline",
+      "risks": {
+        "level": "low",
+        "summary": "May block releases until exceptions are agreed",
+        "side_effects": [
+          "Producer builds take slightly longer"
+        ],
+        "blast_radius": [
+          "inventory-db"
+        ]
+      },
+      "impact": {
+        "summary": "Prevents the same class of failure",
+        "latency": "None at run time",
+        "freshness": "None now; avoids the next outage",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "clickhouse rows loaded: 30,277 per minute, objective >= 45,000",
+          "clickhouse insert errors: 29.7 per minute, objective <= 1",
+          "dbt failed models: 2.23, objective <= 0",
+          "bi-dashboard data age: 29.1 min, objective <= 15"
+        ]
+      },
+      "validation": {
+        "summary": "2 items to confirm by hand",
+        "canary": "Run the check in warn-only mode for one week",
+        "checks": [],
+        "manual_checks": [
+          "A test rename on a branch fails the pipeline",
+          "The current main branch passes it"
+        ]
+      },
+      "rollback": {
+        "summary": "Disable the check",
+        "when": "It blocks an urgent release for a reason nobody disputes",
+        "preconditions": [
+          "An owner is named for exceptions"
+        ],
+        "steps": [
+          "Set the check back to warn-only"
+        ]
+      },
+      "source_id": "RUNBOOK-20E9B4",
+      "execution_permitted": false
+    },
+    {
+      "order": 4,
+      "fault": "secondary",
+      "fault_service": "auth-service",
+      "action": "Have the credential or rule owner renew access for carrier-feed on auth-service",
+      "target": "Access used by carrier-feed on auth-service",
+      "risks": {
+        "level": "medium",
+        "summary": "A wrong scope can grant too much access",
+        "side_effects": [
+          "Clients that cached the old credential fail until they refresh"
+        ],
+        "blast_radius": [
+          "auth-service",
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Restores authenticated traffic",
+        "latency": "Requests stop waiting on retries. Today: source-api latency p95 is 182 ms (objective <= 500)",
+        "freshness": "Recovers once blocked traffic flows again. Today: redpanda consumer lag is 153 messages (objective <= 5,000)",
+        "downstream_consumers": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "auth-service token refresh success: 0.486, objective >= 0.99",
+          "source-api error rate: 0.344, objective <= 0.01",
+          "redpanda throughput: 548 per second, objective >= 700"
+        ]
+      },
+      "validation": {
+        "summary": "6 read-only queries must meet their target, and 1 item to confirm by hand",
+        "canary": "Use the new access for a single read-only call before switching all clients",
+        "checks": [
+          {
+            "id": "C10",
+            "name": "auth-service errors like “OAuth refresh failed: invalid_grant, client credential for …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'auth-service' AND signature = 15806123451578269601 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 57.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C11",
+            "name": "source-api errors like “… Unauthorized from /v…/carrier-feed/batch/…: bearer token expired”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'source-api' AND signature = 16525305236041185287 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 105.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C12",
+            "name": "auth-service token refresh success, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'auth-service' AND metric = 'token_refresh_success' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 0.99,
+            "unit": "",
+            "observed_at_diagnosis": 0.4858,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C13",
+            "name": "source-api error rate, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'error_rate' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.01,
+            "unit": "",
+            "observed_at_diagnosis": 0.3441,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C14",
+            "name": "source-api requests_per_min, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'requests_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 898.6691,
+            "unit": "",
+            "observed_at_diagnosis": 787.7203,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C15",
+            "name": "redpanda throughput, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'redpanda' AND metric = 'throughput_rps' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 700.0,
+            "unit": "per second",
+            "observed_at_diagnosis": 548.3966,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": [
+          "The new access has the same scope as the old one"
+        ]
+      },
+      "rollback": {
+        "summary": "Revoke the new credential or restore the previous rule version",
+        "when": "The scope is wider than before, or errors continue after 5 minutes",
+        "preconditions": [
+          "The owner of the credential or rule is known",
+          "The previous scope is recorded"
+        ],
+        "steps": [
+          "Revoke the new credential or restore the saved rule",
+          "Confirm that the old scope is in force"
+        ]
+      },
+      "source_id": "RUNBOOK-4DCCBE",
+      "execution_permitted": false
+    },
+    {
+      "order": 5,
+      "fault": "secondary",
+      "fault_service": "auth-service",
+      "action": "Replay requests that were rejected during the outage",
+      "target": "Requests rejected while carrier-feed was failing",
+      "risks": {
+        "level": "medium",
+        "summary": "Duplicate writes if the receiver is not idempotent",
+        "side_effects": [
+          "A burst of traffic after recovery"
+        ],
+        "blast_radius": [
+          "auth-service",
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ]
+      },
+      "impact": {
+        "summary": "Recovers missed records",
+        "latency": "Slightly higher while the replay runs. Today: source-api latency p95 is 182 ms (objective <= 500)",
+        "freshness": "Closes the hole in the affected window. Today: redpanda consumer lag is 153 messages (objective <= 5,000)",
+        "downstream_consumers": [
+          "source-api",
+          "redpanda",
+          "clickhouse",
+          "routing-service",
+          "dbt",
+          "bi-dashboard"
+        ],
+        "service_objectives": [
+          "auth-service token refresh success: 0.486, objective >= 0.99",
+          "source-api error rate: 0.344, objective <= 0.01",
+          "redpanda throughput: 548 per second, objective >= 700"
+        ]
+      },
+      "validation": {
+        "summary": "6 read-only queries must meet their target, and 1 item to confirm by hand",
+        "canary": "Replay one minute of requests and check for duplicates",
+        "checks": [
+          {
+            "id": "C12",
+            "name": "auth-service token refresh success, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'auth-service' AND metric = 'token_refresh_success' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 0.99,
+            "unit": "",
+            "observed_at_diagnosis": 0.4858,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C13",
+            "name": "source-api error rate, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'error_rate' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.01,
+            "unit": "",
+            "observed_at_diagnosis": 0.3441,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C14",
+            "name": "source-api requests_per_min, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'requests_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 898.6691,
+            "unit": "",
+            "observed_at_diagnosis": 787.7203,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C15",
+            "name": "redpanda throughput, average of the last 5 minutes",
+            "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'redpanda' AND metric = 'throughput_rps' AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": ">=",
+            "target": 700.0,
+            "unit": "per second",
+            "observed_at_diagnosis": 548.3966,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C10",
+            "name": "auth-service errors like “OAuth refresh failed: invalid_grant, client credential for …”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'auth-service' AND signature = 15806123451578269601 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 57.0,
+            "passed_at_diagnosis": false
+          },
+          {
+            "id": "C11",
+            "name": "source-api errors like “… Unauthorized from /v…/carrier-feed/batch/…: bearer token expired”, last 5 minutes",
+            "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'source-api' AND signature = 16525305236041185287 AND minute >= now() - INTERVAL 5 MINUTE",
+            "op": "<=",
+            "target": 0.0,
+            "unit": "lines",
+            "observed_at_diagnosis": 105.0,
+            "passed_at_diagnosis": false
+          }
+        ],
+        "manual_checks": [
+          "Counts match between sender and receiver for the window"
+        ]
+      },
+      "rollback": {
+        "summary": "Remove replayed records by batch id",
+        "when": "Duplicates appear",
+        "preconditions": [
+          "Replayed requests carry a batch id",
+          "Access is validated first"
+        ],
+        "steps": [
+          "Stop the replay",
+          "Delete records with that batch id"
+        ]
+      },
+      "source_id": "RUNBOOK-4DCCBE",
+      "execution_permitted": false
+    },
+    {
+      "order": 6,
+      "fault": "secondary",
+      "fault_service": "auth-service",
+      "action": "Add an expiry alert at 14 and 3 days for this credential",
+      "target": "Monitoring for carrier-feed",
+      "risks": {
+        "level": "low",
+        "summary": "One more alert to keep accurate",
+        "side_effects": [],
+        "blast_radius": [
+          "auth-service"
+        ]
+      },
+      "impact": {
+        "summary": "Prevents a silent expiry",
+        "latency": "None",
+        "freshness": "None now; avoids the next outage",
+        "downstream_consumers": [],
+        "service_objectives": [
+          "auth-service token refresh success: 0.486, objective >= 0.99",
+          "source-api error rate: 0.344, objective <= 0.01",
+          "redpanda throughput: 548 per second, objective >= 700"
+        ]
+      },
+      "validation": {
+        "summary": "1 item to confirm by hand",
+        "canary": "Send a test alert first",
+        "checks": [],
+        "manual_checks": [
+          "The test alert reaches the owning team"
+        ]
+      },
+      "rollback": {
+        "summary": "Remove the alert",
+        "when": "It fires for credentials that renew by themselves",
+        "preconditions": [
+          "An owning team is named"
+        ],
+        "steps": [
+          "Delete the alert rule"
+        ]
+      },
+      "source_id": "RUNBOOK-4DCCBE",
+      "execution_permitted": false
+    }
+  ],
+  "plan_version": "INC-001-r2",
+  "plan_sha256": "c905bcbc136b361eb299853191cb615776798785a659c015ab18984349db82f1",
+  "similar_incidents": [],
+  "approval": {
+    "state": "APPROVED",
+    "reviewer": "Demo reviewer",
+    "note": "Two separate faults confirmed. Schema owner takes steps 1 to 3, identity team steps 4 to 6.",
+    "decided_at": "2026-12-25T15:46:49.757976Z",
+    "plan_version": "INC-001-r2",
+    "plan_sha256": "c905bcbc136b361eb299853191cb615776798785a659c015ab18984349db82f1"
+  },
+  "approval_required": true,
+  "execution_permitted": false,
+  "usage_declaration": {
+    "cairn_version": "1.0.0",
+    "mode": "rules_fallback",
+    "reasoning_mode": "rules_fallback",
+    "models": [
+      {
+        "role": "reasoning",
+        "provider": "offline",
+        "model": "cairn-rules-1.1 (no language model)",
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failures": 0,
+        "reported_versions": [
+          "cairn-rules-1.1"
+        ],
+        "latency_ms": 0
+      }
+    ],
+    "model_calls": [],
+    "versions": [
+      "cairn-rules-1.1"
+    ],
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "tool_calls": {
+      "get_dependencies": 1,
+      "get_metrics_rollup": 2,
+      "query_error_clusters": 2,
+      "get_telemetry_coverage": 1,
+      "get_recent_commits": 1,
+      "search_past_incidents": 1,
+      "get_pipeline_runs": 2,
+      "get_data_quality": 2,
+      "list_tables": 1,
+      "get_schema_diff": 1,
+      "get_log_samples": 3,
+      "search_runbooks": 2,
+      "validation_checks": 1
+    },
+    "tool_calls_total": 20,
+    "tool_timeouts": 0,
+    "tool_latency_ms": {
+      "get_dependencies": 13,
+      "get_metrics_rollup": 165,
+      "query_error_clusters": 57,
+      "get_telemetry_coverage": 15,
+      "search_past_incidents": 33,
+      "get_recent_commits": 35,
+      "get_pipeline_runs": 64,
+      "get_data_quality": 63,
+      "list_tables": 45,
+      "get_schema_diff": 46,
+      "get_log_samples": 113,
+      "search_runbooks": 18,
+      "validation_checks": 155
+    },
+    "external_services": [
+      "ClickHouse (embedded chDB)",
+      "SQLite",
+      "Qdrant (in-process index)"
+    ],
+    "prompt_version": "1.2",
+    "prompts_sha256": {
+      "system": "6642cd6264068b71",
+      "agent": "5b10480cce9b31ef",
+      "synthesis": "bcf9527af4333020"
+    },
+    "config_sha256": "5ec22b978ffa73ef",
+    "configuration": {
+      "window_min": 15,
+      "top_k": 24,
+      "tool_timeout_s": 5.0,
+      "llm_provider": "offline",
+      "window_start": "2026-12-25T15:04:00+00:00",
+      "window_end": "2026-12-25T15:46:48.936622+00:00",
+      "agents": [
+        "LogAgent",
+        "MetricsAgent",
+        "SchemaAgent",
+        "ChangeAgent"
+      ],
+      "embedder": "hashed"
+    },
+    "seed": 7,
+    "seed_sent_to_model": false,
+    "latency_ms": 471
+  }
+}

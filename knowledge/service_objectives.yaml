@@ -1,0 +1,28 @@
+# What each service owes its users. Read-only input: used to say what an incident costs and when a fix has worked.
+# These targets are SYNTHETIC, written for the simulated pipeline. Replace them with your own.
+bi-dashboard:
+  freshness_min: {label: data age, op: "<=", target: 15, unit: min, kind: freshness}
+  null_ratio: {label: missing values, op: "<=", target: 0.02, unit: "", kind: quality}
+source-api:
+  error_rate: {label: error rate, op: "<=", target: 0.01, unit: "", kind: errors}
+  latency_p95_ms: {label: latency p95, op: "<=", target: 500, unit: ms, kind: latency}
+auth-service:
+  token_refresh_success: {label: token refresh success, op: ">=", target: 0.99, unit: "", kind: errors}
+inventory-db:
+  active_connections: {label: open connections, op: ">=", target: 20, unit: "", kind: throughput}
+  query_latency_ms: {label: query latency, op: "<=", target: 50, unit: ms, kind: latency}
+redpanda:
+  consumer_lag: {label: consumer lag, op: "<=", target: 5000, unit: messages, kind: freshness}
+  throughput_rps: {label: throughput, op: ">=", target: 700, unit: per second, kind: throughput}
+gcs-landing:
+  objects_per_min: {label: files landed, op: ">=", target: 45, unit: per minute, kind: throughput}
+  error_rate: {label: error rate, op: "<=", target: 0.01, unit: "", kind: errors}
+clickhouse:
+  rows_inserted_per_min: {label: rows loaded, op: ">=", target: 45000, unit: per minute, kind: throughput}
+  insert_errors: {label: insert errors, op: "<=", target: 1, unit: per minute, kind: errors}
+  query_p95_ms: {label: query p95, op: "<=", target: 250, unit: ms, kind: latency}
+dbt:
+  models_failed: {label: failed models, op: "<=", target: 0, unit: "", kind: errors}
+routing-service:
+  error_rate: {label: error rate, op: "<=", target: 0.01, unit: "", kind: errors}
+  memory_mb: {label: memory, op: "<=", target: 1600, unit: MB, kind: capacity}

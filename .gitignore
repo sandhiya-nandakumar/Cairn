@@ -1,6 +1,13 @@
+# secrets: only the empty template is shared
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# local data and caches
 .venv/
 .cairn/
-.env
 __pycache__/
 *.egg-info/
 .pytest_cache/
+.DS_Store

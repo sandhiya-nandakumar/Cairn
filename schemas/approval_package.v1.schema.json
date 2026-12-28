@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval_package.schema.json",
+  "description": "Cairn hands this to a human engineer. It never authorises execution.",
+  "title": "Cairn approval package",
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "default": "PENDING",
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED",
+            "MORE_EVIDENCE_REQUESTED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided At"
+        }
+      },
+      "title": "Approval",
+      "type": "object"
+    },
+    "ChainStep": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "ts": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ts"
+        },
+        "service": {
+          "title": "Service",
+          "type": "string"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "order",
+        "service",
+        "event",
+        "evidence_ids"
+      ],
+      "title": "ChainStep",
+      "type": "object"
+    },
+    "ConcurrentFault": {
+      "additionalProperties": false,
+      "properties": {
+        "root_cause": {
+          "title": "Root Cause",
+          "type": "string"
+        },
+        "failure_domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "root_service": {
+          "title": "Root Service",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "root_cause",
+        "failure_domain",
+        "root_service",
+        "evidence_ids"
+      ],
+      "title": "ConcurrentFault",
+      "type": "object"
+    },
+    "Confidence": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "level": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "factors": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Factors",
+          "type": "object"
+        },
+        "caps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "level",
+        "factors"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "DataOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "enum": [
+            "LIVE",
+            "SIMULATED",
+            "MIXED",
+            "UNLABELLED"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "cited_evidence": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cited Evidence",
+          "type": "object"
+        },
+        "live_services": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Live Services",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "cited_evidence",
+        "live_services"
+      ],
+      "title": "DataOrigin",
+      "type": "object"
+    },
+    "Domain": {
+      "enum": [
+        "pipeline",
+        "schema_contract",
+        "sql_dbt",
+        "gcp",
+        "auth_connectivity",
+        "infra_config",
+        "rate_limit",
+        "data_quality",
+        "code_defect",
+        "undetermined"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "ModelCall": {
+      "additionalProperties": false,
+      "description": "One request to a model provider, as measured here and as reported by the provider.",
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "requested_model": {
+          "title": "Requested Model",
+          "type": "string"
+        },
+        "reported_model": {
+          "default": "",
+          "title": "Reported Model",
+          "type": "string"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "default": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "ok": {
+          "default": false,
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "error": {
+          "default": "",
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "requested_model"
+      ],
+      "title": "ModelCall",
+      "type": "object"
+    },
+    "ModelUse": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "calls": {
+          "title": "Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "failures": {
+          "default": 0,
+          "title": "Failures",
+          "type": "integer"
+        },
+        "reported_versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reported Versions",
+          "type": "array"
+        },
+        "latency_ms": {
+          "default": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "provider",
+        "model",
+        "calls",
+        "input_tokens",
+        "output_tokens"
+      ],
+      "title": "ModelUse",
+      "type": "object"
+    },
+    "RemediationStep": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "risks": {
+          "title": "Risks",
+          "type": "string"
+        },
+        "impact": {
+          "title": "Impact",
+          "type": "string"
+        },
+        "validation": {
+          "title": "Validation",
+          "type": "string"
+        },
+        "rollback": {
+          "title": "Rollback",
+          "type": "string"
+        },
+        "source_id": {
+          "default": "",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order",
+        "action",
+        "risks",
+        "impact",
+        "validation",
+        "rollback"
+      ],
+      "title": "RemediationStep",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "TimelineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "ts": {
+          "format": "date-time",
+          "title": "Ts",
+          "type": "string"
+        },
+        "service": {
+          "title": "Service",
+          "type": "string"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ts",
+        "service",
+        "event",
+        "evidence_id"
+      ],
+      "title": "TimelineEvent",
+      "type": "object"
+    },
+    "UsageDeclaration": {
+      "additionalProperties": false,
+      "properties": {
+        "cairn_version": {
+          "title": "Cairn Version",
+          "type": "string"
+        },
+        "mode": {
+          "title": "Mode",
+          "type": "string"
+        },
+        "reasoning_mode": {
+          "enum": [
+            "live_llm",
+            "live_llm_with_rules_fallback",
+            "rules_fallback"
+          ],
+          "title": "Reasoning Mode",
+          "type": "string"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelUse"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "model_calls": {
+          "items": {
+            "$ref": "#/$defs/ModelCall"
+          },
+          "title": "Model Calls",
+          "type": "array"
+        },
+        "versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "array"
+        },
+        "tokens_in": {
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "title": "Tokens Out",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "tool_calls": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Tool Calls",
+          "type": "object"
+        },
+        "tool_calls_total": {
+          "title": "Tool Calls Total",
+          "type": "integer"
+        },
+        "tool_timeouts": {
+          "title": "Tool Timeouts",
+          "type": "integer"
+        },
+        "tool_latency_ms": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Tool Latency Ms",
+          "type": "object"
+        },
+        "external_services": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Services",
+          "type": "array"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "prompts_sha256": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompts Sha256",
+          "type": "object"
+        },
+        "config_sha256": {
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "seed_sent_to_model": {
+          "default": false,
+          "title": "Seed Sent To Model",
+          "type": "boolean"
+        },
+        "latency_ms": {
+          "title": "Latency Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cairn_version",
+        "mode",
+        "reasoning_mode",
+        "models",
+        "versions",
+        "tokens_in",
+        "tokens_out",
+        "total_tokens",
+        "tool_calls",
+        "tool_calls_total",
+        "tool_timeouts",
+        "tool_latency_ms",
+        "external_services",
+        "prompt_version",
+        "prompts_sha256",
+        "config_sha256",
+        "configuration",
+        "seed",
+        "latency_ms"
+      ],
+      "title": "UsageDeclaration",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "cited": {
+          "title": "Cited",
+          "type": "integer"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "integer"
+        },
+        "rejected_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected Ids",
+          "type": "array"
+        },
+        "unsupported_entities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported Entities",
+          "type": "array"
+        },
+        "contradictions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictions",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "passed",
+        "cited",
+        "verified",
+        "confidence"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "incident_id": {
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "status": {
+      "enum": [
+        "DIAGNOSED",
+        "INCONCLUSIVE",
+        "FALSE_ALARM"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "failure_domain": {
+      "$ref": "#/$defs/Domain"
+    },
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "root_service": {
+      "title": "Root Service",
+      "type": "string"
+    },
+    "root_cause": {
+      "title": "Root Cause",
+      "type": "string"
+    },
+    "causal_chain": {
+      "items": {
+        "$ref": "#/$defs/ChainStep"
+      },
+      "title": "Causal Chain",
+      "type": "array"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineEvent"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "blast_radius": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blast Radius",
+      "type": "array"
+    },
+    "concurrent_faults": {
+      "items": {
+        "$ref": "#/$defs/ConcurrentFault"
+      },
+      "title": "Concurrent Faults",
+      "type": "array"
+    },
+    "alternatives_considered": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives Considered",
+      "type": "array"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "missing_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Evidence",
+      "type": "array"
+    },
+    "remediation": {
+      "items": {
+        "$ref": "#/$defs/RemediationStep"
+      },
+      "title": "Remediation",
+      "type": "array"
+    },
+    "similar_incidents": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Similar Incidents",
+      "type": "array"
+    },
+    "approval": {
+      "$ref": "#/$defs/Approval"
+    },
+    "execution_permitted": {
+      "const": false,
+      "default": false,
+      "title": "Execution Permitted",
+      "type": "boolean"
+    },
+    "usage_declaration": {
+      "$ref": "#/$defs/UsageDeclaration"
+    }
+  },
+  "required": [
+    "incident_id",
+    "run_id",
+    "revision",
+    "created_at",
+    "title",
+    "severity",
+    "status",
+    "failure_domain",
+    "data_origin",
+    "root_service",
+    "root_cause",
+    "causal_chain",
+    "timeline",
+    "blast_radius",
+    "concurrent_faults",
+    "alternatives_considered",
+    "confidence",
+    "verification",
+    "evidence_ids",
+    "missing_evidence",
+    "remediation",
+    "similar_incidents",
+    "approval",
+    "usage_declaration"
+  ],
+  "type": "object"
+}

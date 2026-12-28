@@ -24,7 +24,9 @@ with TestClient(app) as c:
         while not (d := get(f"/api/incidents/{iid}"))["package"]: time.sleep(.05)
         time.sleep(.2)
         tr = json.loads(c.get(f"/api/incidents/{iid}/export/trace").text)
-        rec["incidents"][iid] = {**get(f"/api/incidents/{iid}"), "events": tr["events"], "report": c.get(f"/api/incidents/{iid}/export/report").text, "telemetry": get("/api/telemetry"), "audit": get(f"/api/incidents/{iid}/audit")}
+        rec["incidents"][iid] = {**get(f"/api/incidents/{iid}"), "events": tr["events"], "report": c.get(f"/api/incidents/{iid}/export/report").text, "telemetry": get("/api/telemetry"), "audit": get(f"/api/incidents/{iid}/audit"), "checks_before": c.post(f"/api/incidents/{iid}/checks").json()}
+        c.post("/sim/reset").raise_for_status()
+        rec["incidents"][iid]["checks_after"] = c.post(f"/api/incidents/{iid}/checks").json()
         rec["by_scenario"][key] = iid
         print(iid, key, d["package"]["status"], d["package"]["title"], d["package"]["confidence"]["score"])
     rec["overview"] = get("/api/overview"); rec["order"] = list(rec["incidents"])[::-1]

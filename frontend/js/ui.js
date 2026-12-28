@@ -11,8 +11,8 @@ export const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
 export const fmt = v => v == null ? "–" : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.abs(v) >= 1e4 ? Math.round(v / 1e3) + "k" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en") : +Number(v).toPrecision(3) + "";
 export const secs = ms => ms == null ? "–" : (ms / 1000).toFixed(2) + "s";
 export const DOMAINS = { pipeline: "Pipeline or streaming", schema_contract: "Schema or contract", sql_dbt: "SQL or dbt", gcp: "Google Cloud", auth_connectivity: "Auth or connectivity", infra_config: "Infrastructure or config", rate_limit: "API or rate limit", data_quality: "Data quality", code_defect: "Code defect", undetermined: "Undetermined" };
-export const APPROVAL = { PENDING: "Pending", APPROVED: "Approved", REJECTED: "Rejected", MORE_EVIDENCE_REQUESTED: "More evidence requested", NONE: "Nothing to approve" };
-const KIND = { LOG: "log", COVER: "metric", METRIC: "metric", DQ: "metric", SCHEMA: "schema", TABLE: "schema", DEP: "schema", RUN: "log", GIT: "change", PAST: "change", RUNBOOK: "book" };
+export const APPROVAL = { PENDING: "Pending", APPROVED: "Approved", REJECTED: "Rejected", EXPIRED: "Approval expired", SUPERSEDED: "Approval superseded", MORE_EVIDENCE_REQUESTED: "More evidence requested", NONE: "Nothing to approve" };
+const KIND = { LOG: "log", COVER: "metric", METRIC: "metric", PROBE: "log", DQ: "metric", SCHEMA: "schema", TABLE: "schema", DEP: "schema", RUN: "log", GIT: "change", PAST: "change", RUNBOOK: "book" };
 export const kindOf = id => KIND[String(id).split("-")[0]] || "book";
 export const badge = id => html`<button class="badge k-${kindOf(id)}" data-ev="${id}">${id}</button>`;
 /** Make masked spans visible. Input is escaped first. */

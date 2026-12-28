@@ -1,0 +1,202 @@
+{
+  "incident_id": "INC-001",
+  "plan_version": "INC-001-r2",
+  "plan_sha256": "6b991fba4445e90e7128a3940d1f70ed0326425da409ad5b808390f4d9618226",
+  "ran_at": "2026-12-28T04:38:48.871935+00:00",
+  "recovered": true,
+  "checks": [
+    {
+      "id": "C1",
+      "name": "raw_inventory has the column hub_id in its latest schema",
+      "op": "=",
+      "target": 1.0,
+      "unit": "",
+      "sql": "SELECT countIf(column_name = 'hub_id') AS value FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory' AND captured_at = (SELECT max(captured_at) FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory')",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "name": "clickhouse errors like “Code: …. DB::Exception: Missing columns: 'hub_id' while processing …”, last 5 minutes",
+      "op": "<=",
+      "target": 0.0,
+      "unit": "lines",
+      "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'clickhouse' AND signature = 14903140180869506238 AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "name": "dbt errors like “Database Error in model stg_raw_inventory: column \"hub_id\" does not …”, last 5 minutes",
+      "op": "<=",
+      "target": 0.0,
+      "unit": "lines",
+      "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'dbt' AND signature = 6657804112874136578 AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "name": "clickhouse insert errors, average of the last 5 minutes",
+      "op": "<=",
+      "target": 1.0,
+      "unit": "per minute",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'insert_errors' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.2206,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "name": "clickhouse rows loaded, average of the last 5 minutes",
+      "op": ">=",
+      "target": 45000.0,
+      "unit": "per minute",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'clickhouse' AND metric = 'rows_inserted_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 57395.0003,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "name": "dbt failed models, average of the last 5 minutes",
+      "op": "<=",
+      "target": 0.0,
+      "unit": "",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'dbt' AND metric = 'models_failed' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "C7",
+      "name": "bi-dashboard data age, average of the last 5 minutes",
+      "op": "<=",
+      "target": 15.0,
+      "unit": "min",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'bi-dashboard' AND metric = 'freshness_min' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 3.9755,
+      "passed": true
+    },
+    {
+      "id": "C8",
+      "name": "raw_inventory row count against the expected count, latest check",
+      "op": ">=",
+      "target": 0.8,
+      "unit": "",
+      "sql": "SELECT argMax(observed, ts) AS value FROM cairn.dq_checks WHERE table_name = 'raw_inventory' AND check_name = 'row_count_ratio'",
+      "value": 1.017,
+      "passed": true
+    },
+    {
+      "id": "C9",
+      "name": "dbt_hourly succeeded on its latest run",
+      "op": "=",
+      "target": 1.0,
+      "unit": "",
+      "sql": "SELECT argMax(status = 'success', ts) AS value FROM cairn.pipeline_runs WHERE service = 'dbt' AND job = 'dbt_hourly'",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "name": "auth-service errors like “OAuth refresh failed: invalid_grant, client credential for …”, last 5 minutes",
+      "op": "<=",
+      "target": 0.0,
+      "unit": "lines",
+      "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'auth-service' AND signature = 15806123451578269601 AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "name": "source-api errors like “… Unauthorized from /v…/carrier-feed/batch/…: bearer token expired”, last 5 minutes",
+      "op": "<=",
+      "target": 0.0,
+      "unit": "lines",
+      "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'source-api' AND signature = 16525305236041185287 AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "name": "auth-service token refresh success, average of the last 5 minutes",
+      "op": ">=",
+      "target": 0.99,
+      "unit": "",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'auth-service' AND metric = 'token_refresh_success' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.999,
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "name": "source-api error rate, average of the last 5 minutes",
+      "op": "<=",
+      "target": 0.01,
+      "unit": "",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'error_rate' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0041,
+      "passed": true
+    },
+    {
+      "id": "C14",
+      "name": "source-api requests_per_min, average of the last 5 minutes",
+      "op": ">=",
+      "target": 894.0365,
+      "unit": "",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'source-api' AND metric = 'requests_per_min' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 1201.7099,
+      "passed": true
+    },
+    {
+      "id": "C15",
+      "name": "redpanda throughput, average of the last 5 minutes",
+      "op": ">=",
+      "target": 700.0,
+      "unit": "per second",
+      "sql": "SELECT sum(total) / sum(points) AS value FROM cairn.metrics_1m WHERE service = 'redpanda' AND metric = 'throughput_rps' AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 952.8306,
+      "passed": true
+    }
+  ],
+  "preflight": [
+    {
+      "id": "P1",
+      "name": "No commit on inventory-db since the diagnosis",
+      "op": "=",
+      "target": 0.0,
+      "unit": "commits",
+      "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'inventory-db' AND ts > toDateTime('2026-12-28 04:38:47', 'UTC')",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "P2",
+      "name": "Still broken: raw_inventory has the column hub_id in its latest schema",
+      "op": "!=",
+      "target": 1.0,
+      "unit": "",
+      "sql": "SELECT countIf(column_name = 'hub_id') AS value FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory' AND captured_at = (SELECT max(captured_at) FROM cairn.schema_snapshots WHERE table_name = 'raw_inventory')",
+      "value": 1.0,
+      "passed": false
+    },
+    {
+      "id": "P3",
+      "name": "No commit on auth-service since the diagnosis",
+      "op": "=",
+      "target": 0.0,
+      "unit": "commits",
+      "sql": "SELECT count() AS value FROM cairn.commits WHERE service = 'auth-service' AND ts > toDateTime('2026-12-28 04:38:47', 'UTC')",
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "id": "P4",
+      "name": "Still broken: auth-service errors like “OAuth refresh failed: invalid_grant, client credential for …”, last 5 minutes",
+      "op": ">",
+      "target": 0.0,
+      "unit": "lines",
+      "sql": "SELECT sum(hits) AS value FROM cairn.error_clusters_1m WHERE service = 'auth-service' AND signature = 15806123451578269601 AND minute >= now() - INTERVAL 5 MINUTE",
+      "value": 0.0,
+      "passed": false
+    }
+  ],
+  "execution_permitted": false
+}

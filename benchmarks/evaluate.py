@@ -39,7 +39,7 @@ async def case(engine, svc, key, seed):
     p, _ = svc.state.package(ids[0])
     r = {"scenario": key, "held_out": REGISTRY[key].held_out, "seed": seed, "detected": True, "got": [p["status"], p["failure_domain"], p["root_service"]], "want": facts,
          "confidence": p["confidence"]["score"], "verified": p["verification"]["passed"], "ms": round(ms), "root_cause": p["root_cause"],
-         "steps": len(p["remediation"]), "missing": p["missing_evidence"], "contradictions": p["verification"]["contradictions"]}
+         "steps": len(p["remediation_plan"]), "missing": p["missing_evidence"], "contradictions": p["verification"]["contradictions"]}
     if facts["domain"] is None: r["domain"] = r["service"] = p["status"] == "FALSE_ALARM"
     else: r["domain"], r["service"] = p["failure_domain"] == facts["domain"], p["root_service"] == facts["service"]
     if "also" in facts:
