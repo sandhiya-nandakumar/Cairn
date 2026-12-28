@@ -8,7 +8,7 @@ Built for the [IITM FedEx SMART Center Hackathon: Self-Healing Platform](https:/
 
 | Look at | |
 |---|---|
-| **Demo video**, 2 minutes | [docs/cairn-demo.mp4](docs/cairn-demo.mp4) |
+| **Demo video**, 2 minutes | [Download the video](docs/cairn-demo.mp4?raw=true) |
 | **Presentation**, 10 slides | [docs/cairn-deck.pdf](docs/cairn-deck.pdf) |
 | **Live demo script**, 3 minutes | [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md) |
 | **Design document**, 4 pages | [docs/design_doc.md](docs/design_doc.md) |
@@ -152,7 +152,7 @@ If the server drops, the page offers a recording of real runs. The words, timing
 | Pipeline, incidents, runbooks, service objectives | **Simulated.** No FedEx or company data |
 | Host CPU, memory and disk; GitHub commits | **Real and read-only,** labelled `SOURCE: LIVE`. Host metrics were run live, the GitHub reader against a stand-in |
 | `live_llm` | Tested against stand-in servers. **Not yet run with a real model** |
-| One-container Docker | Level 1 version run on Windows. Level 2 version run on Linux with a local stand-in for the Python base image |
+| One-container Docker | Level 2 version built and healthy on Windows with Docker Desktop on 28 December 2026. All live checks passed in a Linux container |
 | `make up`, nine services | **Not yet run.** PostgreSQL and MinIO were tested as real servers, Kafka through a mock broker |
 
 **Bugs our own tests caught:** Cairn blamed the service that showed a schema error instead of the one that caused it; crashed when only metrics were left; lost evidence when two short ids collided; and let 7 of 11 disguised injections through. All are fixed and have regression tests. [Details](docs/design_doc.md#8-bugs-found-and-fixed-during-testing). **Still open:** an instruction split over two log records is not recognised, though it cannot approve or run anything.
